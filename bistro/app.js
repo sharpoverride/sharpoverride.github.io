@@ -689,7 +689,9 @@ function renderRecipeDetail(recipeId) {
       <!-- Hero Header -->
       <div class="grid lg:grid-cols-2 gap-10 mb-12 animate-fade-in-up">
           <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] relative group bg-gray-50">
-               ${recipe.ImageUrl 
+               ${recipe.VideoEmbedUrl
+                 ? `<iframe src="${recipe.VideoEmbedUrl}" title="${escapeHtml(recipe.Title)}" class="w-full h-full" style="border:none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen scrolling="no"></iframe>`
+                 : recipe.ImageUrl 
                  ? `<img src="${recipe.ImageUrl}" alt="${escapeHtml(recipe.Title)}" class="w-full h-full object-cover" />`
                  : `<div class="w-full h-full flex items-center justify-center text-gray-300">
                       <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
