@@ -876,8 +876,15 @@ function renderFocusMode(recipe) {
   }
 
   // Initial render of the static container shell
+  const videoEmbed = recipe.VideoEmbedUrl ? `
+        <div id="focus-mode-video" class="w-full max-w-md mx-auto mb-2 shrink-0 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-white/15" style="height: min(52vh, 560px);">
+            <iframe src="${recipe.VideoEmbedUrl}" title="${escapeHtml(recipe.Title || 'Video reteta')}"
+                    class="w-full h-full" style="border:none;"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen scrolling="no"></iframe>
+        </div>` : '';
   modal.innerHTML = `
-    <div class="fixed inset-0 z-50 bg-primary text-white flex flex-col items-center justify-center p-6 md:p-10 animate-fade-in">
+    <div class="fixed inset-0 z-50 bg-primary text-white flex flex-col items-center justify-center p-6 md:p-10 animate-fade-in overflow-y-auto">
         <!-- Close button -->
         <button class="absolute top-6 right-6 p-4 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
                 onclick="closeFocusMode()">
@@ -885,6 +892,8 @@ function renderFocusMode(recipe) {
                 <line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>
             </svg>
         </button>
+
+        ${videoEmbed}
 
         <div id="focus-mode-content" class="max-w-4xl w-full flex-1 flex flex-col justify-center text-center p-4">
              <!-- Dynamic content goes here -->
