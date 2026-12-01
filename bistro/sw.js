@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bistro-gem-v5';
+const CACHE_NAME = 'bistro-gem-v6';
 const ASSETS = [
   './',
   './index.html',
