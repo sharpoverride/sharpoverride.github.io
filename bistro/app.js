@@ -483,6 +483,14 @@ function recipeCardHtml(recipe) {
                 `).join('')}
             </div>
 
+            ${(recipe.VideoEmbedUrl && recipe.VideoEmbedUrl.includes('video.php')) || (recipe.VideoUrl && recipe.VideoUrl.includes('/reel/')) ? `
+              <span class="video-card-badge" title="Include video" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"/>
+                </svg>
+              </span>
+            ` : ''}
+
             <!-- Quick View Overlay -->
             <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px] z-10">
                 <span class="bg-white text-primary font-bold px-4 py-2 rounded-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 shadow-lg">
@@ -680,6 +688,26 @@ let currentRecipeServings = 4;
 let checkedIngredientsSet = new Set();
 let focusModeStepIndex = 0;
 
+// Play embedded video directly inside the hero container (removes poster & blocking overlays)
+function playRecipeHeroVideo(recipeId) {
+  const recipe = allRecipes.find(r => r.Id === recipeId);
+  if (!recipe) return;
+  const box = document.getElementById('recipe-hero-media');
+  if (!box) return;
+
+  if (recipe.VideoEmbedUrl) {
+    let embedUrl = recipe.VideoEmbedUrl;
+    if (embedUrl.includes('video.php') && !embedUrl.includes('autoplay=')) {
+      embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=true';
+    }
+    box.innerHTML = `
+      <iframe src="${embedUrl}" title="${escapeHtml(recipe.Title)}" class="w-full h-full" style="border:none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen scrolling="no"></iframe>
+    `;
+  } else if (recipe.VideoUrl) {
+    window.open(recipe.VideoUrl, '_blank', 'noopener,noreferrer');
+  }
+}
+
 function renderRecipeDetail(recipeId) {
   const container = document.getElementById('app-view');
   const recipe = allRecipes.find(r => r.Id === recipeId);
@@ -714,29 +742,64 @@ function renderRecipeDetail(recipeId) {
     const isModified = recipeId in localChanges.modified;
     const isCustom = isAdded || isModified;
 
+    const hasVideo = Boolean(recipe.VideoEmbedUrl || recipe.VideoUrl);
+    const isFbVideo = Boolean(recipe.VideoEmbedUrl && recipe.VideoEmbedUrl.includes('video.php'));
+
     return `
       <!-- Hero Header -->
       <div class="grid lg:grid-cols-2 gap-10 mb-12 animate-fade-in-up">
-          <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] relative group bg-gray-50">
-               ${recipe.VideoEmbedUrl
-                 ? `<iframe src="${recipe.VideoEmbedUrl}" title="${escapeHtml(recipe.Title)}" class="w-full h-full" style="border:none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen scrolling="no"></iframe>`
-                 : recipe.ImageUrl 
-                 ? `<img src="${recipe.ImageUrl}" alt="${escapeHtml(recipe.Title)}" class="w-full h-full object-cover" />`
-                 : `<div class="w-full h-full flex items-center justify-center text-gray-300">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                      </svg>
-                    </div>`
-               }
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-                   <button class="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white px-6 py-3 rounded-xl font-bold flex items-center gap-3 transition-colors border border-white/30"
-                           onclick="openFocusMode()">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                      </svg> 
-                      Modul Gătit (Focus)
-                  </button>
+          <div class="flex flex-col gap-3">
+              <div id="recipe-hero-media" class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] relative group bg-gray-900">
+                   ${recipe.ImageUrl
+                     ? `<img src="${recipe.ImageUrl}" alt="${escapeHtml(recipe.Title)}" class="w-full h-full object-cover" />`
+                     : hasVideo
+                     ? `<div class="w-full h-full video-poster-fallback flex items-center justify-center"></div>`
+                     : `<div class="w-full h-full bg-gray-50 flex items-center justify-center text-gray-300">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                          </svg>
+                        </div>`
+                   }
+                  ${hasVideo ? `
+                    <div class="video-play-overlay" onclick="playRecipeHeroVideo('${recipe.Id}')" role="button" tabindex="0" aria-label="Pornește videoclipul rețetei" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playRecipeHeroVideo('${recipe.Id}');}">
+                        <span class="video-play-btn" title="${isFbVideo ? 'Pornește video' : 'Deschide postarea'}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
+                              <polygon points="6 4 20 12 6 20 6 4"/>
+                            </svg>
+                        </span>
+                    </div>
+                  ` : ''}
+                  <div class="hero-focus-bar">
+                       <button class="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2.5 transition-colors border border-white/30 pointer-events-auto"
+                               onclick="event.stopPropagation(); openFocusMode()">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                          </svg>
+                          Modul Gătit (Focus)
+                      </button>
+                  </div>
               </div>
+              ${hasVideo ? `
+                <div class="hero-media-actions">
+                    <button type="button" class="video-inline-btn" onclick="playRecipeHeroVideo('${recipe.Id}')">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                          <polygon points="6 4 20 12 6 20 6 4"/>
+                        </svg>
+                        ${isFbVideo ? 'Redă Video' : 'Deschide Postarea'}
+                    </button>
+                    <button type="button" class="focus-inline-btn" onclick="openFocusMode()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                        </svg>
+                        Modul Gătit (Focus)
+                    </button>
+                    ${recipe.VideoUrl ? `
+                      <a href="${recipe.VideoUrl}" target="_blank" rel="noopener noreferrer" class="video-external-link">
+                        Deschide original ↗
+                      </a>
+                    ` : ''}
+                </div>
+              ` : ''}
           </div>
           
           <div class="flex flex-col justify-center">

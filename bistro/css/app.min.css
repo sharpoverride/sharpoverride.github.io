@@ -2149,3 +2149,21 @@ h1, h2, h3, h4, h5, h6 {
 .recipe-card{display:flex;flex-direction:column;height:100%}
 .recipe-card-body{display:flex;flex-direction:column;flex:1 1 auto}
 .recipe-card-footer{margin-top:auto}
+
+/* Video play button & card video indicator */
+.video-poster-fallback{background:radial-gradient(circle at center,#374151 0%,#111827 100%)}
+.video-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(0,0,0,.45) 0%,rgba(0,0,0,.15) 50%,rgba(0,0,0,.1) 100%);cursor:pointer;z-index:15;transition:background .2s ease}
+.video-play-overlay:hover{background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 50%,rgba(0,0,0,.15) 100%)}
+.video-play-btn{width:76px;height:76px;border-radius:9999px;background:rgba(198,93,59,.92);color:#fff;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s ease,background-color .2s ease}
+.video-play-overlay:hover .video-play-btn{transform:scale(1.1);background:rgba(198,93,59,1)}
+.hero-focus-bar{position:absolute;left:0;right:0;bottom:0;padding:1.5rem;display:flex;align-items:flex-end;pointer-events:none;z-index:20}
+.hero-media-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.video-inline-btn,.focus-inline-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1rem;border-radius:.75rem;font-size:.875rem;font-weight:700;cursor:pointer;transition:all .15s ease;border:1px solid transparent}
+.video-inline-btn{background:#c65d3b;color:#fff;box-shadow:0 2px 8px rgba(198,93,59,.25)}
+.video-inline-btn:hover{background:#b04f30}
+.focus-inline-btn{background:#fff;color:#2c2c2c;border-color:#e5e7eb}
+.focus-inline-btn:hover{background:#f9fafb}
+.video-external-link{margin-left:auto;font-size:.8rem;font-weight:600;color:#6b7280;text-decoration:none}
+.video-external-link:hover{color:#c65d3b;text-decoration:underline}
+.video-card-badge{position:absolute;right:.75rem;bottom:.75rem;width:34px;height:34px;border-radius:9999px;background:rgba(198,93,59,.92);color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.28);z-index:10;pointer-events:none}
+.video-card-badge svg{margin-left:2px}
