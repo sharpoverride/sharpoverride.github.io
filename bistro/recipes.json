@@ -5908,5 +5908,27 @@
    "TMX",
    "Desert"
   ]
+ },
+ {
+  "Id": "4A01B957-1F9E-45AB-95F6-3658186ECEB6",
+  "Title": "Crispy Bread Cup Charcuterie Platter",
+  "Description": "Party platter from FOODbible x Mila (“awesome platters that will surely impress any guests”): golden baked bread cups with butter-cheese cream, crisp lettuce, salami, pickles and olives.",
+  "ImageUrl": "images/recipes/tmx-228602070307909.jpg",
+  "VideoUrl": "https://www.facebook.com/reel/228602070307909",
+  "VideoEmbedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F228602070307909&show_text=false&width=267&t=0",
+  "PrepTime": "00:20:00",
+  "CookTime": "00:15:00",
+  "Servings": 8,
+  "Difficulty": 1,
+  "CuisineType": "Aperitiv",
+  "IsFavorite": 0,
+  "Categories": [
+   "Aperitiv",
+   "Gustare"
+  ],
+  "Ingredients": "[{\"Id\": \"D6E3FE5B-4D90-40C3-84E6-2862C2C1B05D\", \"Name\": \"thin sandwich bread slices\", \"Amount\": 8, \"Unit\": \"\", \"Order\": 1}, {\"Id\": \"C13ED814-F636-4CF7-A1F1-BFD1EE191887\", \"Name\": \"butter, softened\", \"Amount\": 150, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"866A64D5-469D-4432-9D5A-E5529C9338F7\", \"Name\": \"creamy cheese spread or mayo-cream base\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"9508AD1C-C95B-4301-87A4-14BE39169D36\", \"Name\": \"Charcuterie platter — salami slices\", \"Amount\": 16, \"Unit\": \"\", \"Order\": 4}, {\"Id\": \"1D001B6C-198E-4E76-992F-0E0B27E16E99\", \"Name\": \"Charcuterie platter — crisp lettuce leaves\", \"Amount\": 1, \"Unit\": \"head\", \"Order\": 5}, {\"Id\": \"0C86E135-CA61-4738-AE23-B6FE3A1D3881\", \"Name\": \"Charcuterie platter — pickles, sliced\", \"Amount\": 8, \"Unit\": \"\", \"Order\": 6}, {\"Id\": \"8C413E47-23CF-4918-8344-1C29AE645AC4\", \"Name\": \"Charcuterie platter — green olives\", \"Amount\": 12, \"Unit\": \"\", \"Order\": 7}]",
+  "Instructions": "[{\"Id\": \"56BB56F2-A8ED-4A80-B36D-E1C96F05AB27\", \"StepNumber\": 1, \"Text\": \"Roll the bread slices flat with a rolling pin.\"}, {\"Id\": \"1FB03ED3-5296-4D1E-BA51-A9ABBF7D18E4\", \"StepNumber\": 2, \"Text\": \"Press the flattened slices into a muffin pan and bake until they form golden crispy cups.\"}, {\"Id\": \"A1938048-C419-472C-9547-13B35F170B7C\", \"StepNumber\": 3, \"Text\": \"Beat the softened butter with the creamy cheese spread into a pale, airy topping and keep it chilled.\"}, {\"Id\": \"B1F49BEB-B821-435B-AA78-8082B5BDDBD0\", \"StepNumber\": 4, \"Text\": \"Wash and dry the lettuce, then slice the pickles.\"}, {\"Id\": \"AC0BC34D-71D4-41BB-AC52-3C4BC509EDA1\", \"StepNumber\": 5, \"Text\": \"Arrange the salami slices around the platter in a scalloped pattern.\"}, {\"Id\": \"0818CBB5-C933-4508-8D24-2E135F0DED94\", \"StepNumber\": 6, \"Text\": \"Fill each crispy bread cup with the creamy topping and a leaf of lettuce.\"}, {\"Id\": \"BA57D482-F1A5-4337-BA2C-C051D27E56D2\", \"StepNumber\": 7, \"Text\": \"Finish the platter with pickles and olives and serve right away.\"}]",
+  "ExportedAt": "2026-12-02T10:41:52",
+  "LastModified": "2026-12-02T10:41:52"
  }
 ]
