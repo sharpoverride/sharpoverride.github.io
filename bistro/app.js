@@ -223,6 +223,10 @@ function getCategoryIconIndex(category) {
 }
 
 function getCategoryIconSvg(category) {
+  if (category && category.trim().toUpperCase() === 'TMX') {
+    // Thermomix silhouette: mixing bowl with lid/cup + base with selector dial
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h4v2H8z"/><path d="M5 5h10l-1.2 9H6.2L5 5z"/><path d="M5.4 8H3.5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h2.3"/><rect x="4" y="14" width="17" height="7" rx="2"/><circle cx="17.5" cy="17.5" r="1.5"/><path d="M7.5 17.5h5"/></svg>`;
+  }
   const index = getCategoryIconIndex(category);
   const svgs = [
     // 0: Utensils
