@@ -5776,28 +5776,6 @@
   ]
  },
  {
-  "Id": "4A01B957-1F9E-45AB-95F6-3658186ECEB6",
-  "Title": "Aperitiv rapid pentru petreceri și musafiri",
-  "Description": "Un aperitiv simplu și apreciat de toată lumea, ideal pentru orice întâlnire cu musafiri. Recomandată pentru 4 porții.",
-  "ImageUrl": "images/recipes/tmx-228602070307909.jpg",
-  "VideoUrl": "https://www.facebook.com/reel/228602070307909",
-  "VideoEmbedUrl": "https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F228602070307909&show_text=false&width=267&t=0",
-  "PrepTime": "00:15:00",
-  "CookTime": "00:10:00",
-  "Servings": 4,
-  "Difficulty": 1,
-  "CuisineType": "TMX",
-  "IsFavorite": 0,
-  "Ingredients": "[{\"Id\": \"A98CC619-8392-4800-878B-AA8D0BB8E5B9\", \"Name\": \"vezi lista în video\", \"Amount\": 1, \"Unit\": \"\", \"Order\": 1}]",
-  "Instructions": "[{\"Id\": \"FF375428-EA3A-4DD7-9999-44C6AABEC778\", \"StepNumber\": 1, \"Text\": \"Urmărește videoclipul de mai sus pentru pașii compleți.\"}]",
-  "ExportedAt": "2026-12-01T17:43:35",
-  "LastModified": "2026-12-01T17:43:35",
-  "Categories": [
-   "TMX",
-   "Aperitiv"
-  ]
- },
- {
   "Id": "B2234B39-257E-49B1-B785-183B2804D28D",
   "Title": "Preparat cremos cu avocado",
   "Description": "O idee simplă și gustoasă de a transforma avocado copt într-un preparat cremos. Recomandată pentru 4 porții.",
