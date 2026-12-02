@@ -2141,3 +2141,11 @@ h1, h2, h3, h4, h5, h6 {
 .\[\&_svg\]\:fill-none svg{
   fill: none;
 }
+
+/* Uniform aligned recipe card grid */
+.recipe-cards-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:1.5rem;align-items:stretch}
+@media(min-width:640px){.recipe-cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.recipe-cards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.recipe-card{display:flex;flex-direction:column;height:100%}
+.recipe-card-body{display:flex;flex-direction:column;flex:1 1 auto}
+.recipe-card-footer{margin-top:auto}

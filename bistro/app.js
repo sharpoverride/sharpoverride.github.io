@@ -444,7 +444,7 @@ function recipeCardHtml(recipe) {
        </div>`;
 
   return `
-    <div class="break-inside-avoid mb-6 bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group cursor-pointer relative"
+    <div class="recipe-card bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 group cursor-pointer relative"
          onclick="window.location.hash='#/recipes/${recipe.Id}'">
         <div class="relative overflow-hidden aspect-[4/3]">
             ${imageTag}
@@ -462,12 +462,12 @@ function recipeCardHtml(recipe) {
             </div>
         </div>
 
-        <div class="p-5">
-            <h3 class="font-title font-bold text-lg mb-2 text-primary leading-tight group-hover:text-accent transition-colors">${escapeHtml(recipe.Title)}</h3>
+        <div class="p-5 recipe-card-body">
+            <h3 class="font-title font-bold text-lg mb-2 text-primary leading-tight line-clamp-2 group-hover:text-accent transition-colors">${escapeHtml(recipe.Title)}</h3>
             
             <p class="text-sm text-gray-500 line-clamp-2 mb-4">${escapeHtml(recipe.Description)}</p>
             
-            <div class="flex items-center justify-between text-xs text-gray-400 font-medium border-t border-gray-100 pt-4">
+            <div class="recipe-card-footer flex items-center justify-between text-xs text-gray-400 font-medium border-t border-gray-100 pt-4">
                 <div class="flex items-center gap-1.5">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
@@ -505,7 +505,7 @@ function renderMasonryGrid(recipes) {
     `;
   }
   return `
-    <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 animate-fade-in-up">
+    <div class="recipe-cards-grid animate-fade-in-up">
       ${recipes.map(recipeCardHtml).join('')}
     </div>
   `;
