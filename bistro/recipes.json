@@ -4806,5 +4806,41 @@
   "Instructions": "[{\"Id\": \"6CE46C48-A196-4EC4-B25A-FA7FA595A3FD\", \"StepNumber\": 1, \"Text\": \"Urmărește videoclipul de mai sus pentru pașii compleți.\"}]",
   "ExportedAt": "2026-12-01T17:43:35",
   "LastModified": "2026-12-01T17:43:35"
+ },
+ {
+  "Id": "0E03085D-EC3C-4F58-9BA9-F21022F9ADB0",
+  "Title": "Banana, Caramel & Peanut Butter Cake",
+  "Description": "KiloRețete's cake with bananas, caramel and peanut butter — the post above shows the full recipe and photos.",
+  "ImageUrl": null,
+  "VideoUrl": "https://www.facebook.com/story.php?story_fbid=1413305876831284&id=100044556548758",
+  "VideoEmbedUrl": "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fstory.php%3Fstory_fbid%3D1413305876831284%26id%3D100044556548758&show_text=true&width=500",
+  "PrepTime": "00:20:00",
+  "CookTime": "00:40:00",
+  "Servings": 8,
+  "Difficulty": 2,
+  "CuisineType": "TMX",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"26AC05BF-6DF7-495C-9C59-6C6CE791AD0D\", \"Name\": \"see the post above\", \"Amount\": 1, \"Unit\": \"\", \"Order\": 1}]",
+  "Instructions": "[{\"Id\": \"0FFBFAF4-CC66-4325-A715-0DD53C975CEC\", \"StepNumber\": 1, \"Text\": \"Prepare it along the post above.\"}]",
+  "ExportedAt": "2026-12-02T09:28:00",
+  "LastModified": "2026-12-02T09:28:00"
+ },
+ {
+  "Id": "F19D1456-F1EE-407C-A4A2-BB8A03AB2AD0",
+  "Title": "Chef Nicolaie's Celebration Cake",
+  "Description": "Chef Nicolaie Tomescu's cake the fans are raving about — see the post above for the recipe and photos.",
+  "ImageUrl": null,
+  "VideoUrl": "https://www.facebook.com/100044556548758/posts/1580823297056263",
+  "VideoEmbedUrl": "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2F100044556548758%2Fposts%2F1580823297056263&show_text=true&width=500",
+  "PrepTime": "00:20:00",
+  "CookTime": "00:40:00",
+  "Servings": 8,
+  "Difficulty": 2,
+  "CuisineType": "TMX",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"91625215-EE2B-47C8-B294-8CFE6C2EE1E4\", \"Name\": \"see the post above\", \"Amount\": 1, \"Unit\": \"\", \"Order\": 1}]",
+  "Instructions": "[{\"Id\": \"D03873D4-7A98-4D4F-BDA8-DDD081E2FDF9\", \"StepNumber\": 1, \"Text\": \"Prepare it along the post above.\"}]",
+  "ExportedAt": "2026-12-02T09:28:00",
+  "LastModified": "2026-12-02T09:28:00"
  }
 ]
