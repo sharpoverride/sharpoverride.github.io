@@ -249,13 +249,38 @@ function getCategoryIconSvg(category) {
   return svgs[index];
 }
 
+// --- CATEGORIES HELPER (supports Categories array + comma-separated CuisineType) ---
+function getRecipeCategories(recipe) {
+  if (!recipe) return [];
+  const raw = [];
+  if (Array.isArray(recipe.Categories) && recipe.Categories.length > 0) {
+    for (const c of recipe.Categories) {
+      if (typeof c === 'string') raw.push(...c.split(','));
+    }
+  } else if (typeof recipe.CuisineType === 'string' && recipe.CuisineType.trim()) {
+    raw.push(...recipe.CuisineType.split(','));
+  }
+  const seen = new Set();
+  const result = [];
+  for (const item of raw) {
+    const clean = item.trim();
+    if (clean && !seen.has(clean)) {
+      seen.add(clean);
+      result.push(clean);
+    }
+  }
+  return result;
+}
+
 // --- SIDEBAR & MENU ---
 function renderSidebarCategories() {
   const cuisines = new Set();
   for (const r of allRecipes) {
-    if (r.CuisineType) cuisines.add(r.CuisineType);
+    for (const c of getRecipeCategories(r)) {
+      cuisines.add(c);
+    }
   }
-  const sortedCuisines = Array.from(cuisines).sort();
+  const sortedCuisines = Array.from(cuisines).sort((a, b) => a.localeCompare(b, 'ro'));
   
   const listContainer = document.getElementById('categories-list');
   const area = document.getElementById('categories-area');
@@ -449,10 +474,14 @@ function recipeCardHtml(recipe) {
         <div class="relative overflow-hidden aspect-[4/3]">
             ${imageTag}
             
-            <!-- Cuisine Badge -->
-            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-wider shadow-sm z-10">
-                ${escapeHtml(recipe.CuisineType)}
-            </span>
+            <!-- Cuisine Badges -->
+            <div class="absolute top-3 left-3 right-3 flex flex-wrap gap-1.5 z-10 pointer-events-none">
+                ${getRecipeCategories(recipe).map(cat => `
+                  <span class="bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-primary uppercase tracking-wider shadow-sm">
+                      ${escapeHtml(cat)}
+                  </span>
+                `).join('')}
+            </div>
 
             <!-- Quick View Overlay -->
             <div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px] z-10">
@@ -711,8 +740,10 @@ function renderRecipeDetail(recipeId) {
           </div>
           
           <div class="flex flex-col justify-center">
-              <div class="flex items-center gap-3 mb-2">
-                <span class="text-accent font-bold uppercase tracking-wider">${escapeHtml(recipe.CuisineType)}</span>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                ${getRecipeCategories(recipe).map(cat => `
+                  <a href="#/cuisine/${encodeURIComponent(cat)}" class="text-accent hover:underline font-bold uppercase tracking-wider text-sm bg-accent/10 px-3 py-0.5 rounded-full">${escapeHtml(cat)}</a>
+                `).join('')}
                 ${isCustom ? `<span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded font-semibold uppercase tracking-wider">Modificat Local</span>` : ''}
               </div>
               <div class="flex items-start gap-4 mb-6">
@@ -1086,8 +1117,8 @@ function renderRecipeForm(recipe = null) {
                       <input type="text" id="form-title" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none" required value="${isEdit ? escapeHtml(recipe.Title) : ''}" />
                   </div>
                   <div class="space-y-2">
-                      <label class="block text-sm font-bold text-gray-700">Categorie culinară *</label>
-                      <input type="text" id="form-cuisine" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none" required placeholder="ex: Desert, Soup, Italian" value="${isEdit ? escapeHtml(recipe.CuisineType) : ''}" />
+                      <label class="block text-sm font-bold text-gray-700">Categorii (separate prin virgulă) *</label>
+                      <input type="text" id="form-cuisine" class="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-accent/20 focus:border-accent outline-none" required placeholder="ex: TMX, Desert, Italiană" value="${isEdit ? escapeHtml(getRecipeCategories(recipe).join(', ')) : ''}" />
                   </div>
               </div>
 
@@ -1292,9 +1323,11 @@ function renderRecipeForm(recipe = null) {
       return;
     }
     
+    const parsedCategories = Array.from(new Set(cuisine.split(',').map(c => c.trim()).filter(Boolean)));
     const formFields = {
       Title: title,
-      CuisineType: cuisine,
+      CuisineType: parsedCategories[0] || cuisine,
+      Categories: parsedCategories,
       Description: desc,
       Servings: servings,
       Difficulty: diff,
@@ -1517,7 +1550,7 @@ function renderNotFound() {
 function filterRecipes(query, category = null, onlyFavorites = false) {
   let list = allRecipes;
   if (category) {
-    list = list.filter(r => r.CuisineType === category);
+    list = list.filter(r => getRecipeCategories(r).includes(category));
   }
   if (onlyFavorites) {
     list = list.filter(r => r.IsFavorite);
@@ -1529,7 +1562,7 @@ function filterRecipes(query, category = null, onlyFavorites = false) {
   return list.filter(r => {
     const titleMatch = r.Title && r.Title.toLowerCase().includes(q);
     const descMatch = r.Description && r.Description.toLowerCase().includes(q);
-    const cuisineMatch = r.CuisineType && r.CuisineType.toLowerCase().includes(q);
+    const cuisineMatch = getRecipeCategories(r).some(c => c.toLowerCase().includes(q));
     
     // Check ingredients list names
     const ingMatch = r.Ingredients && r.Ingredients.some(ing => ing.Name && ing.Name.toLowerCase().includes(q));
