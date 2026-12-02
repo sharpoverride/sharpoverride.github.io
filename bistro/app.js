@@ -688,24 +688,64 @@ let currentRecipeServings = 4;
 let checkedIngredientsSet = new Set();
 let focusModeStepIndex = 0;
 
-// Play embedded video directly inside the hero container (removes poster & blocking overlays)
-function playRecipeHeroVideo(recipeId) {
+// Open recipe video in a properly sized (uncropped) modal lightbox
+function openRecipeVideoModal(recipeId) {
   const recipe = allRecipes.find(r => r.Id === recipeId);
   if (!recipe) return;
-  const box = document.getElementById('recipe-hero-media');
-  if (!box) return;
 
-  if (recipe.VideoEmbedUrl) {
-    let embedUrl = recipe.VideoEmbedUrl;
-    if (embedUrl.includes('video.php') && !embedUrl.includes('autoplay=')) {
+  if (!recipe.VideoEmbedUrl) {
+    if (recipe.VideoUrl) window.open(recipe.VideoUrl, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  closeRecipeVideoModal();
+
+  const isPost = recipe.VideoEmbedUrl.includes('post.php');
+  let embedUrl = recipe.VideoEmbedUrl;
+  if (!isPost) {
+    // Size Facebook video plugin cleanly to match the vertical reel modal
+    embedUrl = embedUrl
+      .replace(/width=\d+/, 'width=340')
+      .replace(/height=\d+/, 'height=604');
+    if (!embedUrl.includes('autoplay=')) {
       embedUrl += (embedUrl.includes('?') ? '&' : '?') + 'autoplay=true';
     }
-    box.innerHTML = `
-      <iframe src="${embedUrl}" title="${escapeHtml(recipe.Title)}" class="w-full h-full" style="border:none;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen scrolling="no"></iframe>
-    `;
-  } else if (recipe.VideoUrl) {
-    window.open(recipe.VideoUrl, '_blank', 'noopener,noreferrer');
   }
+
+  const modal = document.createElement('div');
+  modal.id = 'recipe-video-modal';
+  modal.className = 'video-modal-backdrop';
+  modal.onclick = (e) => { if (e.target === modal) closeRecipeVideoModal(); };
+  modal.innerHTML = `
+    <div class="video-modal-card ${isPost ? 'video-modal-post' : 'video-modal-reel'}">
+      <div class="video-modal-header">
+        <span class="video-modal-title">${escapeHtml(recipe.Title)}</span>
+        <button type="button" class="video-modal-close" onclick="closeRecipeVideoModal()" aria-label="Închide">&times;</button>
+      </div>
+      <div class="video-modal-frame-wrap ${isPost ? 'is-post' : 'is-reel'}">
+        <iframe src="${embedUrl}" title="${escapeHtml(recipe.Title)}" style="border:none;width:100%;height:100%;" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen scrolling="${isPost ? 'yes' : 'no'}"></iframe>
+      </div>
+      ${recipe.VideoUrl ? `
+        <div class="video-modal-footer">
+          <a href="${recipe.VideoUrl}" target="_blank" rel="noopener noreferrer" class="video-external-link">
+            Deschide pe Facebook ↗
+          </a>
+        </div>
+      ` : ''}
+    </div>
+  `;
+  document.body.appendChild(modal);
+  document.addEventListener('keydown', handleVideoModalEsc);
+}
+
+function handleVideoModalEsc(e) {
+  if (e.key === 'Escape') closeRecipeVideoModal();
+}
+
+function closeRecipeVideoModal() {
+  const existing = document.getElementById('recipe-video-modal');
+  if (existing) existing.remove();
+  document.removeEventListener('keydown', handleVideoModalEsc);
 }
 
 function renderRecipeDetail(recipeId) {
@@ -761,7 +801,7 @@ function renderRecipeDetail(recipeId) {
                         </div>`
                    }
                   ${hasVideo ? `
-                    <div class="video-play-overlay" onclick="playRecipeHeroVideo('${recipe.Id}')" role="button" tabindex="0" aria-label="Pornește videoclipul rețetei" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();playRecipeHeroVideo('${recipe.Id}');}">
+                    <div class="video-play-overlay" onclick="openRecipeVideoModal('${recipe.Id}')" role="button" tabindex="0" aria-label="Pornește videoclipul rețetei" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecipeVideoModal('${recipe.Id}');}">
                         <span class="video-play-btn" title="${isFbVideo ? 'Pornește video' : 'Deschide postarea'}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;">
                               <polygon points="6 4 20 12 6 20 6 4"/>
@@ -769,37 +809,28 @@ function renderRecipeDetail(recipeId) {
                         </span>
                     </div>
                   ` : ''}
-                  <div class="hero-focus-bar">
-                       <button class="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white px-5 py-2.5 rounded-xl font-bold flex items-center gap-2.5 transition-colors border border-white/30 pointer-events-auto"
-                               onclick="event.stopPropagation(); openFocusMode()">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                          </svg>
-                          Modul Gătit (Focus)
-                      </button>
-                  </div>
               </div>
-              ${hasVideo ? `
-                <div class="hero-media-actions">
-                    <button type="button" class="video-inline-btn" onclick="playRecipeHeroVideo('${recipe.Id}')">
+              <div class="hero-media-actions">
+                  ${hasVideo ? `
+                    <button type="button" class="video-inline-btn" onclick="openRecipeVideoModal('${recipe.Id}')">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                           <polygon points="6 4 20 12 6 20 6 4"/>
                         </svg>
                         ${isFbVideo ? 'Redă Video' : 'Deschide Postarea'}
                     </button>
-                    <button type="button" class="focus-inline-btn" onclick="openFocusMode()">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-                        </svg>
-                        Modul Gătit (Focus)
-                    </button>
-                    ${recipe.VideoUrl ? `
-                      <a href="${recipe.VideoUrl}" target="_blank" rel="noopener noreferrer" class="video-external-link">
-                        Deschide original ↗
-                      </a>
-                    ` : ''}
-                </div>
-              ` : ''}
+                  ` : ''}
+                  <button type="button" class="focus-inline-btn" onclick="openFocusMode()">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                      </svg>
+                      Modul Gătit (Focus)
+                  </button>
+                  ${recipe.VideoUrl ? `
+                    <a href="${recipe.VideoUrl}" target="_blank" rel="noopener noreferrer" class="video-external-link">
+                      Deschide original ↗
+                    </a>
+                  ` : ''}
+              </div>
           </div>
           
           <div class="flex flex-col justify-center">
