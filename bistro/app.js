@@ -1645,6 +1645,14 @@ function renderNotFound() {
 }
 
 // --- CORE FILTER ENGINE ---
+function normalizeForSearch(text) {
+  if (!text) return '';
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
 function filterRecipes(query, category = null, onlyFavorites = false) {
   let list = allRecipes;
   if (category) {
@@ -1654,16 +1662,16 @@ function filterRecipes(query, category = null, onlyFavorites = false) {
     list = list.filter(r => r.IsFavorite);
   }
   
-  if (!query) return list;
+  const q = normalizeForSearch(query).trim();
+  if (!q) return list;
   
-  const q = query.trim().toLowerCase();
   return list.filter(r => {
-    const titleMatch = r.Title && r.Title.toLowerCase().includes(q);
-    const descMatch = r.Description && r.Description.toLowerCase().includes(q);
-    const cuisineMatch = getRecipeCategories(r).some(c => c.toLowerCase().includes(q));
+    const titleMatch = r.Title && normalizeForSearch(r.Title).includes(q);
+    const descMatch = r.Description && normalizeForSearch(r.Description).includes(q);
+    const cuisineMatch = getRecipeCategories(r).some(c => normalizeForSearch(c).includes(q));
     
     // Check ingredients list names
-    const ingMatch = r.Ingredients && r.Ingredients.some(ing => ing.Name && ing.Name.toLowerCase().includes(q));
+    const ingMatch = r.Ingredients && r.Ingredients.some(ing => ing.Name && normalizeForSearch(ing.Name).includes(q));
     
     return titleMatch || descMatch || cuisineMatch || ingMatch;
   });
