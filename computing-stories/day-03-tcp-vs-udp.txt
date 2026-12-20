@@ -1,6 +1,6 @@
-Day 3. TCP versus UDP: reliability is a choice, not a virtue.
+Day 3. TCP versus UDP.
 
-Your video call freezes for two seconds. One packet was lost, and a sender is retransmitting a frame that is already useless: by the time it arrives, the conversation has moved on, and everything behind it waited. In a game the same failure is rubber-banding: better a slightly wrong now than a perfectly correct half-second ago. "TCP is reliable, UDP is fast" hides the real question: which guarantees does each message need: delivery, ordering, timeliness, and what do they cost?
+Your video call freezes for two seconds. One packet was lost, and a sender is retransmitting a frame that is already useless: by the time it arrives, the conversation has moved on, and everything behind it waited. In a game the same failure is rubber-banding. You'd rather have a slightly wrong position now than a perfectly correct one from half a second ago. People say, TCP is reliable, UDP is fast, and that kind of hides the real question, which is: what does each message actually need? Delivery? Ordering? Timeliness? And what do those cost?
 
 What TCP actually promises.
 
@@ -8,30 +8,26 @@ TCP presents an ordered, reliable byte stream over a network that drops, reorder
 
 Two windows are often confused: the receiver's advertised window, which is flow control, and the congestion window, cwnd, which protects the network. The sending rate is bounded by the smaller.
 
-The arithmetic that bites: the Mathis bound.
+The arithmetic: the Mathis bound.
 
 Classic congestion control is AIMD: grow the congestion window by about one segment per round trip, halve it on loss. The window sawtooths, sending on the order of W squared segments between losses, the sawtooth's area, W its peak, one lost, so the loss rate p is roughly 2 over W squared, up to constants. That gives the Mathis bound: throughput is approximately the segment size divided by the round-trip time, times 1.22 divided by the square root of p.
 
-With a segment size of 1460 bytes and a round-trip time of 100 milliseconds, 0.1 percent loss caps a classic flow at about 4.5 megabits per second, and 1 percent at about 1.4 megabits, however fat the link. Two lessons: throughput is inversely proportional to round-trip time, so distance is expensive; and it falls only with the square root of loss, so loss must drop fourfold to double throughput. A second ceiling binds too: throughput is at most the window divided by the round-trip time. The original 16-bit window caps you at 64 kilobytes per round trip, about 5.2 megabits per second at 100 milliseconds, hence window scaling; filling a gigabit, 100 millisecond path needs 12.5 megabytes in flight, and a window below that bandwidth-delay product idles the pipe every round trip. Caveat: the bound describes Reno-style AIMD. CUBIC, Linux's default, and Google's BBR, which models bottleneck bandwidth and minimum round-trip time rather than reacting to loss, deliberately escape it.
+With a segment size of 1460 bytes and a round-trip time of 100 milliseconds, 0.1 percent loss caps a classic flow at about 4.5 megabits per second, and 1 percent at about 1.4 megabits, however fat the link. Two things fall out of that. Throughput is inversely proportional to round-trip time, so distance costs you. And it only falls with the square root of loss, so loss has to drop fourfold before throughput doubles. A second ceiling binds too: throughput is at most the window divided by the round-trip time. The original 16-bit window caps you at 64 kilobytes per round trip, about 5.2 megabits per second at 100 milliseconds, hence window scaling; filling a gigabit, 100 millisecond path needs 12.5 megabytes in flight, and a window below that bandwidth-delay product idles the pipe every round trip. One caveat: that bound describes Reno-style AIMD. CUBIC, which is Linux's default, and Google's BBR, which models bottleneck bandwidth and minimum round-trip time instead of reacting to loss, both get around it on purpose.
 
 TCP's structural cost is head-of-line blocking: bytes must be delivered in order, so one lost segment stalls everything behind it, including data that arrived perfectly, which is why a single lost packet stalled every HTTP/2 stream sharing one connection.
 
-UDP: the contract you choose.
+UDP, then.
 
-UDP is ports, a length and a checksum: no connection, ordering, retransmission or congestion control. The application picks its semantics per message. DNS sends one query and, if lost, asks again: a handshake would double the latency for nothing. Games and WebRTC send fresh state rather than retransmitting stale positions, interpolate over gaps, and add selective reliability only for events that must land. "UDP is faster" usually means "we stopped paying for guarantees we did not need."
+UDP is ports, a length and a checksum: no connection, ordering, retransmission or congestion control. The application picks its semantics per message. DNS sends one query and, if lost, asks again: a handshake would double the latency for nothing. Games and WebRTC send fresh state rather than retransmitting stale positions, interpolate over gaps, and add selective reliability only for events that must land. When people say UDP is faster, usually what they mean is, we stopped paying for guarantees we didn't need.
 
-The synthesis: QUIC.
+And then there's QUIC.
 
-QUIC, RFC 9000 from 2021, which carries HTTP/3, rebuilds a reliable transport in user space on UDP, but scopes reliability per stream, so a lost packet stalls only its own stream. TLS 1.3 is folded into the handshake: one round trip to first data, and zero round trips for returning clients, though early data can be replayed, so only for idempotent requests. Connections are named by connection IDs, not the IP and port pair, so a phone switching Wi-Fi to mobile data keeps them alive; most headers are encrypted so middleboxes cannot ossify what they cannot read. Why UDP underneath? Every NAT and firewall already passes it, while a new IP protocol number would be blocked: deployability beat cleanliness. Congestion control remains. QUIC changes where reliability is scoped, not whether the network is protected.
+QUIC, RFC 9000 from 2021, which carries HTTP/3, rebuilds a reliable transport in user space on UDP, but scopes reliability per stream, so a lost packet stalls only its own stream. TLS 1.3 is folded into the handshake: one round trip to first data, and zero round trips for returning clients, though early data can be replayed, so only for idempotent requests. Connections are named by connection IDs, not the IP and port pair, so a phone switching Wi-Fi to mobile data keeps them alive; most headers are encrypted, so middleboxes can't freeze the protocol in place by depending on what they can read. Why build it on UDP? Because every NAT and firewall already passes UDP, and a new IP protocol number would just get blocked. Being deployable mattered more than being clean. Congestion control is still there, by the way. QUIC changes where reliability is scoped. It doesn't drop protection for the network.
 
-Where it bites.
+The failure modes.
 
-Stack two reliable layers and they fight: TCP inside TCP sets two retransmission timers against each other and throughput collapses, which is why modern VPNs, WireGuard and QUIC-based tunnels, run over UDP. Reliability must be owned by exactly one layer. At the other extreme, nothing stops a UDP application flooding a congested path; RFC 8085 asks UDP applications to implement their own congestion control, and spoofable addresses enable reflection attacks. And sometimes TCP is simply right: file transfer, database replication, SSH.
-
-Challenge.
-
-A game sends: (a) player positions, 30 per second; (b) "picked up the key" events; (c) chat. For each, say whether you want delivery, ordering and retransmission, and what happens on loss. Then: positions and chat share one TCP connection and a position packet is lost. What goes wrong for chat, and how does QUIC fix it? Finally: segment size 1460 bytes, round-trip time 80 milliseconds, 0.25 percent loss. Estimate the classic AIMD cap, and what loss rate doubles it?
+Stack two reliable layers and they fight each other. TCP inside TCP means two retransmission timers working against each other, and throughput collapses. That's why modern VPNs, WireGuard and the QUIC-based tunnels, run over UDP. One layer should own reliability, not two. At the other extreme, nothing stops a UDP application flooding a congested path; RFC 8085 asks UDP applications to implement their own congestion control, and spoofable addresses enable reflection attacks. And sometimes TCP is just the right answer: file transfer, database replication, SSH.
 
 Question to carry today.
 
-Where in the software you use does a late-but-correct answer lose to a prompt-but-approximate one, and does the transport underneath know the difference?
+Where in your software does a late but correct answer lose to a prompt but approximate one? And does the transport underneath know the difference?
