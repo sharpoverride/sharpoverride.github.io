@@ -6,46 +6,131 @@
 <title>Computing Stories — one idea a day</title>
 <meta name="description" content="One computer science idea a day, told through the people behind it. Listen or read, in order.">
 <style>
-  :root { color-scheme: light dark; --bg:#faf6ef; --ink:#221d16; --muted:#6f6455; --card:#fffdf8; --line:#e4dac8; --accent:#b3543f; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#171410; --ink:#f0e8da; --muted:#a89a85; --card:#201b15; --line:#38302a; --accent:#e08a6d; } }
+  :root { color-scheme: light dark; --bg:#faf6ef; --ink:#221d16; --muted:#6f6455; --card:#fffdf8; --line:#e4dac8; --accent:#b3543f;
+    --shadow-card: 0 1px 2px rgb(60 45 25 / .05), 0 8px 24px rgb(60 45 25 / .06);
+    --shadow-card-hover: 0 2px 4px rgb(60 45 25 / .06), 0 18px 42px rgb(60 45 25 / .12);
+    --shadow-player: 0 18px 50px rgb(43 32 18 / .22), 0 4px 14px rgb(43 32 18 / .12); }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171410; --ink:#f0e8da; --muted:#a89a85; --card:#201b15; --line:#38302a; --accent:#e08a6d;
+    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 10px 28px rgb(0 0 0 / .32);
+    --shadow-card-hover: 0 2px 6px rgb(0 0 0 / .4), 0 20px 46px rgb(0 0 0 / .45);
+    --shadow-player: 0 18px 50px rgb(0 0 0 / .55), 0 4px 14px rgb(0 0 0 / .4); } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family: Georgia, 'Times New Roman', serif; padding-bottom: 7.5rem; }
-  header { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 1rem; }
-  .kicker { font-family: system-ui, sans-serif; text-transform: uppercase; letter-spacing:.18em; font-size:.78rem; color:var(--accent); font-weight:700; }
-  h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height:1.05; margin:.4rem 0 .8rem; }
-  .lede { font-size:1.18rem; line-height:1.6; color:var(--muted); max-width: 42rem; margin:0; }
-  .stats { font-family: system-ui, sans-serif; font-size:.9rem; color:var(--muted); margin-top:1.2rem; display:flex; gap:1.4rem; flex-wrap:wrap; }
-  main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display:grid; gap:1.1rem; }
-  .card { display:grid; grid-template-columns: 10.5rem 1fr; gap:1.4rem; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:1.3rem; transition: border-color .2s, box-shadow .2s; }
-  .card.active { border-color: var(--hue); box-shadow: 0 10px 34px rgb(0 0 0 / .10); }
-  .art { position:relative; border-radius:14px; min-height:10.5rem; display:grid; place-items:center; color:#fff; background: linear-gradient(150deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #1c1712)); overflow:hidden; }
-  .art svg { width:62%; height:auto; opacity:.95; }
-  .art .num { position:absolute; right:.7rem; bottom:.35rem; font-family: system-ui, sans-serif; font-weight:800; font-size:1.5rem; opacity:.55; }
-  .meta { font-family: system-ui, sans-serif; text-transform:uppercase; letter-spacing:.1em; font-size:.76rem; color:var(--muted); margin:.15rem 0 .35rem; }
-  h2 { font-size:1.55rem; margin:0 0 .3rem; line-height:1.2; }
-  .people { font-style:italic; color:var(--accent); margin:0 0 .55rem; }
-  .hook { line-height:1.6; color:var(--muted); margin:0 0 1rem; max-width:38rem; }
-  .actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; font-family: system-ui, sans-serif; }
-  button, .dl { font: inherit; font-size:.92rem; border-radius:999px; padding:.5rem 1.05rem; cursor:pointer; text-decoration:none; }
-  .play { background:var(--hue); color:#fff; border:1px solid var(--hue); font-weight:700; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:
+      radial-gradient(60rem 28rem at 85% -8rem, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
+      var(--bg);
+    color:var(--ink); font-family: Georgia, 'Times New Roman', serif; padding-bottom: 8.5rem; -webkit-font-smoothing: antialiased; }
+  body::before { content:""; display:block; height:3px;
+    background: linear-gradient(90deg, transparent, var(--accent) 18%, #c98a4b 50%, var(--accent) 82%, transparent); opacity:.75; }
+  header { position:relative; max-width: 62rem; margin: 0 auto; padding: 4.2rem 1.25rem 2.2rem; }
+  header::after { content:""; position:absolute; left:1.25rem; right:1.25rem; bottom:0; height:1px;
+    background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent); }
+  .kicker { display:flex; align-items:center; gap:.8rem; font-family: system-ui, sans-serif; text-transform: uppercase;
+    letter-spacing:.22em; font-size:.76rem; color:var(--accent); font-weight:700; margin:0; }
+  .kicker::after { content:""; height:1px; width:3.2rem; background: color-mix(in srgb, var(--accent) 55%, transparent); }
+  h1 { font-size: clamp(2.6rem, 6.5vw, 4.3rem); line-height:1.02; letter-spacing:-.015em; margin:.55rem 0 .9rem; font-weight:600; }
+  .lede { font-size:1.2rem; line-height:1.65; color:var(--muted); max-width: 42rem; margin:0; }
+  .stats { font-family: system-ui, sans-serif; font-size:.85rem; letter-spacing:.02em; color:var(--muted);
+    margin-top:1.6rem; display:flex; gap:.55rem; flex-wrap:wrap; }
+  .stats span { padding:.38rem .8rem; border:1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius:999px;
+    background: color-mix(in srgb, var(--card) 72%, transparent); box-shadow: 0 1px 2px rgb(60 45 25 / .04); }
+  main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; display:grid; gap:1.15rem; }
+  .card { display:grid; grid-template-columns: 10.5rem 1fr; gap:1.5rem; background:var(--card);
+    border:1px solid color-mix(in srgb, var(--line) 78%, transparent); border-radius:20px; padding:1.35rem;
+    box-shadow: var(--shadow-card);
+    transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease; }
+  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--hue) 42%, var(--line));
+    box-shadow: var(--shadow-card-hover), 0 12px 34px color-mix(in srgb, var(--hue) 16%, transparent); }
+  .card.active { border-color: color-mix(in srgb, var(--hue) 65%, var(--line));
+    box-shadow: var(--shadow-card-hover), 0 0 0 1px color-mix(in srgb, var(--hue) 35%, transparent),
+      0 14px 38px color-mix(in srgb, var(--hue) 20%, transparent); }
+  .art { position:relative; border-radius:15px; min-height:10.5rem; display:grid; place-items:center; color:#fff; overflow:hidden;
+    background: linear-gradient(150deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #1c1712));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -18px 34px rgb(0 0 0 / .18), 0 8px 20px color-mix(in srgb, var(--hue) 28%, transparent); }
+  .art::after { content:""; position:absolute; inset:0;
+    background: radial-gradient(120% 90% at 18% 8%, rgb(255 255 255 / .20), transparent 55%); pointer-events:none; }
+  .art svg { width:62%; height:auto; opacity:.95; transition: transform .45s cubic-bezier(.22,.8,.3,1); }
+  .card:hover .art svg { transform: scale(1.045); }
+  .art .num { position:absolute; right:.75rem; bottom:.4rem; font-family: system-ui, sans-serif; font-weight:800; font-size:1.5rem; opacity:.55; }
+  .body { display:flex; flex-direction:column; min-width:0; }
+  .meta { font-family: system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; color:var(--muted); margin:.2rem 0 .4rem; }
+  h2 { font-size:1.58rem; margin:0 0 .32rem; line-height:1.18; letter-spacing:-.01em; }
+  .people { font-style:italic; color: color-mix(in srgb, var(--hue) 78%, var(--ink)); margin:0 0 .6rem; }
+  .hook { line-height:1.62; color:var(--muted); margin:0 0 1.1rem; max-width:38rem; }
+  .actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; font-family: system-ui, sans-serif; margin-top:auto; }
+  button, .dl { font: inherit; font-size:.92rem; border-radius:999px; padding:.52rem 1.08rem; cursor:pointer; text-decoration:none;
+    transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
+  button:active, .dl:active { transform: translateY(1px) scale(.985); }
+  button:focus-visible, .dl:focus-visible, #seek:focus-visible { outline:2px solid color-mix(in srgb, var(--hue, var(--accent)) 75%, transparent); outline-offset:2px; }
+  .play { background:var(--hue); color:#fff; border:1px solid var(--hue); font-weight:700;
+    box-shadow: 0 5px 16px color-mix(in srgb, var(--hue) 34%, transparent); }
+  .play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--hue) 42%, transparent);
+    background: color-mix(in srgb, var(--hue) 88%, #fff); }
   .read { background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .dl { color:var(--muted); border:1px solid transparent; }
-  .transcript { margin-top:1.2rem; border-top:1px solid var(--line); padding-top:1rem; line-height:1.75; font-size:1.04rem; max-width:42rem; }
-  .transcript p { margin:0 0 1rem; }
-  footer { max-width:62rem; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:.95rem; line-height:1.6; }
-  #player { position:fixed; left:0; right:0; bottom:0; background:color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(12px); border-top:1px solid var(--line); padding:.8rem 1.25rem calc(.8rem + env(safe-area-inset-bottom)); }
-  #player .inner { max-width:62rem; margin:0 auto; display:flex; align-items:center; gap:1rem; font-family: system-ui, sans-serif; }
-  #toggle { width:3rem; height:3rem; border-radius:50%; border:none; background:var(--accent); color:#fff; font-size:1.05rem; cursor:pointer; flex:none; }
-  .nav { background:none; border:none; color:var(--ink); font-size:1.15rem; cursor:pointer; padding:.3rem; }
+  .read:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+    background: color-mix(in srgb, var(--hue) 7%, transparent); transform: translateY(-1px); }
+  .dl { margin-left:auto; color:var(--muted); border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
+    background: color-mix(in srgb, var(--bg) 55%, transparent); font-weight:600; letter-spacing:.02em; }
+  .dl::before { content:"↓"; margin-right:.45rem; font-weight:700; color: color-mix(in srgb, var(--hue) 80%, var(--muted)); }
+  .dl:hover { color:var(--ink); border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+    background: color-mix(in srgb, var(--hue) 8%, transparent); transform: translateY(-1px); }
+  .transcript { display:grid; grid-template-rows: 0fr; opacity:0; visibility:hidden;
+    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .3s ease, visibility 0s linear .45s; }
+  .transcript.open { grid-template-rows: 1fr; opacity:1; visibility:visible;
+    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease .05s, visibility 0s; }
+  .transcript-inner { overflow:hidden; min-height:0; }
+  .transcript-inner > :first-child { margin-top:1.2rem; border-top:1px solid var(--line); padding-top:1.05rem; }
+  .transcript p { line-height:1.78; font-size:1.04rem; max-width:42rem; margin:0 0 1rem; }
+  footer { max-width:62rem; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:.95rem; line-height:1.65; }
+  #player { --now-hue: var(--accent); position:fixed; left:1rem; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom));
+    max-width:62rem; margin:0 auto; border-radius:22px; border:1px solid color-mix(in srgb, var(--line) 72%, transparent);
+    background: color-mix(in srgb, var(--card) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+    box-shadow: var(--shadow-player), inset 0 1px 0 rgb(255 255 255 / .35);
+    padding:.85rem 1.1rem; z-index:10; animation: player-in .45s cubic-bezier(.22,.8,.3,1); }
+  @keyframes player-in { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
+  #player .inner { display:flex; align-items:center; gap:.9rem; font-family: system-ui, sans-serif; }
+  #thumb { flex:none; width:3rem; height:3rem; border-radius:13px; display:grid; place-items:center; color:#fff;
+    font-weight:800; font-size:.95rem; letter-spacing:.04em;
+    background: linear-gradient(150deg, var(--now-hue), color-mix(in srgb, var(--now-hue) 55%, #1c1712));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 6px 16px color-mix(in srgb, var(--now-hue) 38%, transparent);
+    transition: background .35s ease; }
+  #toggle { width:3rem; height:3rem; border-radius:50%; border:none; background:var(--now-hue); color:#fff; font-size:1.02rem;
+    cursor:pointer; flex:none; box-shadow: 0 7px 20px color-mix(in srgb, var(--now-hue) 45%, transparent);
+    transition: transform .18s ease, box-shadow .18s ease, background .35s ease; }
+  #toggle:hover { transform: scale(1.06); box-shadow: 0 9px 26px color-mix(in srgb, var(--now-hue) 52%, transparent); }
+  #toggle:active { transform: scale(.96); }
+  .nav { background:none; border:none; color:var(--muted); font-size:1.05rem; cursor:pointer; width:2.3rem; height:2.3rem;
+    border-radius:50%; display:grid; place-items:center; flex:none;
+    transition: background-color .18s ease, color .18s ease, transform .18s ease; }
+  .nav:hover { background: color-mix(in srgb, var(--now-hue) 12%, transparent); color:var(--ink); transform: scale(1.07); }
   #now { min-width:0; flex:1; }
-  #nowTitle { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  #seek { width:100%; accent-color: var(--accent); }
-  #times { font-size:.8rem; color:var(--muted); display:flex; justify-content:space-between; }
-  #speed { background:transparent; border:1px solid var(--line); color:var(--ink); }
+  #nowTitle { font-weight:700; font-size:.95rem; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:.3rem; }
+  #seek { --progress:0%; -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:999px; cursor:pointer; margin:0;
+    background: linear-gradient(90deg, var(--now-hue) var(--progress), color-mix(in srgb, var(--line) 85%, transparent) var(--progress)); }
+  #seek::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:#fff;
+    border:2px solid var(--now-hue); box-shadow: 0 2px 8px rgb(0 0 0 / .25); transition: transform .15s ease; }
+  #seek::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  #seek::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid var(--now-hue);
+    box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
+  #times { font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; margin-top:.28rem; font-variant-numeric: tabular-nums; }
+  #speed { background: color-mix(in srgb, var(--card) 60%, transparent); border:1px solid var(--line); color:var(--ink);
+    font-weight:600; min-width:3.4rem; }
+  #speed:hover { border-color: color-mix(in srgb, var(--now-hue) 55%, var(--line));
+    background: color-mix(in srgb, var(--now-hue) 10%, transparent); transform: translateY(-1px); }
   @media (max-width: 640px) {
-    .card { grid-template-columns: 1fr; }
+    header { padding-top:3rem; }
+    .card { grid-template-columns: 1fr; padding:1.1rem; gap:1.1rem; }
     .art { min-height:8.5rem; }
     .art svg { width:34%; }
+    #player { left:.6rem; right:.6rem; bottom:calc(.6rem + env(safe-area-inset-bottom)); padding:.7rem .8rem; border-radius:19px; }
+    #player .inner { gap:.55rem; }
+    #thumb { display:none; }
+    .nav { width:2rem; height:2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    html { scroll-behavior:auto; }
   }
 </style>
 </head>
@@ -73,7 +158,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-01-cap-theorem.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>Eric Brewer spent the late 1990s in two places at once. At Berkeley he taught and did research. At Inktomi, the company he had co-founded, he helped build search engines and web caches that ran not on one large machine but on clusters of smaller ones, spread across rooms and, increasingly, across the country.</p>
 <p>That second job taught him something the first one had not quite said out loud. On a single machine, you can be careful. You lock the data, you update it, you unlock it, and everyone who reads it afterwards sees the new value. On a cluster, the machines have to agree with each other over a network, and networks have a habit of going quiet at the wrong moment. A cable is cut. A switch fails. One half of the system can no longer hear the other half, and neither half knows whether the other is dead or merely out of earshot.</p>
 <p>In July 2000 Brewer was invited to give a keynote to the distributed computing community, the people who studied exactly this kind of problem. He wanted to tell them what running real systems had taught him, which was roughly this: the properties they liked to ask for could not all be had at once, and the web companies were quietly choosing which ones to give up.</p>
@@ -92,7 +177,7 @@
 <p>Two data centres lose contact with each other. Both keep accepting work. In the first, customers add likes to a counter. In the second, they also add likes. When the connection returns, the two counters merge without any trouble. But now suppose the value is a bank balance of 100 euros, and each side accepts a withdrawal of 80 euros, on the rule that the balance must never go below zero. Why does the counter merge safely while the balance does not? And what would the bank have to give up, during the partition, to keep its rule?</p>
 <p>Question to carry today</p>
 <p>When a system you rely on goes quiet in one place but keeps answering in another, which promise is it keeping — and which one has it quietly set aside?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="2" data-title="Sorting and Timsort" data-src="day-02-sorting-and-timsort.mp3" style="--hue:#3f6fb5">
@@ -110,7 +195,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-02-sorting-and-timsort.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>Narrator: Day 2. Sorting: the algorithm that refuses to start from scratch.</p>
 <p>A logistics dashboard re-sorts two hundred thousand delivery records every few seconds. Almost nothing changes between refreshes: a few dozen new parcels appear, a handful of statuses flip. A naive sort treats this nearly sorted list as if it were shuffled chaos and pays full price every time. The sort inside your programming language does not. It notices that the data is already mostly in order, and exploits that. That observation, that real data has structure, is the whole design of Timsort.</p>
 <p>The lower bound, stated precisely.</p>
@@ -129,7 +214,7 @@
 <p>Question to carry today.</p>
 <p>Where in the software you use does data arrive already almost sorted, and is anything in your stack actually exploiting that, or paying full price every time?</p>
 <p>If you would like to feel the adaptivity claim rather than take it on faith, ask me in chat for the experiment script. At n equals one hundred thousand, already sorted input takes exactly ninety-nine thousand, nine hundred and ninety-nine comparisons, while shuffled input takes about one point five three million.</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="3" data-title="TCP vs UDP" data-src="day-03-tcp-vs-udp.mp3" style="--hue:#3f8a6d">
@@ -147,7 +232,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-03-tcp-vs-udp.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>Your video call freezes for two seconds. One packet was lost, and a sender is retransmitting a frame that is already useless: by the time it arrives, the conversation has moved on, and everything behind it waited. In a game the same failure is rubber-banding: better a slightly wrong now than a perfectly correct half-second ago. &quot;TCP is reliable, UDP is fast&quot; hides the real question: which guarantees does each message need: delivery, ordering, timeliness, and what do they cost?</p>
 <p>What TCP actually promises.</p>
 <p>TCP presents an ordered, reliable byte stream over a network that drops, reorders and duplicates packets, using per-byte sequence numbers and cumulative acknowledgements: &quot;everything up to N arrived&quot;, with SACK to report holes. Loss is repaired two ways: fast retransmit after three duplicate acknowledgements, and a timer, the RTO, set by RFC 6298 to a smoothed round-trip time plus four times the round-trip variation (the Jacobson and Karels estimator), with Karn&#x27;s rule forbidding round-trip samples from retransmitted segments, since you cannot tell which copy the acknowledgement belongs to.</p>
@@ -166,7 +251,7 @@
 <p>A game sends: (a) player positions, 30 per second; (b) &quot;picked up the key&quot; events; (c) chat. For each, say whether you want delivery, ordering and retransmission, and what happens on loss. Then: positions and chat share one TCP connection and a position packet is lost. What goes wrong for chat, and how does QUIC fix it? Finally: segment size 1460 bytes, round-trip time 80 milliseconds, 0.25 percent loss. Estimate the classic AIMD cap, and what loss rate doubles it?</p>
 <p>Question to carry today.</p>
 <p>Where in the software you use does a late-but-correct answer lose to a prompt-but-approximate one, and does the transport underneath know the difference?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="4" data-title="B-trees" data-src="day-04-b-trees.mp3" style="--hue:#7a5fb0">
@@ -184,7 +269,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-04-b-trees.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>A query lands on a table with a hundred million rows, and the answer comes back in milliseconds, from a disk. A balanced binary search tree would need about 27 node visits to find that row, and if each visit were a separate disk read, the query would crawl. The index that actually answered did it in three page reads. The trick was not a better comparison. It was refusing to make the tree binary at all.</p>
 <p>The definition, and the cost model that forces it.</p>
 <p>A B-tree, from Bayer and McCreight in 1972, is a balanced search tree whose nodes are disk pages. In the original formulation a page holds between k and 2k keys, so an internal node has between k plus 1 and 2k plus 1 children. Every leaf sits at exactly the same depth, and the tree grows only when the root itself splits. The design follows from a cost model later formalised as the external-memory model, by Aggarwal and Vitter in 1988: data moves between memory and storage in blocks of B items, and what you pay for is block transfers, not comparisons. In that model a comparison-based search needs on the order of log base B of N transfers, and a B-tree, one node per block, with fanout on the order of B, achieves it. A binary tree pays on the order of log base 2 of N, a factor of about log base 2 of B more. Inside a page, comparisons are nearly free: binary-searching a thousand keys costs ten comparisons and zero extra input-output. So the B-tree spends comparisons lavishly to save transfers.</p>
@@ -200,7 +285,7 @@
 <p>Pages are 16 kibibytes, internal entries 16 bytes, leaf entries 32 bytes, and the table has a hundred million rows. One: estimate the fanout, the number of leaf pages, the tree height, and the page reads for a point lookup with the root cached. Two: keys double in size, halving the fanout. Does the height change, and how large must the table grow before a fourth level is forced? Three: your primary key is a random UUID and inserts suddenly slow down. Explain, in terms of page splits and cache, what changed, and why a time-ordered key would fix it.</p>
 <p>Question to carry today.</p>
 <p>Where in your stack is the unit of transfer, a page, a cache line, a network packet, quietly dictating the shape of the data structure above it?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="5" data-title="Public-key cryptography" data-src="day-05-public-key-cryptography.mp3" style="--hue:#b08a3f">
@@ -218,7 +303,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-05-public-key-cryptography.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>In the autumn of 1974, Ralph Merkle was an undergraduate at Berkeley, taking a computer security course, and he had a project proposal his instructor did not want.</p>
 <p>Two strangers want to agree on a secret key over a line someone else is listening to in full. Can they share a secret the listener does not have? The accepted answer was no: ciphers had one key that both locked and unlocked, so it first had to travel privately. Lance Hoffman turned the proposal down. Merkle dropped the course and kept working.</p>
 <p>His scheme, Merkle&#x27;s puzzles, showed it could be done. Alice makes a million puzzles, each holding a serial number and a key, each locked so solving one takes moderate work. Bob picks one, solves it, and reads its serial number back over the open line; now they share its key. The listener heard the number, but not which puzzle it came from, so on average she must solve half a million. Bob solved one.</p>
@@ -236,7 +321,7 @@
 <p>An attacker records two sessions and steals the server&#x27;s long-term private key a year later: one old-style TLS with RSA key exchange, one TLS 1.3 with ephemeral X two five five one nine. Which recording can she now decrypt, and what does the stolen key buy her in the other case? Then: at 10 to the power 15 operations per second, how long does a 2 to the power 128 attack take? If an elliptic curve grows from 256 to 384 bits, by what factor does her cost grow, and how many extra bits must RSA add for the same gain?</p>
 <p>Question to carry today</p>
 <p>Every padlock in your browser rests on a maths problem staying hard and an authority staying honest. Which would you notice breaking first — and would you notice at all?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="6" data-title="Virtual memory" data-src="day-06-virtual-memory.mp3" style="--hue:#3f7f8a">
@@ -254,7 +339,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-06-virtual-memory.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>In the late 1950s, Tom Kilburn&#x27;s team at the University of Manchester was designing a machine they called MUSE, later Atlas, and Kilburn kept coming back to a complaint from the people who programmed the machines they already had.</p>
 <p>The fast memory was small, the slow memory large, and the programmer moved things between them. You wrote your program in pieces, called overlays, and your own code called for the next piece to be brought in from the drum, overwriting one you were finished with. It worked, but much of the work was bookkeeping about where your own code currently was, redone whenever the fast memory changed size. Kilburn reckoned getting rid of it might make programmers up to three times as productive.</p>
 <p>His answer, in the Atlas inaugurated in December 1962, was to make the machine do the bookkeeping and lie about the result. Each program got addresses for up to a million words, as if it had a large fast store to itself; behind that were some sixteen thousand words of core memory, backed by drums. The address space was cut into blocks of 512 words, called pages. Thirty-two page-address registers, searched associatively — all compared at once — recorded which pages were in core and where. Touch a page that was not there and the machine stopped the program, fetched it from the drum, perhaps throwing another out, and restarted the instruction as if nothing had happened. Kilburn called it a one-level store. The name that stuck was virtual memory.</p>
@@ -270,7 +355,7 @@
 <p>A process loops repeatedly over an array of 50 pages, in order, and is given 49 frames under least-recently-used eviction. How often does it fault, and why does one more frame change things so completely? Then: two such processes, each looping over its own 30 pages, share 50 frames between them. Neither fits alongside the other. What does Denning&#x27;s rule say to do, and what happens if the operating system instead splits the frames evenly, 25 each?</p>
 <p>Question to carry today</p>
 <p>Where in the systems you use is an indirection like this — a name that does not say where the thing is — quietly doing the work, and what would break if it told the truth?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="7" data-title="The halting problem" data-src="day-07-the-halting-problem.mp3" style="--hue:#555f6e">
@@ -288,7 +373,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-07-the-halting-problem.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>In the spring of 1935, Alan Turing was twenty-two, a fellow of King&#x27;s College, Cambridge, sitting in Max Newman&#x27;s lectures on the foundations of mathematics. Newman was describing a question David Hilbert had posed: is there a mechanical procedure — a definite method, followed without insight or luck — that can take any statement of mathematics and decide whether it is true? Hilbert expected the answer to be yes. He called it the Entscheidungsproblem, the decision problem.</p>
 <p>Turing kept returning to one word in the question. Mechanical. Before anyone could look for such a procedure, or prove there was none, somebody had to say exactly what counted as one. What does a person actually do, when they calculate mechanically? They look at a small part of the page. They write something down. They move their attention. They follow a rule that depends on what they just saw and on the state of their mind, and they do not need to understand why.</p>
 <p>So Turing stripped the person down to those essentials. A tape, divided into squares, stretching as far as needed. A head that reads one square, may write on it, and moves left or right. A finite table of rules: in this state, seeing this symbol, do that, and go to that state. Nothing else. He called such a thing a machine, and a number computable if a machine could print it, digit after digit. The paper, &quot;On Computable Numbers&quot;, appeared in 1936. There were no computers in it. He was not designing one. He was trying to draw a line around the word mechanical, tightly enough to reason about.</p>
@@ -304,7 +389,7 @@
 <p>A company sells a tool that claims to examine any program and report, correctly and always, whether the program will ever divide by zero. Using Rice&#x27;s theorem, explain why the claim cannot hold as stated. Then suppose the tool is weakened in two ways: it may sometimes answer &quot;don&#x27;t know&quot;, or it may sometimes be wrong. For each weakening, say whether the tool becomes possible, and give an example of a real tool that made that choice.</p>
 <p>Question to carry today</p>
 <p>Where in your own work are you asking a tool for a perfect answer to a question that only has a negotiated one?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="8" data-title="Hash tables" data-src="day-08-hash-tables.mp3" style="--hue:#a04f7d">
@@ -322,7 +407,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-08-hash-tables.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>In January 1953, Hans Peter Luhn was working at IBM on a problem that did not look like a problem in data structures. Luhn was an engineer interested in information retrieval: how a machine might find one item among many without reading all of them. The machines he had in mind were not fast. The IBM 701, IBM&#x27;s first commercial scientific computer, had a memory measured in thousands of words, and every comparison cost time that somebody had to account for.</p>
 <p>Suppose you are assembling a program, and the assembler keeps meeting names: LOOP, TOTAL, PRINT. Each name stands for an address. Every time a name appears, the assembler has to look it up in its symbol table. With a few dozen names, you can keep them in a list and scan it. With a few thousand, scanning becomes the work. Sorting helps — binary search needs about log base 2 of n comparisons, so roughly 17 for 100,000 names — but inserting a new name into a sorted list means shifting everything after it, and names arrive in whatever order the programmer wrote them.</p>
 <p>Luhn&#x27;s suggestion, in an internal IBM memorandum that month, was to stop searching altogether. Take the name, run it through some arithmetic that scrambles it into a number, and use that number as the address where the entry lives. If the table has, say, 1,024 slots, compute the scrambled number modulo 1,024 — the remainder after division — and go straight there. Looking up a name and inserting a name become the same operation: compute, jump, check.</p>
@@ -336,7 +421,7 @@
 <p>A service stores sessions in an open-addressing hash table with load factor 0.9. Most lookups are for sessions that exist, but an attacker can send requests with made-up session IDs. Using the probe counts above, estimate how much more work an attacker&#x27;s lookup causes than a normal one, and explain why lowering the resize threshold to 0.7 helps the attacker case far more than the normal case. Then: the team proposes fixing it by switching to chaining at the same load factor. What improves, what gets worse, and does chaining alone stop a hash-flooding attack?</p>
 <p>Question to carry today</p>
 <p>Where in your own systems are you relying on average-case behaviour that an adversary, or just unlucky data, could turn into the worst case?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="9" data-title="Dijkstra, A* and contraction hierarchies" data-src="day-09-dijkstra.mp3" style="--hue:#4f7d3a">
@@ -354,7 +439,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-09-dijkstra.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>Narrator: Day 9 — Dijkstra&#x27;s algorithm, A star, and contraction hierarchies</p>
 <p>Narrator: In 1956, Edsger Dijkstra was a young programmer at the Mathematical Centre in Amsterdam, and he had a demonstration to prepare. A new Dutch computer, the ARMAC, was about to be unveiled, and Dijkstra wanted a problem that people who knew nothing about computers would understand immediately. He settled on the shortest route between two Dutch cities. Anyone could check the answer against a map. The question was whether the machine could find it.</p>
 <p>Narrator: He later told the story of working it out away from his desk. He and his fiancée had gone shopping in Amsterdam one morning; tired, they sat down on a café terrace for coffee. He had no pencil and paper. He just sat there, as he put it, thinking about whether he could do this. Twenty minutes later he had the algorithm. He also had the reason it works, which he considered the more important part, because a demonstration that gives the right answer for Rotterdam to Groningen is worth little if you cannot say why it will be right for the next pair of cities too.</p>
@@ -369,7 +454,7 @@
 <p>Narrator: A colleague proposes speeding up routing by using a heuristic that estimates remaining travel time using the fastest road in the country: straight-line distance divided by maximum speed. A second colleague proposes using average speed on motorways instead, since most of the trip is motorway. Which heuristic is admissible, and what exactly goes wrong with the other one — not just &quot;it might be wrong&quot;, but construct a small example where it returns a route that is not the fastest. Then: your map now has a road whose travel time depends on when you enter it, rush hour being slower. Does Dijkstra&#x27;s settling argument still work? What property of the travel-time function do you need?</p>
 <p>Narrator: Question to carry today.</p>
 <p>Narrator: Where do you pay in advance — preprocessing, indexing, caching — so that the moment of the question becomes cheap, and what does that payment make harder to change?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="10" data-title="Garbage collection" data-src="day-10-garbage-collection.mp3" style="--hue:#8a6d3f">
@@ -387,7 +472,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-10-garbage-collection.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>How a program can allocate memory all day and rarely pay to tidy it.</p>
 <p>In 1959, John McCarthy was at MIT (the Massachusetts Institute of Technology), building Lisp for symbolic expressions rather than fixed arrays. Lisp built lists from small two-pointer cells, constantly: intermediate lists appeared, were used once, and were dropped. When a cell stopped mattering depended on what the computation did next.</p>
 <p>Returning cells by hand was fragile: too early, and a pointer later led into reused memory; forgotten, and the store filled with unusable cells. Whether a cell is still needed depends on the computation&#x27;s whole future, which one function&#x27;s writer often cannot know.</p>
@@ -407,7 +492,7 @@
 <p>A is black, B is grey, and B holds the only reference to white C. The mutator runs A dot x equals C, then B dot x equals null, with no write barrier. What happens to C, and why? Give two single changes, one acting on each store, that would each save C, and say what each costs. If only A dot x equals C ran and B were left alone, would C survive? Explain using the invariant.</p>
 <p>Question to carry through the day</p>
 <p>A cache entry nobody will read again is reachable, so it survives. Where else do we settle for a checkable over-approximation because the exact question is too hard or expensive to answer?</p>
-        </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="11" data-title="Error-correcting codes" data-src="day-11-error-correcting-codes.mp3" style="--hue:#3f5fb5">
@@ -425,7 +510,7 @@
           <button class="read" type="button" aria-expanded="false">Read the story</button>
           <a class="dl" href="day-11-error-correcting-codes.mp3" download>MP3</a>
         </div>
-        <div class="transcript" hidden>
+        <div class="transcript"><div class="transcript-inner">
 <p>Narrator: Day eleven. Error-correcting codes.</p>
 <p>Narrator: In nineteen forty-seven, Richard Hamming was a mathematician at Bell Laboratories, and fairly low in the queue for machine time. The relay computers there were booked by other people during the week, so Hamming submitted his calculations to run over the weekend and came in on Monday expecting results. Two weekends in a row, he found nothing. An error had occurred early in the run, the machine had noticed, and, with no operator present to deal with it, it had simply dropped his job and moved on to the next one. He later recalled his reaction plainly: &quot;Damn it, if the machine can detect an error, why can&#x27;t it locate the position of the error and correct it?&quot;</p>
 <p>Narrator: The machines could detect errors because of a parity bit: one extra bit appended to each block, chosen so the total number of ones is even. If a single bit flips somewhere, the count becomes odd and the machine knows something is wrong. But that is all it knows. The parity check says that an error happened, not where, and every position in the block is equally suspect. On a weekday an operator could sort it out; at the weekend the only safe move was to stop. Worse, if two bits flip, the count is even again and the error passes unseen.</p>
@@ -438,7 +523,7 @@
 <p>Narrator: Hamming got his weekends back, in effect. The machine no longer needed a person standing by for the common case, and, just as important, the extended code knew when the damage was beyond it and said so instead of guessing.</p>
 <p>Narrator: Challenge. E C C memory uses eight check bits for sixty-four data bits. First, show that seven check bits would in principle suffice to correct any single flipped bit in a sixty-four-bit word, by counting the syndromes the decoder needs to distinguish, so the eighth bit is buying something else. Then a vendor claims a cleverer decoder for the same seventy-two comma sixty-four code could also correct any two flipped bits. Show this is impossible for any decoder, by counting how many seventy-two-bit words would be needed if every pattern of up to two errors had to be uniquely correctable.</p>
 <p>Narrator: Question for the day. Some systems correct errors silently, others only detect them and ask for the data again. What decides which is right, and why does memory almost always choose correction while a network protocol usually chooses retransmission?</p>
-        </div>
+        </div></div>
       </div>
     </article>
 </main>
@@ -448,6 +533,7 @@
 
 <div id="player" hidden>
   <div class="inner">
+    <div id="thumb" aria-hidden="true">01</div>
     <button class="nav" id="prev" type="button" aria-label="Previous story">⏮</button>
     <button id="toggle" type="button" aria-label="Play or pause">▶</button>
     <button class="nav" id="next" type="button" aria-label="Next story">⏭</button>
@@ -476,6 +562,9 @@ function load(i, autoplay = true) {
   const card = cards[i];
   audio.src = card.dataset.src;
   document.getElementById('nowTitle').textContent = 'Day ' + card.dataset.day + ' — ' + card.dataset.title;
+  player.style.setProperty('--now-hue', card.style.getPropertyValue('--hue'));
+  document.getElementById('thumb').textContent = String(card.dataset.day).padStart(2, '0');
+  seek.style.setProperty('--progress', '0%');
   player.hidden = false;
   cards.forEach((c, j) => {
     c.classList.toggle('active', j === i);
@@ -492,8 +581,8 @@ cards.forEach((card, i) => {
   const readBtn = card.querySelector('.read');
   const transcript = card.querySelector('.transcript');
   readBtn.addEventListener('click', () => {
-    const open = transcript.hidden;
-    transcript.hidden = !open;
+    const open = !transcript.classList.contains('open');
+    transcript.classList.toggle('open', open);
     readBtn.setAttribute('aria-expanded', open);
     readBtn.textContent = open ? 'Hide the story' : 'Read the story';
   });
@@ -502,7 +591,8 @@ cards.forEach((card, i) => {
 toggle.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
 document.getElementById('prev').addEventListener('click', () => current > 0 && load(current - 1));
 document.getElementById('next').addEventListener('click', () => current < cards.length - 1 && load(current + 1));
-audio.addEventListener('play', () => toggle.textContent = '⏸');
+audio.addEventListener('play', () => { toggle.textContent = '⏸';
+  if (current >= 0) cards[current].querySelector('.play').innerHTML = '⏸&nbsp; Playing'; });
 audio.addEventListener('pause', () => {
   toggle.textContent = '▶';
   if (current >= 0) cards[current].querySelector('.play').innerHTML = '▶&nbsp; Listen';
@@ -511,9 +601,11 @@ audio.addEventListener('ended', () => { if (current < cards.length - 1) load(cur
 audio.addEventListener('loadedmetadata', () => document.getElementById('dur').textContent = fmt(audio.duration));
 audio.addEventListener('timeupdate', () => {
   document.getElementById('cur').textContent = fmt(audio.currentTime);
-  if (audio.duration) seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+  if (audio.duration) { seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+    seek.style.setProperty('--progress', (audio.currentTime / audio.duration * 100) + '%'); }
 });
-seek.addEventListener('input', () => { if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; });
+seek.addEventListener('input', () => { seek.style.setProperty('--progress', (seek.value / 10) + '%');
+  if (audio.duration) audio.currentTime = seek.value / 1000 * audio.duration; });
 const speeds = [1, 1.25, 1.5, 2, 0.75];
 let speedIdx = 0;
 document.getElementById('speed').addEventListener('click', e => {
