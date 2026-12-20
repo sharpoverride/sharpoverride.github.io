@@ -1,0 +1,31 @@
+Day 6. Virtual memory.
+
+In the late 1950s, Tom Kilburn's team at the University of Manchester was designing a machine they called MUSE, later Atlas, and Kilburn kept coming back to a complaint from the people who programmed the machines they already had.
+
+The fast memory was small, the slow memory large, and the programmer moved things between them. You wrote your program in pieces, called overlays, and your own code called for the next piece to be brought in from the drum, overwriting one you were finished with. It worked, but much of the work was bookkeeping about where your own code currently was, redone whenever the fast memory changed size. Kilburn reckoned getting rid of it might make programmers up to three times as productive.
+
+His answer, in the Atlas inaugurated in December 1962, was to make the machine do the bookkeeping and lie about the result. Each program got addresses for up to a million words, as if it had a large fast store to itself; behind that were some sixteen thousand words of core memory, backed by drums. The address space was cut into blocks of 512 words, called pages. Thirty-two page-address registers, searched associatively — all compared at once — recorded which pages were in core and where. Touch a page that was not there and the machine stopped the program, fetched it from the drum, perhaps throwing another out, and restarted the instruction as if nothing had happened. Kilburn called it a one-level store. The name that stuck was virtual memory.
+
+The lie buys more than convenience. Addresses no longer say where anything is, so two programs can both use address 1000 and mean different things, and cannot write over each other. A page can be marked read-only, so code is shared and a stray write faults instead of corrupting. And the operating system can promise what it has not paid for: hand out addresses now, supply memory only when a page is first touched.
+
+The hard part was the choice forced whenever core filled: which page goes back to the drum? Guess wrong and the program asks for it again a moment later. In 1969, László Bélády at IBM showed the obvious policy could misbehave unexpectedly. Evict the longest-resident page — first in, first out — and more frames, the slots pages live in, can mean more faults: his references 1 2 3 4 1 2 5 1 2 3 4 5 fault nine times with three frames, ten with four. The extra frame changes which pages are resident, and a policy that knows nothing about use keeps the wrong ones. Least-recently-used eviction cannot do this: what it holds with k frames is always a subset of what it holds with k plus one, so more memory never hurts. That inclusion property is the whole proof.
+
+A few years earlier, Peter Denning at MIT had asked the other question: not which page to evict, but how much memory a program needs. Take the pages it has touched in its last tau references; that set is its working set. Programs spend long stretches inside a small group of pages, then move to another — the locality that makes the scheme work. Denning's rule: run a program only if its working set is in memory. Run too many at once and each keeps losing pages the others took; the machine moves pages instead of running anything. That collapse is thrashing, and its cure is not a cleverer eviction policy but running fewer programs.
+
+The edge is sharp. In simulation, a program working twelve pages at a time faults on about 9 percent of references with eleven frames and 0.5 percent with twelve. A loop cycling through fifty pages with forty-nine frames faults on every reference, because the page it needs next is always the one just evicted; the fiftieth frame and it faults fifty times, once per page, then never again.
+
+Kilburn's registers grew into the page table, a tree the hardware walks to turn a virtual address into a physical one. With 4-kibibyte pages, a kibibyte being 1024 bytes, and with 48-bit addresses, a flat table would need 2 to the power 36 entries — 512 gibibytes of table. So the table is itself paged, four levels of 512 entries, existing only where addresses are used; a densely mapped gigabyte needs about 2 mebibytes of leaf tables. Recent translations are cached in the TLB (translation lookaside buffer), a small associative store: Kilburn's thirty-two registers, grown up.
+
+The lie has edges. Copy-on-write lets a process fork — duplicate itself — sharing every page and copying only those either side writes, which is why starting a Unix program is cheap; touch everything afterwards and you pay anyway. Memory-mapping a file makes cache and file one thing, until a write fault goes to disk and a store instruction takes milliseconds. And an operating system that overcommits, promising more memory than it has, must eventually choose a process to kill when everyone asks at once.
+
+Kilburn's programmers wanted to stop writing overlay code. What they got was an indirection everything since is built on: isolation, shared libraries, memory-mapped files, the cheap fork. Your programs' addresses still do not say where anything is. That was the point.
+
+The scenes are dramatised; the people, dates and technical claims are as documented.
+
+Challenge
+
+A process loops repeatedly over an array of 50 pages, in order, and is given 49 frames under least-recently-used eviction. How often does it fault, and why does one more frame change things so completely? Then: two such processes, each looping over its own 30 pages, share 50 frames between them. Neither fits alongside the other. What does Denning's rule say to do, and what happens if the operating system instead splits the frames evenly, 25 each?
+
+Question to carry today
+
+Where in the systems you use is an indirection like this — a name that does not say where the thing is — quietly doing the work, and what would break if it told the truth?

@@ -1,0 +1,31 @@
+Day 4. B-trees: the tree that grew sideways.
+
+A query lands on a table with a hundred million rows, and the answer comes back in milliseconds, from a disk. A balanced binary search tree would need about 27 node visits to find that row, and if each visit were a separate disk read, the query would crawl. The index that actually answered did it in three page reads. The trick was not a better comparison. It was refusing to make the tree binary at all.
+
+The definition, and the cost model that forces it.
+
+A B-tree, from Bayer and McCreight in 1972, is a balanced search tree whose nodes are disk pages. In the original formulation a page holds between k and 2k keys, so an internal node has between k plus 1 and 2k plus 1 children. Every leaf sits at exactly the same depth, and the tree grows only when the root itself splits. The design follows from a cost model later formalised as the external-memory model, by Aggarwal and Vitter in 1988: data moves between memory and storage in blocks of B items, and what you pay for is block transfers, not comparisons. In that model a comparison-based search needs on the order of log base B of N transfers, and a B-tree, one node per block, with fanout on the order of B, achieves it. A binary tree pays on the order of log base 2 of N, a factor of about log base 2 of B more. Inside a page, comparisons are nearly free: binary-searching a thousand keys costs ten comparisons and zero extra input-output. So the B-tree spends comparisons lavishly to save transfers.
+
+The arithmetic.
+
+Take a 16 kibibyte page, 16-byte internal entries, key plus child pointer, and 32-byte leaf entries. Fanout is about 1024, a leaf holds 512 keys, and a hundred million keys need 195,313 leaf pages under just 191 parents: three levels, root to leaf. A trillion keys need five levels, against roughly 40 node visits for a balanced binary tree. The height is also stubborn: halve the fanout, or drop every page to 70 percent fill, and a hundred million keys still fit in three levels, because height is logarithmic in the fanout. In practice the root and upper levels live in the buffer cache, so a point lookup often costs one real disk read: the leaf.
+
+How it stays balanced: split, don't rotate.
+
+Search descends one path, choosing a child by comparing against the node's separator keys. Insertion puts the key in a leaf. If the leaf overflows, it splits in half and pushes a separator into its parent, which may split in turn. Height increases only when the root splits, which is exactly how all leaves stay at the same depth without rotations. Deletion is the mirror: borrow from a sibling, or merge two half-empty pages. The B-plus tree variant, which most databases actually use, stores data only in the leaves, keeps separator keys in internal pages, maximising fanout, and links leaves left to right, so a range scan descends once and then walks: 10,000 consecutive keys cost the three-page descent plus about 20 leaf pages read in order. A sorted array matches that scan but pays about 50 million entry shifts per insert at this size. A hash index cannot answer the range at all, because hashing destroys order.
+
+Where it lives.
+
+PostgreSQL's default index is a B-tree in 8 kilobyte pages, a Lehman and Yao B-plus tree whose right-links let searches survive concurrent splits. InnoDB goes further: with 16 kilobyte pages, the table is a B-plus tree, the clustered index, with whole rows in its leaves, while secondary indexes store the primary key in their leaves and pay a second descent to fetch the row. Same structure, two different answers to "what does a leaf hold?", each with a price.
+
+Where it bites.
+
+B-trees update in place, so writes pay what reads save: changing one small row dirties a whole page, and random inserts split pages all over the tree. That is the write amplification that log-structured merge trees, in RocksDB and Cassandra, avoid by appending and compacting later, at the cost of messier reads. Fill is the quieter trap. Random inserts settle near 69 percent average page fill, a classic result, the natural log of 2, but naive sequential inserts split pages in half and strand them at 50 percent, which is why real engines special-case appends at the right edge, and why bulk-loading a sorted file beats inserting row by row. Large keys shrink fanout directly. Random UUID primary keys — UUID meaning a universally unique identifier, here a random 128-bit ID — scatter inserts across every leaf instead of appending, turning a cache-friendly right edge into a working set of the whole tree.
+
+Challenge.
+
+Pages are 16 kibibytes, internal entries 16 bytes, leaf entries 32 bytes, and the table has a hundred million rows. One: estimate the fanout, the number of leaf pages, the tree height, and the page reads for a point lookup with the root cached. Two: keys double in size, halving the fanout. Does the height change, and how large must the table grow before a fourth level is forced? Three: your primary key is a random UUID and inserts suddenly slow down. Explain, in terms of page splits and cache, what changed, and why a time-ordered key would fix it.
+
+Question to carry today.
+
+Where in your stack is the unit of transfer, a page, a cache line, a network packet, quietly dictating the shape of the data structure above it?

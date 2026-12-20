@@ -1,0 +1,39 @@
+Day 10. Garbage collection.
+
+How a program can allocate memory all day and rarely pay to tidy it.
+
+In 1959, John McCarthy was at MIT (the Massachusetts Institute of Technology), building Lisp for symbolic expressions rather than fixed arrays. Lisp built lists from small two-pointer cells, constantly: intermediate lists appeared, were used once, and were dropped. When a cell stopped mattering depended on what the computation did next.
+
+Returning cells by hand was fragile: too early, and a pointer later led into reused memory; forgotten, and the store filled with unusable cells. Whether a cell is still needed depends on the computation's whole future, which one function's writer often cannot know.
+
+McCarthy's 1960 Lisp paper described something else. Keep a free-storage list; when it runs out, stop and find which cells can still be reached from the base registers — the roots, in modern language: stack variables, globals and registers. Mark everything reached by following pointers, then sweep the store, returning unmarked cells to the free list.
+
+That is mark-and-sweep. It never proves a cell is finished; it proves a cell is reachable, and treats the rest as garbage. Reachability safely over-approximates usefulness: a reachable cell might never be read again, but an unreachable one cannot be read, as the program has no path to it. Cycles cause no trouble either, unlike reference counting, where dead objects pointing at each other keep each other's counts above zero.
+
+The cost: marking visits every live object, sweeping walks the whole heap, and the program stops throughout. A bigger heap means fewer, longer pauses.
+
+Copying only the survivors
+
+In 1970, C. J. Cheney changed what the work is proportional to: split the heap in two, allocate in one half by bumping a pointer, and when it fills, copy reachable objects tightly into the other half and abandon the first. Dead objects are never visited; work follows live data, not heap size. No separate queue is needed: a scan pointer chases the allocation pointer, and the gap between them is the copied-but-unscanned objects. The price is space — half the heap sits empty — and copying a mostly-live heap moves everything to reclaim very little.
+
+Henry Lieberman and Carl Hewitt, in MIT's Smalltalk world in 1983, watched how long objects actually live. Most died almost immediately — iterators, temporary strings, intermediate results — while a minority lived long. This weak generational hypothesis is empirical, not a theorem, but holds often enough to build on.
+
+So split the heap by age. New objects go into a small nursery, collected often by copying; survivors of a few collections are promoted to an old generation, collected rarely. Suppose a program allocates 500 megabytes per second into a 256-megabyte nursery, and 2 per cent of those bytes are still reachable when it fills, about every 0.51 seconds. The collector copies 5.12 megabytes and reclaims the other 250.88 megabytes by ignoring them — 10 megabytes per second of copying against 500 of allocation. At 50 per cent survival, each collection would copy 128 megabytes. The design bets on that 2 per cent; large caches break it.
+
+One catch: old objects may point to young ones, and those pointers are roots for nursery collection. Rather than scan the whole old generation, a write barrier — compiler-inserted code on pointer stores — marks a card, a fixed-size chunk of old generation, dirty when such a pointer is written. Only dirty cards are scanned.
+
+Collecting while the program runs
+
+For the old generation, collectors learned to mark concurrently while the program — the mutator — changes pointers underneath. In 1978, Edsger Dijkstra, Leslie Lamport and three colleagues gave the race a precise shape. Colour objects white (not yet reached), grey (reached, outgoing pointers not yet followed) or black (reached and fully scanned). The invariant is that no black object points directly to a white one. If it holds, then when no grey objects remain, every white object is genuinely unreachable: any path from a root would have to cross from black to white somewhere.
+
+The mutator can break it with two ordinary stores. A is black, B is grey, and B points to white C. Store C into A, then overwrite B's pointer with null. Now already-scanned A holds the only reference to C, the collector will not revisit A this cycle, and live C stays white and is reclaimed. Both stores were needed; storing into A alone is harmless while B still leads the collector to C. A write barrier intervenes at one store: shade C grey when stored into a black object (Dijkstra's insertion barrier), or shade the old value grey before overwriting it (Yuasa's snapshot-at-the-beginning barrier, 1990). The second keeps everything reachable at the cycle's start alive until the next cycle, producing floating garbage that died meanwhile but is collected later.
+
+Collectors in the Java virtual machine (JVM), V eight and Go combine these moves. McCarthy could not tell which cells were finished, so he asked which could still be reached; everything since asks that less often, over less heap, without making the program wait.
+
+Challenge
+
+A is black, B is grey, and B holds the only reference to white C. The mutator runs A dot x equals C, then B dot x equals null, with no write barrier. What happens to C, and why? Give two single changes, one acting on each store, that would each save C, and say what each costs. If only A dot x equals C ran and B were left alone, would C survive? Explain using the invariant.
+
+Question to carry through the day
+
+A cache entry nobody will read again is reachable, so it survives. Where else do we settle for a checkable over-approximation because the exact question is too hard or expensive to answer?

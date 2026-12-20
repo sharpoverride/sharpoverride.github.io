@@ -1,0 +1,35 @@
+Day 5. Public-key cryptography.
+
+In the autumn of 1974, Ralph Merkle was an undergraduate at Berkeley, taking a computer security course, and he had a project proposal his instructor did not want.
+
+Two strangers want to agree on a secret key over a line someone else is listening to in full. Can they share a secret the listener does not have? The accepted answer was no: ciphers had one key that both locked and unlocked, so it first had to travel privately. Lance Hoffman turned the proposal down. Merkle dropped the course and kept working.
+
+His scheme, Merkle's puzzles, showed it could be done. Alice makes a million puzzles, each holding a serial number and a key, each locked so solving one takes moderate work. Bob picks one, solves it, and reads its serial number back over the open line; now they share its key. The listener heard the number, but not which puzzle it came from, so on average she must solve half a million. Bob solved one.
+
+That gap was the idea, and its flaw was size: it grows only quadratically, so making the listener's job a thousand times harder makes Bob's about thirty times harder. It was rejected by a journal in 1975 and appeared only in 1978, after others had found the better version.
+
+Two of them were at Stanford. In the summer of 1974 Alan Konheim at IBM told Whitfield Diffie, who had been travelling the country looking for anyone allowed to discuss cryptography, to look up Martin Hellman. Hellman was worrying about how anyone would sign an electronic document when a copy is exactly as good as the original.
+
+In the spring of 1975, living in John McCarthy's house, Diffie combined identification friend or foe — an aircraft proving itself by answering a challenge — with one-way enciphering, as Unix used for passwords. Together they suggest a key in two halves: one published, one private, so only the owner can read what the public half locked, or sign as nobody else could.
+
+What Diffie and Hellman published in 1976, in "New Directions in Cryptography", let strangers agree on a key in public. Alice picks a secret a equals 6 and publishes 5 to the power 6, modulo 23, equals 8. Bob picks b equals 15 and publishes 5 to the power 15, modulo 23, equals 19. Alice raises 19 to her secret 6 and gets 2; Bob raises 8 to his secret 15 and also gets 2. The secret was never sent. The listener must work backwards to the exponents — the discrete logarithm problem. Here that takes six multiplications; at proper sizes about 2 to the power 128 operations, roughly 10 to the power 16 years at a generous 10 to the power 15 a second.
+
+A year later at MIT, Rivest, Shamir and Adleman found RSA: publish n, the product of two secret primes; encrypt by raising the message to a public exponent modulo n; decrypt with an exponent only someone who can factor n can compute. A trapdoor one-way function — hard to undo, easy with the secret built in.
+
+The best attack against each family explains the key sizes. Security in bits means the best known attack costs about 2 to the power b operations. AES (the Advanced Encryption Standard) has no shortcut better than trying keys, so 128-bit keys give 128-bit security. Against elliptic curves, Pollard's rho costs the square root of the group size, so a 256-bit curve also gives about 128 bits. Against RSA, the general number field sieve factors far faster than brute force, so NIST (the US standards body) asks for 3072 bits for the same security; at 256 bits the curve doubles to 512 while RSA grows fivefold to 15360. That arithmetic is why the web runs on curves.
+
+In practice, browser and server use public-key operations only at the start, to agree on a symmetric key and check who they are talking to, then encrypt data with a fast authenticated cipher (one that also detects tampering) such as AES-GCM. TLS 1.3 (Transport Layer Security, behind the padlock) does that opening in one round trip, with an ephemeral X two five five one nine key share made for this session and then thrown away, signed by the server's certificate key. It removed encrypting the session secret under the server's long-term RSA key, so stealing that key next year leaves last year's recordings sealed — forward secrecy. Without certificates binding a key to a name, though, you can agree on a good secret with someone in the middle.
+
+None of this hardness is proved, only unsolved for fifty years. Shor's algorithm (1994) would end RSA and curves on a large fault-tolerant quantum computer, while Grover's only halves symmetric security — hence browsers pairing X two five five one nine with ML-KEM, a lattice-based scheme Shor does not break, since recorded traffic can be decrypted later.
+
+At GCHQ, Britain's signals-intelligence agency, Ellis (1970), Cocks (1973) and Williamson (1974) had found the same ideas in secret, classified until 1997. The public version, beginning with a rejected undergraduate project, is the one your browser used this morning.
+
+The scenes are dramatised; the people, dates and technical claims are as documented.
+
+Challenge
+
+An attacker records two sessions and steals the server's long-term private key a year later: one old-style TLS with RSA key exchange, one TLS 1.3 with ephemeral X two five five one nine. Which recording can she now decrypt, and what does the stolen key buy her in the other case? Then: at 10 to the power 15 operations per second, how long does a 2 to the power 128 attack take? If an elliptic curve grows from 256 to 384 bits, by what factor does her cost grow, and how many extra bits must RSA add for the same gain?
+
+Question to carry today
+
+Every padlock in your browser rests on a maths problem staying hard and an authority staying honest. Which would you notice breaking first — and would you notice at all?

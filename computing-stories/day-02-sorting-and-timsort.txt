@@ -1,0 +1,35 @@
+Narrator: Day 2. Sorting: the algorithm that refuses to start from scratch.
+
+A logistics dashboard re-sorts two hundred thousand delivery records every few seconds. Almost nothing changes between refreshes: a few dozen new parcels appear, a handful of statuses flip. A naive sort treats this nearly sorted list as if it were shuffled chaos and pays full price every time. The sort inside your programming language does not. It notices that the data is already mostly in order, and exploits that. That observation, that real data has structure, is the whole design of Timsort.
+
+The lower bound, stated precisely.
+
+Sorting by comparisons has a floor. A comparison sort is a decision tree: each comparison has two outcomes, and the tree must have at least n factorial leaves, one per possible ordering of n distinct elements. A binary tree with n factorial leaves has height at least log base two of n factorial, and by Stirling's approximation, log base two of n factorial is approximately n log base two n, minus n divided by the natural log of two. So every comparison sort needs omega of n log n comparisons in the worst case. This is a theorem about the comparison model, not about sorting itself: counting sort and radix sort escape it by inspecting the keys' bits or digits rather than only comparing pairs, at the cost of assumptions about the key space.
+
+But the lower bound is a worst-case statement over all inputs. It says nothing about inputs that arrive partly ordered, and that gap is where Timsort lives.
+
+Runs, minrun, and galloping.
+
+Timsort, written by Tim Peters in two thousand and two for Python, is a stable, adaptive merge sort. It scans the array once, left to right, identifying runs: maximal stretches that are already non-decreasing, or strictly decreasing, which it reverses in place. Strictness matters, because reversing a run containing equal elements would break stability. A run shorter than a computed minrun, between thirty-two and sixty-four for large inputs in classic Timsort, chosen so that n divided by minrun sits just below a power of two, keeping later merges balanced, is extended to minrun length with binary insertion sort, which is fast on short stretches because it finds each insertion point in big O of log k comparisons.
+
+Runs are pushed onto a stack and merged with neighbours under balance rules, so merges stay between similar-sized runs. That gives big O of n log n worst case, and big O of n on already sorted input: a single run, n minus one comparisons. During a merge, if one run wins many times in a row, Timsort switches to galloping mode: exponential search followed by binary search, copying a whole block at once instead of comparing element by element.
+
+Stability is the quiet feature that makes this composable: sort employees by name, then sort by department, and within each department the name order survives. That is why Java uses TimSort for object arrays, in Arrays dot sort for objects and List dot sort, while primitive arrays, where equal values are indistinguishable and stability is meaningless, get dual-pivot quicksort.
+
+The twist: Powersort.
+
+Timsort's merge policy, the rule deciding which runs to merge when, was a heuristic, and formal verification work in two thousand and fifteen found its invariants could actually be violated. In two thousand and eighteen, Munro and Wild proposed Powersort, which assigns each boundary between adjacent runs a power: the depth at which a perfectly balanced binary splitting of the whole array would first separate the two runs' midpoints. Merging by power provably keeps total merge cost within an additive big O of n of optimal for the given run structure. C Python adopted Powersort's merge policy in Python three point eleven, keeping Timsort's run detection, minrun, and galloping. So when modern Python sorts your list, you are running Timsort's machinery with a mathematically grounded merge policy.
+
+Where it bites.
+
+Adaptivity cuts both ways. A sort that is big O of n on sorted data is a gift for dashboards and log files, but it means performance depends on input structure: the same code can be fast on production data and slow on adversarial data. And stability is not free. It costs big O of n auxiliary memory for merging, where an in-place quicksort needs no auxiliary array and only big O of log n stack, provided it recurses on the smaller partition first, though its worst-case time can still degrade to big O of n squared.
+
+Challenge.
+
+You must sort records by city, then surname, but your sort function accepts only one key at a time. Using stability, in what order do you run the two single-key sorts, and why does the reverse order fail? Then: your comparator occasionally reports that a is less than b, and b is less than a, for the same pair, a buggy comparison on floating-point NaNs, say. Which of Timsort's guarantees, sortedness, stability, worst-case time, survive, and which can break?
+
+Question to carry today.
+
+Where in the software you use does data arrive already almost sorted, and is anything in your stack actually exploiting that, or paying full price every time?
+
+If you would like to feel the adaptivity claim rather than take it on faith, ask me in chat for the experiment script. At n equals one hundred thousand, already sorted input takes exactly ninety-nine thousand, nine hundred and ninety-nine comparisons, while shuffled input takes about one point five three million.
