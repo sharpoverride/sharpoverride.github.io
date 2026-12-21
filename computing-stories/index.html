@@ -66,8 +66,8 @@
     box-shadow: 0 5px 16px color-mix(in srgb, var(--hue) 34%, transparent); }
   .play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--hue) 42%, transparent);
     background: color-mix(in srgb, var(--hue) 88%, #fff); }
-  .read { background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .read:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+  .read, .copy { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .read:hover, .copy:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
     background: color-mix(in srgb, var(--hue) 7%, transparent); transform: translateY(-1px); }
   .dl { margin-left:auto; color:var(--muted); border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
     background: color-mix(in srgb, var(--bg) 55%, transparent); font-weight:600; letter-spacing:.02em; }
@@ -159,6 +159,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-01-cap-theorem.mp3" download>MP3</a>
         </div>
@@ -195,6 +196,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-02-sorting-and-timsort.mp3" download>MP3</a>
         </div>
@@ -229,6 +231,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-03-tcp-vs-udp.mp3" download>MP3</a>
         </div>
@@ -265,6 +268,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-04-b-trees.mp3" download>MP3</a>
         </div>
@@ -298,6 +302,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-05-public-key-cryptography.mp3" download>MP3</a>
         </div>
@@ -333,6 +338,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 <a class="dl video" href="day-06-virtual-memory.mp4" target="_blank" rel="noopener">Video</a>
           <a class="dl" href="day-06-virtual-memory.mp3" download>MP3</a>
         </div>
@@ -366,6 +372,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-07-the-halting-problem.mp3" download>MP3</a>
         </div>
@@ -399,6 +406,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-08-hash-tables.mp3" download>MP3</a>
         </div>
@@ -430,6 +438,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-09-dijkstra.mp3" download>MP3</a>
         </div>
@@ -461,6 +470,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-10-garbage-collection.mp3" download>MP3</a>
         </div>
@@ -498,6 +508,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-11-error-correcting-codes.mp3" download>MP3</a>
         </div>
@@ -528,6 +539,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button>
 
           <a class="dl" href="day-12-huffman-coding.mp3" download>MP3</a>
         </div>
@@ -609,6 +621,41 @@ cards.forEach((card, i) => {
     readBtn.setAttribute('aria-expanded', open);
     readBtn.textContent = open ? 'Hide the story' : 'Read the story';
   });
+  const copyBtn = card.querySelector('.copy');
+  let resetTimer;
+  copyBtn.addEventListener('click', async () => {
+    const paras = [...card.querySelectorAll('.transcript p')]
+      .map(p => p.textContent.trim()).filter(Boolean).join('
+
+');
+    const text = 'Day ' + card.dataset.day + ' — ' + card.dataset.title + '
+
+' + paras;
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } else ok = fallbackCopy();
+    } catch (e) { ok = fallbackCopy(); }
+    clearTimeout(resetTimer);
+    copyBtn.textContent = ok ? 'Copied ✓' : 'Copy failed';
+    resetTimer = setTimeout(() => copyBtn.textContent = 'Copy text', 2000);
+  });
+
 });
 
 toggle.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
