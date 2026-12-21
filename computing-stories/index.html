@@ -625,12 +625,8 @@ cards.forEach((card, i) => {
   let resetTimer;
   copyBtn.addEventListener('click', async () => {
     const paras = [...card.querySelectorAll('.transcript p')]
-      .map(p => p.textContent.trim()).filter(Boolean).join('
-
-');
-    const text = 'Day ' + card.dataset.day + ' — ' + card.dataset.title + '
-
-' + paras;
+      .map(p => p.textContent.trim()).filter(Boolean).join('\n\n');
+    const text = 'Day ' + card.dataset.day + ' — ' + card.dataset.title + '\n\n' + paras;
     const fallbackCopy = () => {
       const ta = document.createElement('textarea');
       ta.value = text;
