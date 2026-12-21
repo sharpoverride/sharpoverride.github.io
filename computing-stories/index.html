@@ -72,6 +72,9 @@
   .dl { margin-left:auto; color:var(--muted); border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
     background: color-mix(in srgb, var(--bg) 55%, transparent); font-weight:600; letter-spacing:.02em; }
   .dl::before { content:"↓"; margin-right:.45rem; font-weight:700; color: color-mix(in srgb, var(--hue) 80%, var(--muted)); }
+  .actions .video { margin-left:auto; }
+  .actions .video + .dl { margin-left:0; }
+  .dl.video::before { content:"▶"; font-size:.78em; }
   .dl:hover { color:var(--ink); border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
     background: color-mix(in srgb, var(--hue) 8%, transparent); transform: translateY(-1px); }
   .transcript { display:grid; grid-template-rows: 0fr; opacity:0; visibility:hidden;
@@ -139,7 +142,7 @@
   <p class="kicker">One idea a day</p>
   <h1>Computing Stories</h1>
   <p class="lede">Computer science, told through the people behind it: where each idea came from, what problem forced it into existence, and where it quietly runs today. Listen in order, or read along.</p>
-  <div class="stats"><span>11 stories</span><span>≈ 78 minutes of audio</span><span>English readings</span><span>New story every day</span></div>
+  <div class="stats"><span>12 stories</span><span>≈ 81 minutes of audio</span><span>English readings</span><span>New story every day</span></div>
 </header>
 <main>
 
@@ -156,6 +159,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-01-cap-theorem.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -191,6 +195,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-02-sorting-and-timsort.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -224,6 +229,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-03-tcp-vs-udp.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -259,6 +265,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-04-b-trees.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -291,6 +298,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-05-public-key-cryptography.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -325,6 +333,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+<a class="dl video" href="day-06-virtual-memory.mp4" target="_blank" rel="noopener">Video</a>
           <a class="dl" href="day-06-virtual-memory.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -357,6 +366,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-07-the-halting-problem.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -389,6 +399,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-08-hash-tables.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -419,6 +430,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-09-dijkstra.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -449,6 +461,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-10-garbage-collection.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -485,6 +498,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
+
           <a class="dl" href="day-11-error-correcting-codes.mp3" download>MP3</a>
         </div>
         <div class="transcript"><div class="transcript-inner">
@@ -501,9 +515,43 @@
         </div></div>
       </div>
     </article>
+    <article class="card" data-day="12" data-title="Huffman coding" data-src="day-12-huffman-coding.mp3" style="--hue:#3f7d5a">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="18" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="68" cy="42" r="6"/><circle cx="20" cy="68" r="6"/><circle cx="44" cy="68" r="6"/><circle cx="68" cy="68" r="6"/><path d="M46 22 L36 37 M54 22 L64 37 M29 47 L23 62 M35 47 L41 62 M68 48 V62"/></svg>
+        <span class="num">12</span>
+      </div>
+      <div class="body">
+        <p class="meta">Day 12 · 21 Dec 2026 · 9:00</p>
+        <h2>Huffman coding</h2>
+        <p class="people">David Huffman · Robert Fano</p>
+        <p class="hook">A term paper instead of a final exam — and the code inside every ZIP file since.</p>
+        <div class="actions">
+          <button class="play" type="button">▶&nbsp; Listen</button>
+          <button class="read" type="button" aria-expanded="false">Read the story</button>
+
+          <a class="dl" href="day-12-huffman-coding.mp3" download>MP3</a>
+        </div>
+        <div class="transcript"><div class="transcript-inner">
+<p>In nineteen fifty-one, David Huffman was a graduate student at MIT, in Robert Fano&#x27;s information theory course. Fano gave the class a choice. They could sit the final exam, or they could write a term paper on a problem he set: find the most efficient binary code for a set of symbols with known frequencies. Huffman picked the paper. What he didn&#x27;t know at first was that nobody had solved it. Fano himself had been working on it.</p>
+<p>He spent weeks on it and couldn&#x27;t prove anything he came up with. Eventually he threw his notes in the bin and started revising for the exam. The next morning he realised the discarded attempt had contained the answer, worked out backwards. He fished the idea back out, finished the proof, and published it in nineteen fifty-two. The method he beat was his own professor&#x27;s.</p>
+<p>So what did efficient have to mean here? Suppose a source emits six symbols, A to F, with probabilities point four zero, point two zero, point one five, point one two, point zero eight, and point zero five. A fixed-length code needs three bits per symbol, because two bits only distinguish four symbols. But A turns up forty percent of the time. If A got a one-bit codeword, and the rare symbols were pushed out to four or five bits, the average should come down. That works as long as the decoder can still tell where one codeword ends and the next begins, with no separators in between.</p>
+<p>That condition has a name. The code has to be prefix-free, which means no codeword is the beginning of another one. If A were zero and B were zero-one, then reading zero-one would leave you stuck: is that B, or is it A followed by something starting with one? A prefix-free code is really a binary tree with the symbols at the leaves. Each codeword is the path down from the root, and its length is the depth of that leaf. The cost you want to minimise is the expected length, the probability-weighted average of those depths.</p>
+<p>There&#x27;s also a budget constraint on which lengths are even possible. Kraft&#x27;s inequality says a set of lengths can form a prefix code exactly when the sum of two to the minus each length is at most one. A codeword of length L claims a fraction, one over two to the L, of the tree&#x27;s leaves, and those fractions can&#x27;t add up to more than the whole tree. A one-bit codeword for A spends half the budget in one go. That&#x27;s the trade you&#x27;re making. Short codewords are expensive in tree space, so you can only afford them for symbols that turn up often enough to pay you back.</p>
+<p>Claude Shannon and Fano had a reasonable method of their own. Sort the symbols, split them into two groups with nearly equal total probability, give one group a leading zero and the other a leading one, and keep going inside each group. It usually does well. The problem is that each split is chosen greedily, at that level, and a split that looks balanced now can force awkward lengths further down. Nobody could prove it was optimal, and it turned out it isn&#x27;t, not always.</p>
+<p>Huffman built the tree from the leaves up instead. Take the two least probable symbols, make them siblings under a new node whose probability is their sum, and from then on treat that node as a symbol in its own right. Repeat until there&#x27;s one node left.</p>
+<p>On our six symbols, it goes like this. Merge F and E, point zero five plus point zero eight, giving point one three. Now the two smallest are D, at point one two, and that pair, at point one three, so merge those into point two five. Then B and C merge into point three five. Then point two five and point three five merge into point six zero. Finally A, at point four zero, and the point six zero node form the root. Counting depths, the lengths come out as A one bit, B, C, and D three bits each, and E and F four bits each. The Kraft sum is one half, plus three eighths, plus two sixteenths, which is exactly one. The tree is full. Nothing is wasted. And the expected length works out to two point three three bits per symbol, against three for the fixed-length code.</p>
+<p>Why is it safe to merge the two rarest first? Look at any optimal tree and find its two deepest leaves. They have to be siblings. If the two rarest symbols aren&#x27;t sitting there already, you can swap them into those deepest slots, and the cost can&#x27;t go up, because you&#x27;re moving smaller probabilities to greater depths and larger ones to shallower depths. So there&#x27;s always an optimal tree where the two rarest symbols are deepest siblings. Merge them, and what&#x27;s left is the same kind of problem, just with five symbols instead of six, one of them being the merged pair. Solve the smaller problem optimally, expand it back, and you have an optimal solution to the original. That exchange argument, plus induction, is the whole proof. It&#x27;s also what Huffman found in the bin.</p>
+<p>How close does this get to the floor? Shannon had already shown there is one. The entropy of a source, minus the sum over symbols of p log base two of p, is the average number of bits per symbol below which no uniquely decodable code can go. For our distribution the entropy is about two point two eight bits, so Huffman&#x27;s two point three three sits roughly two percent above the floor. In general, the expected length is at least the entropy and less than the entropy plus one. Huffman is never as much as a whole bit per symbol worse than entropy. The gap is there because codeword lengths have to be whole numbers, and the ideal length for a symbol, minus log base two of its probability, usually isn&#x27;t. When every probability happens to be a power of one half, the ideal lengths come out as integers and the gap disappears.</p>
+<p>The worst case shows the integer constraint plainly. Take a source that emits A ninety-nine percent of the time and B one percent of the time. Its entropy is about point zero eight one bits per symbol. And yet any code that handles one symbol at a time spends a full bit on every symbol, because there&#x27;s no such thing as a codeword a tenth of a bit long. Huffman is optimal within its class and still about twelve times the floor. To do better you have to carry fractional bits across symbols, which is what arithmetic coding later did, and why the compressors that need the last fraction of a bit use that instead.</p>
+<p>Huffman coding still ships in plenty of places where a fast, simple, good-enough code is what you want. DEFLATE, the algorithm inside ZIP, gzip, and PNG, first replaces repeated strings with back-references, and then Huffman-codes the result. Two practical adjustments matter there. The first is canonical codes: the file stores only the codeword lengths, and both sides rebuild the same codewords from those lengths by an agreed rule, so the tree itself never has to travel. The second is that DEFLATE caps codeword lengths at fifteen bits. On skewed frequencies an unrestricted tree can produce very long codewords, and decoders would rather not buffer those. Finding the best code under a length cap takes a different algorithm, called package-merge, because just truncating Huffman&#x27;s tree would break the Kraft budget.</p>
+<p>Huffman went on to a long career, mostly in other areas, and in nineteen ninety-nine, the year he died, he received the IEEE Hamming Medal. The same Hamming whose error-correcting codes were yesterday&#x27;s story. It&#x27;s a small field, and the coincidences pile up. The term paper itself settled the question Fano had set. Among codes that spend whole bits per symbol, merging the two rarest, again and again, isn&#x27;t a heuristic. It&#x27;s the optimum.</p>
+<p>Question to carry today. Huffman is provably optimal, and still wasteful on skewed data. So when a system you use claims to be optimal, what is the class of solutions it&#x27;s optimal within, and who chose that class?</p>
+        </div></div>
+      </div>
+    </article>
 </main>
 <footer>
-  <p>Scenes and dialogue are dramatised; the people, dates and technical claims are as documented. Each story ends with a challenge and a question to carry through the day.</p>
+  <p>Scenes and dialogue are dramatised; the people, dates and technical claims are as documented. Each story ends with a question to carry through the day.</p>
 </footer>
 
 <div id="player" hidden>
