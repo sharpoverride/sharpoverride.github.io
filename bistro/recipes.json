@@ -5930,5 +5930,1109 @@
   "Instructions": "[{\"Id\": \"56BB56F2-A8ED-4A80-B36D-E1C96F05AB27\", \"StepNumber\": 1, \"Text\": \"Roll the bread slices flat with a rolling pin.\"}, {\"Id\": \"1FB03ED3-5296-4D1E-BA51-A9ABBF7D18E4\", \"StepNumber\": 2, \"Text\": \"Press the flattened slices into a muffin pan and bake until they form golden crispy cups.\"}, {\"Id\": \"A1938048-C419-472C-9547-13B35F170B7C\", \"StepNumber\": 3, \"Text\": \"Beat the softened butter with the creamy cheese spread into a pale, airy topping and keep it chilled.\"}, {\"Id\": \"B1F49BEB-B821-435B-AA78-8082B5BDDBD0\", \"StepNumber\": 4, \"Text\": \"Wash and dry the lettuce, then slice the pickles.\"}, {\"Id\": \"AC0BC34D-71D4-41BB-AC52-3C4BC509EDA1\", \"StepNumber\": 5, \"Text\": \"Arrange the salami slices around the platter in a scalloped pattern.\"}, {\"Id\": \"0818CBB5-C933-4508-8D24-2E135F0DED94\", \"StepNumber\": 6, \"Text\": \"Fill each crispy bread cup with the creamy topping and a leaf of lettuce.\"}, {\"Id\": \"BA57D482-F1A5-4337-BA2C-C051D27E56D2\", \"StepNumber\": 7, \"Text\": \"Finish the platter with pickles and olives and serve right away.\"}]",
   "ExportedAt": "2026-12-02T10:41:52",
   "LastModified": "2026-12-02T10:41:52"
+ },
+ {
+  "Id": "A76A8C99-967F-49EB-84B9-E04E267AE0DE",
+  "Title": "Blat pizza",
+  "Description": "Rețetă importată din Notion (Blat pizza).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"8678eec9-8a3c-4696-841b-ed14c620fdca\", \"Name\": \"apa calda\", \"Amount\": 150, \"Unit\": \"ml\", \"Order\": 1}, {\"Id\": \"8aab09c0-3a02-404f-9ae9-1913b0f1092f\", \"Name\": \"zahar tos\", \"Amount\": 0.5, \"Unit\": \"linguriță\", \"Order\": 2}, {\"Id\": \"4d90a483-3667-45da-baf7-9f686c102558\", \"Name\": \"drojdie uscata\", \"Amount\": 1, \"Unit\": \"linguriță\", \"Order\": 3}, {\"Id\": \"34519453-5b0d-446e-85e3-ca15f215866c\", \"Name\": \"faina\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"d227a869-0cb3-4002-b87d-2f32d969d751\", \"Name\": \"ulei de masline\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 5}, {\"Id\": \"b0fc75a2-4b59-4405-a9b3-853de3975144\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"linguriță\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"4bc084ea-09f3-474e-8ce3-891b18763d2a\", \"StepNumber\": 1, \"Text\": \"Se pune intr-un castronel drojdia amestecata cu 1 lingura de faina, 3-4 linguri de apa calda si zahar pana se face ca o pasta, se acopera si se lasa pana se se umfla si face spuma;\"}, {\"Id\": \"523e5198-93ea-44e8-b8f0-70f6a2dfdf5c\", \"StepNumber\": 2, \"Text\": \"Intr-un castron se pune faina, in mijlocul ei se toarna amestecul de drojdie, uleiul, sarea si se amesteca, pentru a forma un aluat moale si elastic, daca trebuie se adauga si restul de apa;\"}, {\"Id\": \"7441a97e-11cd-4fed-9127-4f3ec9b6dd17\", \"StepNumber\": 3, \"Text\": \"Se framanta bine, se lasa deoparte acoperit, sa dospeasca marindu-si volumul;\"}, {\"Id\": \"426b42fc-7254-4046-8fa2-049eb816fa63\", \"StepNumber\": 4, \"Text\": \"Se poate lasa si la frigider de pe o zi pe alta;\"}, {\"Id\": \"0c307fa6-afb7-4a86-80ae-44e6aa0df9ad\", \"StepNumber\": 5, \"Text\": \"Cand vrem sa preparam pizza, intindem o foaie de marimea si forma dorita, pe care o punem intr-o forma unsa.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Italiană",
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "6A44FAF2-5C9C-4FF1-82D7-C51BD6155361",
+  "Title": "Blat pizza Jamie Oliver lol",
+  "Description": "Rețetă importată din Notion (Blat pizza Jamie Oliver lol).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"af76bb3c-29f9-47c9-a4af-07d0fcd16da1\", \"Name\": \"faina alba de paine\", \"Amount\": 800, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"ad21c233-f53c-4c57-9b03-168434250320\", \"Name\": \"gris sau faina alba de paine\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"778602c6-d5ba-4338-947e-122646749bd5\", \"Name\": \"rasa de sare\", \"Amount\": 1, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"8f0a92e8-3460-4d24-a61c-1fc15b651ccd\", \"Name\": \"a cate 7g de drojdie uscata( eu am pus drojdie proaspata)\", \"Amount\": 2, \"Unit\": \"pachetele\", \"Order\": 4}, {\"Id\": \"096f3e94-d980-4d3d-b3a5-adcf60a065d3\", \"Name\": \"zahar tos\", \"Amount\": 1, \"Unit\": \"lingurițe\", \"Order\": 5}, {\"Id\": \"308d11ce-7028-47d8-87e2-8e6dc6055e40\", \"Name\": \"cca 650 ml apa calduta\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"8fc134f7-e833-4988-abc1-c23d9876a260\", \"StepNumber\": 1, \"Text\": \"Turnati faina si sarea pe o suprafata uscata si faceti in centru o adancitura in care adaugati drojdia si zaharul dizolvate in prealabil in apa calduta. se aduce spre centru faina si se amesteca cu apa. se trece la framantatul cu mainile cca 10 min. Presarati aluatul cu faina, acoperiti-l cu folie de plastic si lasati-l 15 min la temp. camerei.Impartiti aluatul in 6 bile apoi intindeti fiecare bila de cca 0,5 cm grosime si lasati-le 15 min la crescut . Cand vreti sa coaceti pizza incingeti cuptorul, puneti aluatul in tava de pizza si puneti garniturile dorite dar atentie nu incarcati pizza cu ele. Intotdeauna puneti deasupra 3-4 lg de sos de rosii mai grosut si apoi puneti restul de garnituri. Coaceti 7-10 min pana evine usor aurie. E ca cea de la pizzerie!!\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Italiană",
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "D5C4126E-210F-4B53-A250-1DBEA0F9F625",
+  "Title": "Brownie cu banane si unt de arahide",
+  "Description": "Rețetă importată din Notion (Brownie cu banane si unt de arahide).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"78f5b4c3-d738-4b26-9300-2c570c28d431\", \"Name\": \"banane coapte\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"e777646a-d163-4562-a34a-c70bf79ae414\", \"Name\": \"unt de arahide\", \"Amount\": 120, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"49d5a9ef-e52c-456e-83ff-48923b83366c\", \"Name\": \"cacao\", \"Amount\": 30, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"f37314e7-8159-47b6-9e54-13f74d914c59\", \"Name\": \"chipsuri de ciocolata\", \"Amount\": 25, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"cd9b88c6-cca3-43a4-9b3a-8035bbb2f6d0\", \"Name\": \"chipsuri decor\", \"Amount\": 15, \"Unit\": \"g\", \"Order\": 5}]",
+  "Instructions": "[{\"Id\": \"98c5f2ef-140e-46d0-9685-22cc4dd590d2\", \"StepNumber\": 1, \"Text\": \"3 banane coapte se piseaza bine\"}, {\"Id\": \"7b3b386a-9e59-4b9d-9b82-ebeb802aeefd\", \"StepNumber\": 2, \"Text\": \"Se adauga untul de arahide, cacaoa si ciocolata\"}, {\"Id\": \"3cd925d7-b693-4962-94be-73a4d2704f31\", \"StepNumber\": 3, \"Text\": \"Se amesteca bine si se pun intr-o tava tapetata\"}, {\"Id\": \"42262196-9215-443c-9057-1955e1138369\", \"StepNumber\": 4, \"Text\": \"Se adauga restul de ciocolata pe de-asupra\"}, {\"Id\": \"42ad9db0-bde9-4d9f-bb4c-df01b88e097c\", \"StepNumber\": 5, \"Text\": \"Se da la cuptor 22 min la 175 grade\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "B3D55488-6831-4819-B62B-E7BE3DE30A16",
+  "Title": "Brownie cu capsuni",
+  "Description": "Rețetă importată din Notion (Brownie cu capsuni).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"868bda22-2ed7-4b68-87aa-76e8aba7abbc\", \"Name\": \"faina\", \"Amount\": 80, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"6a3d6ad3-24d3-4220-b341-c65d329624f4\", \"Name\": \"ciocolata (neagra)\", \"Amount\": 110, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"2b9dba58-4c6d-497f-ada0-5659c2df769c\", \"Name\": \"curmale\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"8ffba78b-259b-4beb-99d9-08181c328c9b\", \"Name\": \"lapte(vegetal)\", \"Amount\": 50, \"Unit\": \"ml\", \"Order\": 4}, {\"Id\": \"af67b56f-cdec-409d-964a-2eaa8482fdf8\", \"Name\": \"oua mici\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"99bb4b96-7a40-4da0-b5ee-1fdbc0312f90\", \"Name\": \"unt\", \"Amount\": 90, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"c94296b6-3cb1-47fd-a499-a0f2da9331ca\", \"Name\": \"cacao cruda\", \"Amount\": 40, \"Unit\": \"g\", \"Order\": 7}, {\"Id\": \"07fb54e7-b5dc-4edf-a80e-5d942e9632fb\", \"Name\": \"aprox 50 gr capsuni\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}]",
+  "Instructions": "[{\"Id\": \"a527e3d8-827c-49fa-aeaf-a14cfe2bb732\", \"StepNumber\": 1, \"Text\": \"Untul și ciocolata le-am topit la bain-marie.\"}, {\"Id\": \"7477ec80-e00a-4bdb-bb5d-8c661d215570\", \"StepNumber\": 2, \"Text\": \"Curmalele inmuiate si stoarse, laptele și ouăle le-am mixat în blender.\"}, {\"Id\": \"981d05b6-c761-4eea-b725-165b7eba42b6\", \"StepNumber\": 3, \"Text\": \"În amestecul lichid de la pasul 2 am adăugat ingredientele uscate, făina și pudra de cacao amestecate în prealabil. Cu ajutorul unui tel, am amestecat până am obținut o compoziție omogenă.\"}, {\"Id\": \"fe8491f2-99ed-4092-b1f9-2854c79ecde5\", \"StepNumber\": 4, \"Text\": \"Am încorporat untul și ciocolata topite (după ce s-au răcorit puțin) și căpșunile tăiate în bucățele.\"}, {\"Id\": \"eac5ba71-ae32-4ed3-b9db-78983021bc01\", \"StepNumber\": 5, \"Text\": \"Am pus hârtie de copt într-o tavă cu dimensiunile de 17 x 13 cm\"}, {\"Id\": \"8b94aae5-be60-4d66-8dee-9f34fee5e11e\", \"StepNumber\": 6, \"Text\": \"Am dat prăjitura la copt în cuptorul preîncălzit la 190° Celsius, timp de 20 de minute\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "1401E2E9-ACE4-4B57-8828-85165765E63B",
+  "Title": "Burger",
+  "Description": "Rețetă importată din Notion (Burger).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"2062b8f5-8833-4ecd-a1f1-d25a9ebfcddc\", \"StepNumber\": 1, \"Text\": \"Sos: ardei copt, usturoi si branza, facute pasta.\"}, {\"Id\": \"e8c1d59d-9745-45e8-b1d8-b9829513d41f\", \"StepNumber\": 2, \"Text\": \"Burger:\"}, {\"Id\": \"814d7460-2199-4c02-a7b3-d3d603b1eab0\", \"StepNumber\": 3, \"Text\": \"750g carne vita\"}, {\"Id\": \"0d3839c3-ed82-42b9-b47e-b3d756a6038e\", \"StepNumber\": 4, \"Text\": \"1 capatana usturoi pasta\"}, {\"Id\": \"532c74ee-1a10-4eea-a84a-6968d4033c97\", \"StepNumber\": 5, \"Text\": \"1 lg boia\"}, {\"Id\": \"ef53adaf-afa7-4af0-a05f-510e3d7abaa3\", \"StepNumber\": 6, \"Text\": \"1 ceapa tocata fin\"}, {\"Id\": \"3a5fff90-3ca9-430b-b09d-62789615ab38\", \"StepNumber\": 7, \"Text\": \"patrunjel verde\"}, {\"Id\": \"e78d5724-74fb-459f-acb5-64ae60a171b1\", \"StepNumber\": 8, \"Text\": \"2 lg ulei\"}, {\"Id\": \"5228cd29-1106-4fc1-9149-18ced939550e\", \"StepNumber\": 9, \"Text\": \"piper\"}, {\"Id\": \"697c2b47-6cc6-4543-906d-e073194ffcd3\", \"StepNumber\": 10, \"Text\": \"emmentaler\"}, {\"Id\": \"bdec9563-8b96-44ed-98e8-314b3b7ff240\", \"StepNumber\": 11, \"Text\": \"Chifle (10buc)\"}, {\"Id\": \"6d06ecfa-ce94-4a78-af34-bf3c5f0917d1\", \"StepNumber\": 12, \"Text\": \"500g faina\"}, {\"Id\": \"95f609b2-2326-4b25-938a-42104b90c2b2\", \"StepNumber\": 13, \"Text\": \"50g ulei\"}, {\"Id\": \"a3c5aca1-a6c9-4d04-8bbb-6df041cc7577\", \"StepNumber\": 14, \"Text\": \"100g apa\"}, {\"Id\": \"8bdd0d59-618c-42c9-a6e1-bfcf11c38089\", \"StepNumber\": 15, \"Text\": \"210g lapte\"}, {\"Id\": \"b7815b0c-f10a-41db-80f4-8dc63f894b0a\", \"StepNumber\": 16, \"Text\": \"25g drojdie proaspata sau 7g uscata\"}, {\"Id\": \"30b8103a-4838-44e1-8c5c-55d4179eff3b\", \"StepNumber\": 17, \"Text\": \"1ou\"}, {\"Id\": \"9ea1c730-4a31-4966-aeb8-d63c5c91ed7c\", \"StepNumber\": 18, \"Text\": \"fulgi de ceapa (optional)\"}, {\"Id\": \"e9db0601-b7a5-4c3f-884f-be983079c96f\", \"StepNumber\": 19, \"Text\": \"Se amesteca laptele, apa si uleiul. Se incalzesc un pic. Se adauga drojdia si se lasa 10-15 min sa se activeze.\"}, {\"Id\": \"a7430618-2f16-4128-ae2a-8c53f1cb1c35\", \"StepNumber\": 20, \"Text\": \"Se adauga faina, oul si fulgii de ceapa si se amesteca pana se obtine un aluat.\"}, {\"Id\": \"e22c7710-eee4-4d57-92ae-597b2f597af8\", \"StepNumber\": 21, \"Text\": \"Se imparte in 10 parti egale. Se ia fiecare bila, se aplatizeaza si se trage de margini si se aduc spre mijloc. Intoarceti bila ca partea lipita sa fie in jos si cu palmele se roteste pana se formeaza o bila. Se procedeaza la fel cu toate. Tot timpul sunt acoperite.\"}, {\"Id\": \"34161105-d620-431e-b58f-13774a7baf80\", \"StepNumber\": 22, \"Text\": \"Se lasa la dospit aprox 1 ora. Dupa ce au dospit, aplatizati fiecare bila cu palma, ungeti cu lapte si presarati susan.\"}, {\"Id\": \"900e8b20-43b8-4d3f-bc20-d08611fcf23e\", \"StepNumber\": 23, \"Text\": \"Se coc la 200 grade, sus-jos+ventilatie, 15-20 minute pana se rumenesc.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "AE7BBEFB-E353-45CC-A42D-8C61AEBCDF44",
+  "Title": "Ciorba aita",
+  "Description": "Rețetă importată din Notion (Ciorba aita).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"ad13d1a8-1546-44e7-bd01-d3d51fad7770\", \"StepNumber\": 1, \"Text\": \"gaturile impreuna cu foaia de dafin si boabele de piper se pun la fiert in 2,5L de apa rece si se lasa la fiert pe foc mediu in jur de 30 min din momentul in care da in clocot. Se spumează la nevoie. După ce este gata se strecoară.\"}, {\"Id\": \"a8a21e20-c9ad-40c6-90a9-641a73effe25\", \"StepNumber\": 2, \"Text\": \"Ouale +piper + boia se bat cu furculita.\"}, {\"Id\": \"f9c4a9b3-4d47-4dfc-9f74-1cf5de01f7f6\", \"StepNumber\": 3, \"Text\": \"Se topeste putin unt intr-o oala si se soteaza jumatate din cantitatea de usturoi pt 1-2 minute dupa care se adauga radacinoasele rase, ceapa tocata, orezul si se amesteca bine.\"}, {\"Id\": \"4bedd2ea-888e-4a83-8b47-d611ca5afc2f\", \"StepNumber\": 4, \"Text\": \"Se adauga in oala supa de pui strecurata si se lasa la fiert in jur de 10 minute din momentul în care da în clocot, dupa care se toarna in fir subtire ouale batute ca sa se formeze zdrente si se stinge focul.\"}, {\"Id\": \"169ac5b0-59c2-4527-84a6-8e4615f56dac\", \"StepNumber\": 5, \"Text\": \"Separat se amesteca smantana cu usturoiul ramas si se incorporeaza in ciorba.\"}, {\"Id\": \"1592aa18-b4bb-4568-a0e3-a0fb7595b7c0\", \"StepNumber\": 6, \"Text\": \"Se pune capacul si se lasa la odihnit timp de 10 min.\"}, {\"Id\": \"c64a8ea6-8663-4ab1-bf98-1818ab349a3a\", \"StepNumber\": 7, \"Text\": \"Acriti cu zeama de lamaie, tarhon in otet sau cu orice va place.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "B49B2283-3FC0-4764-9F69-B54DAB4D58E5",
+  "Title": "Ciorba de fasole cu ciolan",
+  "Description": "Rețetă importată din Notion (Ciorba de fasole cu ciolan).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"1f55c3f2-ccbc-49cf-9024-2a1146e7e1f2\", \"Name\": \"afumatura (ciolan, cosktita, carnati, muschiulet)\", \"Amount\": 1, \"Unit\": \"kg\", \"Order\": 1}, {\"Id\": \"bf80a616-b977-4c49-89c9-8b61153a77c8\", \"Name\": \"fasole uscata sau 1 kg de fasole din conserva (scursa)\", \"Amount\": 500, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"20244841-6213-4c07-8163-bc59cbd13042\", \"Name\": \"-3 cepe (albe si rosii)\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"e5c6ac7a-2ee8-4b8f-aa89-a640c66d0023\", \"Name\": \"morcovi\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"019e51a0-6597-4427-818b-439cda09f70c\", \"Name\": \"radacina pastarnac\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"27f2aab9-644d-4ab1-8c54-c7ae78c36a53\", \"Name\": \"radacina patrunjel\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"3a4845ce-95e4-4a01-a6cd-658869899ddd\", \"Name\": \"telina mica (cca. 100 g)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"43ef7cc0-c5a1-4065-b230-87597e3c9254\", \"Name\": \"ardei rosu fain (kapia) sau gogosar\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"a6a54862-1fc8-4505-85dd-bb1e54511ef0\", \"Name\": \"seminte de chimen\", \"Amount\": 1, \"Unit\": \"lingură\", \"Order\": 9}, {\"Id\": \"94e61c85-d8f1-464a-b384-8bc835c92abc\", \"Name\": \"boia dulce (paprika) de calitate\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 10}, {\"Id\": \"55c5a243-81d0-4482-b54d-5e60ff5a254d\", \"Name\": \"sare (in functie de cat de sarata e afumatura)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 11}]",
+  "Instructions": "[{\"Id\": \"428a9b07-17b2-4652-939b-6d3da23fe681\", \"StepNumber\": 1, \"Text\": \"Daca fasolea este boabe, atunci se tine la inmuita peste noapte, apoi se fierbe cu bicarbonat vreo 5 minute, se arunca apa si se repeta inca o data. Apoi se fierbe pana e gata de 3 sferturi.\"}, {\"Id\": \"41f4c261-3aca-44a5-86b8-fc9cc60839cd\", \"StepNumber\": 2, \"Text\": \"Se pune la fiert afumatura si se spumeaza\"}, {\"Id\": \"a4da8780-6c2a-4937-bfbe-07b277177746\", \"StepNumber\": 3, \"Text\": \"Se pregatesc zarzavaturile intre timp\"}, {\"Id\": \"98e1bcf8-7d3f-4c1f-a773-fe4bc49fe6f0\", \"StepNumber\": 4, \"Text\": \"Se toca ceapa si ardeii kapia\"}, {\"Id\": \"240c3359-2b75-4c02-82e7-bafc920c66f4\", \"StepNumber\": 5, \"Text\": \"Radacinoasele se curata si pot fie sa se dea pe razatoarea cu ochiuri mari, fie se taie cubulete\"}, {\"Id\": \"5f9eb571-5526-4687-a440-d5cc46835b73\", \"StepNumber\": 6, \"Text\": \"Se verifica zeama de sare si se mai adauga daca este nevoie\"}, {\"Id\": \"10b1818a-1614-4ae8-bb14-3e3b830d6555\", \"StepNumber\": 7, \"Text\": \"In zeama in care a fiert ciolanul se adauga ceapa si radacinoasele cu o lingura de chimen\"}, {\"Id\": \"1a17e624-0217-4dbd-8eff-a8db5812adf9\", \"StepNumber\": 8, \"Text\": \"Dupa ce au fiert se adauga 2-3 linguri de boia dulce\"}, {\"Id\": \"26eb4406-957e-4d1c-b7e7-edb56be8ce7f\", \"StepNumber\": 9, \"Text\": \"Se adauga si boabele de fasole (daca sunt din conserva se scurg bine si se da cu un jet de apa pe ele_\"}, {\"Id\": \"bbe58ab4-78e6-45d8-a794-032320c0a5dd\", \"StepNumber\": 10, \"Text\": \"Se adauga la final carnea din ciolan\"}, {\"Id\": \"d24ba384-75cf-4f8c-8e29-2c7cd2399648\", \"StepNumber\": 11, \"Text\": \"Se mai gusta de sare si se completeaza daca este nevoie\"}, {\"Id\": \"0b54f8be-9262-4692-b975-b44894390b6e\", \"StepNumber\": 12, \"Text\": \"Cand se raceste se adauga patrunjel tocat ›\"}, {\"Id\": \"01915c81-3746-464e-818b-03454cbff1fd\", \"StepNumber\": 13, \"Text\": \"Se serveste cu smantana si salata de ceapa rosie\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "AF2FC7EF-7AA8-47C5-B9FE-8EBA600F5EB8",
+  "Title": "Ciorba de peste portugheza",
+  "Description": "Rețetă importată din Notion (Ciorba de peste portugheza).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"756b7aad-28b5-4c37-9f50-408237367886\", \"Name\": \"ulei de masline\", \"Amount\": 1, \"Unit\": \"lingură\", \"Order\": 1}, {\"Id\": \"15dc5abe-8fa2-4a6a-a09f-fd800f5bb501\", \"Name\": \"carnat chorizo\", \"Amount\": 140, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"cd3cfffb-c2c0-4551-bf8b-001bf303e317\", \"Name\": \"ceapa medie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"955dc3a0-555f-49ac-8883-c4897e0fef5c\", \"Name\": \"usturoi\", \"Amount\": 2, \"Unit\": \"căței\", \"Order\": 4}, {\"Id\": \"bd1e0231-1f18-4a9e-9f17-ddffbd65e990\", \"Name\": \"varza kale\", \"Amount\": 1, \"Unit\": \"căpățână\", \"Order\": 5}, {\"Id\": \"c866681e-d151-412f-a577-ab1ab1ec1df4\", \"Name\": \"stock de supa de pui\", \"Amount\": 1, \"Unit\": \"cană\", \"Order\": 6}, {\"Id\": \"9af9582a-31f2-4663-9faf-e441c59ae143\", \"Name\": \"sos de rosii\", \"Amount\": 225, \"Unit\": \"g\", \"Order\": 7}, {\"Id\": \"7f119d72-daab-4387-a09a-cde32eb8c999\", \"Name\": \"rosii tocate de la conserva sau facute la cuptor in prealabil\", \"Amount\": 400, \"Unit\": \"g\", \"Order\": 8}, {\"Id\": \"2aeed3de-2783-4423-876b-f233a7c41a96\", \"Name\": \"naut, scurs si uscat\", \"Amount\": 425, \"Unit\": \"g\", \"Order\": 9}, {\"Id\": \"5e869e77-a760-4b8f-8209-83f5aef75a2f\", \"Name\": \"cimbu\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 10}, {\"Id\": \"0d2c7b57-367a-4d27-be29-d55d017ca1e1\", \"Name\": \"cod (sau orice alt file de peste alb)\", \"Amount\": 4, \"Unit\": \"buc\", \"Order\": 11}, {\"Id\": \"790a7ed5-9879-4c83-b4e4-8dfea0de8e4e\", \"Name\": \"sare, piper, nucsoara\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 12}, {\"Id\": \"200a2b14-c901-4174-bce9-debce74085ed\", \"Name\": \"patrunjel pentru servire.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 13}]",
+  "Instructions": "[{\"Id\": \"20139082-eb88-42ef-9792-8bb07d307c14\", \"StepNumber\": 1, \"Text\": \"Se pune uleiul intr-o tigaie sau oala adanca. Peste se adauga carnatul si se prajeste un pic. Apoi se pune ceapa taiata si se lasa vreo 5 minute pana se inmoaie. Se adauga usturoiul tocat si se mai prajeste 1-2 minute. Se adauga varza kale si se condimenteaza cu sare, piper si nucsoara. Se adauga stock-ul, sosul de tomate, rosiile taiate, nautul si cimbrul. Aduceti la fierbere si lasati sa fiarba la foc mic pentru vreo 10 minute.\"}, {\"Id\": \"87852ea1-8899-496b-ad49-f806430f6bd1\", \"StepNumber\": 2, \"Text\": \"Cand se doreste sa se serveasca (daca se consuma altadata) se aduce din nou in punctul de fierbere sosul. Se condimenteaza pestele cu sare si piper. Se adauga pestele peste sos si se acopera. Se lasa sa fiarba pana este gatit pestele, circa 5-7 minute.\"}, {\"Id\": \"ebc0ec01-e315-4de6-a64a-69e61f073348\", \"StepNumber\": 3, \"Text\": \"Se pune in farfurii si se orneaza cu patrunjel.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "FBEA83DB-B9A8-413F-AB57-CC50C12E948C",
+  "Title": "Ciorba de salata",
+  "Description": "Rețetă importată din Notion (Ciorba de salata).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"1729c31e-a55b-4512-9ebf-a9dddfe12aa6\", \"StepNumber\": 1, \"Text\": \"Salata se curata, se spala, se taie bucati mici. In oala punem slaninala calit, usturoi maruntit, salata taiata si se calesc toate la un loc pana scade zeama lasata de salata.\"}, {\"Id\": \"2491df4a-16f2-4bd5-8b7e-2a153ac3267d\", \"StepNumber\": 2, \"Text\": \"Se adauga apa (meteci cu lingura si pui apa in functie de cat de deasa sa fie salata), 1 cana de lapte, sare si se fierbe la loc potrivit la fel ca supa de gaina.\"}, {\"Id\": \"444850b4-e828-4008-8aeb-831559cd206c\", \"StepNumber\": 3, \"Text\": \"Separat se bate un ou intreg (sau doua in functie de cantitatea de salata) cu smantana si putin lapte pana se omogenizeaza si o lingura de faina. Toate se combina cu zeama de salata (o parte din ea) si apoi se toarna in oala amestecand sa nu se faca cocoloase.\"}, {\"Id\": \"269a2f2d-1ff8-4ec0-9194-267c465bd0aa\", \"StepNumber\": 4, \"Text\": \"Daca ai iaurt, la sfarsit, in loc de lapte poti pun iaurt (cand se amesteca oul cu faina). Se mai pune la final sare si otet ca sa nu se coaguleze oul in ciorba.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "2F5FF807-3EB7-4AE1-866F-4C62ADC97188",
+  "Title": "Ciuperci cu persillade şi cartofi pe plită",
+  "Description": "Rețetă importată din Notion (Ciuperci cu persillade şi cartofi pe plită).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"30288f4e-8524-4a25-9345-7cfafa6399e4\", \"Name\": \"(suficiente pentru 2 porţii)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"ec10f621-35af-4e39-be80-24f190bd5dc8\", \"Name\": \"-500 g ciuperci de tipuri diferite\", \"Amount\": 400, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"a0242afc-6a5a-4668-9a6f-1e16f792b6b6\", \"Name\": \"ceapă roşie medie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"2964b815-1da7-4ce7-bf99-8eb8485d1245\", \"Name\": \"că ţei de usturoi\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"58fed47f-cf39-4e3a-bcb2-8e5be65c8c6e\", \"Name\": \"ulei de măsline\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 5}, {\"Id\": \"0cfdbdc1-64de-4c9d-81ac-da2b0b396602\", \"Name\": \"supă concentrată de legume\", \"Amount\": 100, \"Unit\": \"ml\", \"Order\": 6}, {\"Id\": \"ae2a321d-b290-4305-8019-fa7e7042f01d\", \"Name\": \"smȃntȃnă pentru gătit\", \"Amount\": 100, \"Unit\": \"ml\", \"Order\": 7}, {\"Id\": \"356baaa2-fed3-4c10-84f0-63ab232f4366\", \"Name\": \"crengu ţe de cimbrişor proaspăt\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"0a8e9bfa-1b02-4554-9db8-dec1537b5149\", \"Name\": \"sare şi piper negru proaspăt măcinat.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 9}, {\"Id\": \"11a68b3d-0d79-4961-bf09-7de0501c4605\", \"Name\": \"pătrunjel\", \"Amount\": 1, \"Unit\": \"legătură\", \"Order\": 10}, {\"Id\": \"fa5f36ee-6e97-4c4e-96c9-b3d023ffebfa\", \"Name\": \"că ţei de usturoi (proporţia este de 2 căţei la 20 g de pătrunjel)\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 11}, {\"Id\": \"35a6611c-ff6f-475c-b22f-227d3bddb35b\", \"Name\": \"ulei de măsline\", \"Amount\": 1, \"Unit\": \"lingură\", \"Order\": 12}, {\"Id\": \"06a91184-da98-4514-b005-051eda3d0170\", \"Name\": \"coaja rasă de la o jumătate de lămȃie bio\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 13}, {\"Id\": \"91c8256e-807a-4e13-ac42-c8190865a600\", \"Name\": \"sare.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 14}, {\"Id\": \"e41a1256-c9bd-4805-a086-e1c4f6e29ef0\", \"Name\": \"+ 2 cartofi\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 15}, {\"Id\": \"289b8518-a908-46ce-8ec1-5b607a034b96\", \"Name\": \"Prepararea persilladei\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 16}]",
+  "Instructions": "[{\"Id\": \"4432acaf-ceda-450f-b4ad-8eccddb24ade\", \"StepNumber\": 1, \"Text\": \"Înainte de a începe prepararea mȃncării de ciuperci, am tăiat cartofii curătaţi de coajă şi spălaţi în felii de 1 cm grosime. I-am pus la fiert în apă rece cu sare. Am vrut să rămȃnă fermi, pentru a nu se sfărȃma la copt, aşa că după 10-15 minute i-am luat de pe foc. Am scurs apa şi i-am lăsat la răcit pe şerveţele din hȃrtie absorbantă.\"}, {\"Id\": \"633d2b7c-0c6e-4a22-a2fe-58b2959427d2\", \"StepNumber\": 2, \"Text\": \"Am avut noroc şi am găsit la magazin ciuperci de cultură drăguţe şi foarte proaspete, de diferite tipuri: ciuperci brune, portobelo, shitake, enoki, shimeji maro şi albe. Se poate folosi orice tip de ciuperci care vă place, nu există o regulă scrisă pentru această reţetă. Eu am pus în sacoşă cȃte puţin din fiecare tip, însă gălbiorii au stat la baza alegerii mele, prin urmare, am cumpărat şi 30 g de gălbiori uscaţi. Mai întȃi, am acoperit gălbiorii cu apă rece şi i-am lăsat la hidratat timp de 20 de minute.\"}, {\"Id\": \"e4569802-1fe6-4365-b0f9-fa9af364795c\", \"StepNumber\": 3, \"Text\": \"După doar cȃteva minute, am simţit un miros plăcut ce m-a dus brusc în alt loc dintr-o vară recentă, cu cetină de brad şi muşchi verde. Am petrecut acolo cȃteva secunde, după care am revenit în bucătărie. În timp ce gălbiorii se pregăteau să dea gustul predominant din cratiţă, am pregătit restul ingredientelor. Am curăţat şi tăiat grosier celelalte ciuperci, am tăiat ceapa peştişori şi am tocat mărunt usturoiul. Am pus la topit şi nişte cuburi de supă concentrată de legume.\"}, {\"Id\": \"147f411e-a7dc-4324-a273-287d07fcfc90\", \"StepNumber\": 4, \"Text\": \"Am aşezat gălbiorii într-o strecurătoare şi i-am presat uşor. Apoi, am pus toate ciupercile într-o cratiţă încăpătoare, pe foc mediu. Le-am gătit fără ulei preţ de 2-3 minute, doar atȃt cȃt să se evapore din ele surplusul de apă şi să emane o aromă plăcută. Am aruncat în cratiţă ceapa şi usturoiul, am adăugat uleiul, sarea şi piperul şi mai mult de jumătate din cantitatea de frunze de cimbrişor. După 2 minute, în care aromele s-au petrecut unele cu altele, am adăugat supa de legume şi smȃntȃna de gătit. A durat foarte puţin pȃnă cȃnd lichidul a început să fiarbă şi să se formeze sosul. După alte 3-4 minute am luat cratiţa de pe foc şi am presărat peste legume restul frunzelor de cimbru.\"}, {\"Id\": \"15cfb221-26bd-4083-b25b-dddbac23bb09\", \"StepNumber\": 5, \"Text\": \"Combinaţia de pătrunjel proaspăt tocat, usturoi şi coajă de lămȃie, adăugată pe cartofii fierbinţi, chiar înainte de servire, oferă o savoare incredibilă acestui fel de mȃncare. Unde mai pui că pătrunjelul proaspăt asigură organismului cantităţi importante de vitamina C, fier şi calciu, dacă este consumat în porţii generoase, de cel puţin 20 g.\"}, {\"Id\": \"74807932-79c8-4b2e-b256-3a0ec155f82d\", \"StepNumber\": 6, \"Text\": \"Am folosit un mojar pentru a pisa usturoiul şi frunzele de pătrunjel, împreună cu un praf de sare şi uleiul de măsline. Ingredientele se pot toca mărunt şi de mȃnă, amestecȃndu-se apoi cu sarea şi uleiul. Am adăugat coaja rasă de lămȃie şi persillade a fost gata!\"}, {\"Id\": \"155bb220-901d-4348-aa19-da7f6148c430\", \"StepNumber\": 7, \"Text\": \"La final, am încins bine de tot o tigaie de oţel, ce reprezintă – aţi ghicit – înlocuitoarea plitei de sobă în bucătăria mea de la bloc. Am aşzat în ea feliile de cartofi prefierte. Le-am copt pȃnă cȃnd s-au pătrus bine şi au căpătat o crustă pe fiecare parte. Le-am aşezat imediat pe farfurie alături de ciuperci. Le-am prăfuit cu puţină sare şi le-am făcut cunoştinţă, aşa fiebinţi, cu amestecul de pătrunjel, usturoi şi coajă de lămȃie.\"}, {\"Id\": \"7be954af-d9a6-4853-bc38-736c1ca45bca\", \"StepNumber\": 8, \"Text\": \"Ştiu, nu s-a auzit sunetul lemnelor trosnind în sobă și nici nu s-a simțit mirosul cartofilor sfȃrȃind pe jar, dar gustul şi aroma acestor ciuperci cu persillade şi cartofi pe plită le-au făcut insesizabile.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "609EB1BD-AD3E-43DA-B744-073CE510CCDC",
+  "Title": "Coaste de porc la ninja",
+  "Description": "Rețetă importată din Notion (Coaste de porc la ninja).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"a7b77144-2918-4000-b236-75d2b0ce92ca\", \"Name\": \"min HP QR\", \"Amount\": 20, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"6e5693c0-746e-40ca-8429-06b07ed9c566\", \"Name\": \"min AirFry 200 grade\", \"Amount\": 20, \"Unit\": \"buc\", \"Order\": 2}]",
+  "Instructions": "[]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "6CE36039-7293-4CDE-9CC2-E56F0E828467",
+  "Title": "Costite de miel",
+  "Description": "Rețetă importată din Notion (Costite de miel).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"ff668116-8263-41c2-95e3-dd1fbbb1cbad\", \"Name\": \"Coaste\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"ae5f072e-1401-442c-bb8c-57f8bc555e94\", \"Name\": \"-3 foi dafin\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"80a09906-d670-48e4-ae29-89f343f64d0c\", \"Name\": \"-4 catei usturoi pisati\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"74770b98-5c8d-4f4a-abcc-2a947e185330\", \"Name\": \"piper, sare, cimbru, boia\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"662f67f8-7bbb-4b0a-abdb-9fd41d5de4e4\", \"Name\": \"-3lg ulei\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 5}]",
+  "Instructions": "[{\"Id\": \"854766f3-65d3-4961-8e71-2e892a9f24bc\", \"StepNumber\": 1, \"Text\": \"Intr-un bol se amesteca condimentele cu uleiul. Cu acest amestec se ung coastele. Se lasa sa se marineze (24h in frigider, 3-4h pe masa in bucatarie)\"}, {\"Id\": \"2c518bdf-a242-4a1f-8c49-f4fb546380cd\", \"StepNumber\": 2, \"Text\": \"Punem coastele in tava. Daca au stat la frigider se scot cu 1-2 ore inainte. Se pune si apa in tava. Se dau la cuptor pentru 1h30 la 200 de grade.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "D26A782F-2C52-4FAB-9E70-21847328B0B5",
+  "Title": "Cozonacul suprem",
+  "Description": "Rețetă importată din Notion (Cozonacul suprem).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"8da3dc97-5e8a-45a9-aeac-15cd33fa6486\", \"Name\": \"făină albă pentru cozonac cu min. 12% proteine (Manitoba)\", \"Amount\": 650, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"5d97678e-a675-4f2f-a277-12849c12cb5b\", \"Name\": \"-250 g lapte călduț\", \"Amount\": 200, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"56ae16ec-7094-468b-b8ca-516c6eafe62c\", \"Name\": \"drojdie uscată sau 25 g proaspătă\", \"Amount\": 7, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"fedf1eac-ddcf-40ad-ad10-3062730329c5\", \"Name\": \"zahăr\", \"Amount\": 120, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"660804da-575d-4969-b1c4-2a3db2531eba\", \"Name\": \"miere\", \"Amount\": 40, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"03c0d718-548c-4d0c-b168-dc835c08aa69\", \"Name\": \"iaurt simplu\", \"Amount\": 60, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"101e6549-3370-4b77-97ea-fed50077251a\", \"Name\": \"ouă întregi + 2 gălbenușuri\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"0a38ca04-99d5-4691-8e05-3d16092a3b16\", \"Name\": \"rom veritabil (NU esență!), cognac sau alt brandy\", \"Amount\": 20, \"Unit\": \"ml\", \"Order\": 8}, {\"Id\": \"250ace03-6107-4698-9a73-fcc621cdea90\", \"Name\": \"sare (recomand 13 g!)\", \"Amount\": 10, \"Unit\": \"g\", \"Order\": 9}, {\"Id\": \"2cff038f-bf44-4187-9139-5fb88efc19a4\", \"Name\": \"zahăr vanilat Bourbon sau 1 linguriță pastă sau extract de vanilie\", \"Amount\": 2, \"Unit\": \"plicuri\", \"Order\": 10}, {\"Id\": \"c45039eb-a8b0-46d0-ba6f-ce9e7b8f6c5d\", \"Name\": \"cojile rase de la o lămâie și o portocală (sau esente)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 11}, {\"Id\": \"2f4af775-1207-4c6e-9e60-0f41a8f3d710\", \"Name\": \"unt gras cu 82% - moale, la temperatura camerei\", \"Amount\": 75, \"Unit\": \"g\", \"Order\": 12}, {\"Id\": \"d6019854-7296-4229-b8c9-383224343273\", \"Name\": \"untură de porc sau alte 75 g de unt\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 13}, {\"Id\": \"86622517-3520-49a4-a32b-ab73cebd7ca2\", \"Name\": \"miez de nucă (măcinat)\", \"Amount\": 225, \"Unit\": \"g\", \"Order\": 14}, {\"Id\": \"90d6fd06-0923-4e49-be00-6a9d0200d81d\", \"Name\": \"cacao pudră\", \"Amount\": 10, \"Unit\": \"g\", \"Order\": 15}, {\"Id\": \"fec70600-759b-4726-ac88-e25b9750facd\", \"Name\": \"lapte\", \"Amount\": 120, \"Unit\": \"g\", \"Order\": 16}, {\"Id\": \"74db02a3-7f31-43be-bbf8-deddd0adc914\", \"Name\": \"zahăr\", \"Amount\": 120, \"Unit\": \"g\", \"Order\": 17}, {\"Id\": \"4035ca89-7852-4ba5-8067-902634c59b9d\", \"Name\": \"zahăr vanilat\", \"Amount\": 1, \"Unit\": \"plic\", \"Order\": 18}, {\"Id\": \"cdb2b7b2-4468-4c0b-9874-0b5c5f3a66a7\", \"Name\": \"un praf de sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 19}, {\"Id\": \"0d22545f-efe7-42db-b982-8a1f9d806d19\", \"Name\": \"coji confiate de portocală (optional)\", \"Amount\": 30, \"Unit\": \"g\", \"Order\": 20}, {\"Id\": \"816e684b-f1aa-44c7-a969-01d4e3f4277a\", \"Name\": \"un galbenus frecat cu 30 ml lapte si un praf de sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 21}, {\"Id\": \"2404f4b5-4eaf-49cb-9c48-aa0a8e6106b4\", \"Name\": \"un pic de ulei\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 22}]",
+  "Instructions": "[{\"Id\": \"848e93df-2479-4370-89b5-58b8b3024593\", \"StepNumber\": 1, \"Text\": \"Se cantareste faina si se cerne. DIn cei 650gr, 100 gr se pun de-oparte\"}, {\"Id\": \"c631eb6f-91b0-4b6c-9a39-66b2dd897b5b\", \"StepNumber\": 2, \"Text\": \"Se cantareste zaharul (120 gr)\"}, {\"Id\": \"d10d81e0-74cb-4690-8a9b-b2a09314f125\", \"StepNumber\": 3, \"Text\": \"Se incalzeste laptele (200-250ml), cat sa fie usor caldut\"}, {\"Id\": \"a344085c-d316-4009-8895-f543717d164d\", \"StepNumber\": 4, \"Text\": \"Se adauga plicul de drojdie, o lingura de zahar din cel cantarit si 100 gr faina. Se amesteca usor cat se se umezeasca drojdia\"}, {\"Id\": \"470bd95c-b32b-4de9-92ae-48257d0a34d1\", \"StepNumber\": 5, \"Text\": \"Se lasa 10 minute sa se activeze, dupa care se amesteca toate ingredientele bine, se acopera craticioara si se lasa 30 min sa se faca maiaua.\"}, {\"Id\": \"9e92a61d-4d0c-47e7-85f8-873737583bfc\", \"StepNumber\": 6, \"Text\": \"Se amesteca untul moale cu untura\"}, {\"Id\": \"63cd5a63-769a-461c-99a5-d5d8dabafc61\", \"StepNumber\": 7, \"Text\": \"Se bat 2 oua cu 2 galbenuse cu cele 2 plicuri de zahar vanilat, Tot aici se adauga si esentele de lamaie si portocale si 10gr de sare\"}, {\"Id\": \"4369f800-4ef7-409f-a0f6-0c5393d718f5\", \"StepNumber\": 8, \"Text\": \"60gr de iuart cu 40gr miere\"}, {\"Id\": \"22b1ac42-4762-4b13-a6c2-7ea87633a3a2\", \"StepNumber\": 9, \"Text\": \"Dupa ce au trecut cele 30 de minute se pun in bolul mixerului toate ingredientele mai putin untura cu untul.\"}, {\"Id\": \"a4aa260d-1811-4fd0-9480-e57e7aec7f20\", \"StepNumber\": 10, \"Text\": \"Mixerul se echipeaza cu carligul\"}, {\"Id\": \"46a66945-c86d-4c7d-9f10-9d7a2492205a\", \"StepNumber\": 11, \"Text\": \"Se porneste framantarea in ture de 10 min framantare, 10 minute odihnit, cate 4 ture. La a treia tura se adauga si untul cu untura.\"}, {\"Id\": \"56bd5f36-10ed-4fa5-be5f-d3d4b8eca9c9\", \"StepNumber\": 12, \"Text\": \"Dupa ce s-a framantat, aluatul se pune intr-un bol uns cu ulei si se lasa la dospit peste noapte la rece\"}, {\"Id\": \"f6ebed56-a4f4-4e0e-98e1-1fc313f98e88\", \"StepNumber\": 13, \"Text\": \"Pentru umplutura, 225 gr nuca se amesteca cu 10gr cacao.\"}, {\"Id\": \"fb6cea10-2623-4ee9-b2be-4b339c360c40\", \"StepNumber\": 14, \"Text\": \"120 lapte cu 120 zahar se incalzesc pe foc pana se topeste zaharul\"}, {\"Id\": \"b9442765-dbda-40cf-a869-3683d3c9df34\", \"StepNumber\": 15, \"Text\": \"Se adauga peste nuci si se opareste\"}, {\"Id\": \"3b3f2e4c-927b-4d34-b765-b8bdbb0557af\", \"StepNumber\": 16, \"Text\": \"Se lasa sa se racoreasca\"}, {\"Id\": \"380d9d08-fb8e-487e-b425-221ea5a17216\", \"StepNumber\": 17, \"Text\": \"A doua zi se aduce aluatul in casa si se tine pe blat sa ajunga la temperatura camerei.\"}, {\"Id\": \"4e56a5f5-1898-453b-922c-abaa968359c6\", \"StepNumber\": 18, \"Text\": \"Dupa ce s-a mai incalzit, se intinde cu mainile un pic si se impatura ca pentru haiose\"}, {\"Id\": \"a7896941-c4f0-4d0e-81a3-edbfccfbc865\", \"StepNumber\": 19, \"Text\": \"Se lasa sa se odihneasca pe blat, acoperit\"}, {\"Id\": \"4a7179de-893d-4232-af92-699599be2ae7\", \"StepNumber\": 20, \"Text\": \"Apoi se imparte in 4, se intinde si se umple cu nuca, Se impleteste si se pun in tava.\"}, {\"Id\": \"14db393f-b4f5-46c3-8c0e-6de3a2076712\", \"StepNumber\": 21, \"Text\": \"Tavile se acopera bine si se mai lasa la odihnit 3-4 ore\"}, {\"Id\": \"3bb888fd-c091-478e-91a1-ebde553d38e6\", \"StepNumber\": 22, \"Text\": \"Se da drumul la cuptor la 220\"}, {\"Id\": \"36b8769f-9f9f-4379-ad5f-bb444dbfe64f\", \"StepNumber\": 23, \"Text\": \"Cozonacii se ung cu oul batut cu lapte\"}, {\"Id\": \"664e0657-8656-4919-af31-d9e38cefdf0e\", \"StepNumber\": 24, \"Text\": \"Se dau la cuptor si se coboara temperatura la 170. Se lasa 1 ora. Dupa 30 min se acopera cu foaie de copt ca sa nu se rumeneasca prea tare\"}, {\"Id\": \"4c73679b-73d5-495d-9585-cdb53c2ccfa3\", \"StepNumber\": 25, \"Text\": \"Cand se scot se lasa 5 min in tava apoi se scot pe un gratar la racorit. Se tot intorc pentru a se forma frumos si in interior, sa nu se lase in jos toata umplutura.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "045D1C8A-164A-42A0-91A2-7716E189D7D0",
+  "Title": "Crema de cremes",
+  "Description": "Rețetă importată din Notion (Crema de cremes).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"19520cfb-a38a-4b59-95a0-f5fcd36a0878\", \"Name\": \"oua\", \"Amount\": 6, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"933f9c09-91f3-4fb1-81cd-400a1e8df3a9\", \"Name\": \"lapte\", \"Amount\": 1, \"Unit\": \"l\", \"Order\": 2}, {\"Id\": \"fd5c7ec1-33d9-4c7c-a9a7-6535a4fb8dfb\", \"Name\": \"- 200 gr faina - 6-8 linguri\", \"Amount\": 150, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"ab29d7ae-1408-4204-a30c-196a82a41202\", \"Name\": \"zahar - 10 linguri\", \"Amount\": 300, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"bad2a8f7-8fe3-43fe-a749-e716790e2efc\", \"Name\": \"zahar vanilat\", \"Amount\": 4, \"Unit\": \"plicuri\", \"Order\": 5}, {\"Id\": \"1c4a0ec3-1a0f-4f70-ba9f-0e63c66066f2\", \"Name\": \"Crema obtinuta se pune intre foi de cremes.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"db0d1a3d-0e1d-4a73-b0cb-c5695556c116\", \"StepNumber\": 1, \"Text\": \"Laptele se pune la fiert. Se pastreaza o cana pentru mai tarziu. Galbenusurile se freaca cu zaharul, faina, vanilia si cana de lapte rece. Albusurile se bat spuma si se adauga cate un pic in crema de galbenusuri. Se amesteca de sus in jos si de jos in sus. Compozitia se pune in laptele fiert si se amesteca continuu.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "55EE632F-5A23-4D70-9C19-E3E0D33D5435",
+  "Title": "Crochete de cartofi si mozzarella",
+  "Description": "Rețetă importată din Notion (Crochete de cartofi si mozzarella).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Aperitiv",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"8bb83793-810b-47a6-aa05-fadaf9d3e6b9\", \"Name\": \"piure cartofi rece\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"e77126ce-bdd8-4abe-82a2-1b7b14472759\", \"Name\": \"ou\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"b6ddc8e1-8aad-4604-88d2-52a6626d97dc\", \"Name\": \"mozzarella rasa\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"1f3b43dc-eebb-4414-b2d5-1f26c3197d5f\", \"Name\": \"cascaval ras\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"2ab8df60-baf5-4ff8-8f97-2224474a4e23\", \"Name\": \"parmezan\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"a1b86b56-6306-49b5-842b-d0575409db61\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"abff7827-dd80-4d2b-bf41-a369cfa1db2b\", \"Name\": \"faina\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}]",
+  "Instructions": "[{\"Id\": \"e76a8060-1b3f-475c-a11d-247b3b496e7d\", \"StepNumber\": 1, \"Text\": \"Se pune in piure oul, mozzarella, cascavalul si se amesteca. Se condimenteaza si se pune faina pana se obtine o pasta\"}, {\"Id\": \"6792cb52-942f-438a-b478-fb3a52ff25cf\", \"StepNumber\": 2, \"Text\": \"Se poate intinde cu posul sau sa se formeze de mana\"}, {\"Id\": \"b63c5481-459d-4075-9d51-ae923e54b9ee\", \"StepNumber\": 3, \"Text\": \"Daca se prajesc in ulei e bine sa fie trecute prin pesmet inainte.\"}, {\"Id\": \"5bf177f9-0269-418f-84d8-eb975b09cfe2\", \"StepNumber\": 4, \"Text\": \"La cuptor la 180 de grade pana se rumenesc (la cuptor se mai intind, nu isi pastreaza forma)\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Aperitiv",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "C0C0BEE2-4C89-4122-AB0D-A8417274701C",
+  "Title": "Cum se fierbe orezul",
+  "Description": "Rețetă importată din Notion (Cum se fierbe orezul).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"aef6bcd0-11fc-4337-a275-3332c7480d13\", \"Name\": \"orez\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"5f737d17-5b6a-4510-a2e1-99cd23934de4\", \"Name\": \"apă\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"45a25fdb-3873-4db5-aa68-db683fe531f2\", \"Name\": \"sare (opţional)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}]",
+  "Instructions": "[{\"Id\": \"fefb94c6-72a6-4d7c-af50-ce0aaa98ad02\", \"StepNumber\": 1, \"Text\": \"Măsuraţi orezul necesar cu atenţie folosind o cană. E foarte important deoarece cu aceeaşi cană veţi măsura apa. Şi, nu uitaţi că orezul îşi dublează/triplează volumul prin fierbere. Aşa că folosiţi un vas mai adânc.\"}, {\"Id\": \"d204bd03-1365-4f7e-b5fc-48a9dd5b8728\", \"StepNumber\": 2, \"Text\": \"Clătiţi orezul în câteva ape reci. Amestecaţi cu mâna astfel încât impurităţile să se ridice la suprafaţă.\"}, {\"Id\": \"4b2b0b66-21ee-4a46-beaf-9d314b05ed1f\", \"StepNumber\": 3, \"Text\": \"Lăsaţi orezul zece minute în apă rece. Scurgeţi în mare orezul şi aruncaţi apa.\"}, {\"Id\": \"f61c7dca-7fd9-464a-89b9-68b7431ca8bb\", \"StepNumber\": 4, \"Text\": \"Puneţi orezul înt-un vas şi adăugaţi pentru fiecare cană de orez 2 căni de apă.\"}, {\"Id\": \"76789419-34b2-436f-8bc9-c442fab4b874\", \"StepNumber\": 5, \"Text\": \"Puneţi vasul la fiert descoperit.\"}, {\"Id\": \"0979c68e-7428-4983-be2a-b080cae349bd\", \"StepNumber\": 6, \"Text\": \"Când apa începe să fiarbă, acoperiţi vasul şi reduceţi focul la minim.\"}, {\"Id\": \"4cebb031-648c-43f0-9e2d-2b167d3a7691\", \"StepNumber\": 7, \"Text\": \"Orezul va face spumă în timpul fierberii şi va avea tendinţa de a da în foc. Pentru a evita suprizele,vasul de fierbere trebuie să fie suficient de adânc sau să nu-l umpleţi cu mai mult de 50% din capacite.\"}, {\"Id\": \"a35d91a2-75b2-4d90-a4bd-7608cdb2ae8c\", \"StepNumber\": 8, \"Text\": \"Fierbeţi exact zece minute, fără să ridicaţi capacul.\"}, {\"Id\": \"98d310e5-00a9-4f23-84ea-eac81e7b23ff\", \"StepNumber\": 9, \"Text\": \"Luaţi vasul de pe foc şi lăsaţi-l cu capacul acoperit timp de 20 de minute.\"}, {\"Id\": \"b71e47f3-c2d6-4e93-a261-86f4d9e7b931\", \"StepNumber\": 10, \"Text\": \"Descoperiţi orezul şi afânaţi-l uşor folosind o furculiţă.\"}, {\"Id\": \"00b4458a-1722-4ec3-868e-531faded692e\", \"StepNumber\": 11, \"Text\": \"Orezul se consumă ca atare ca garnitură sau se foloseşte pentru diverse alte preparate (ex. orez prăjit).\"}, {\"Id\": \"1e6bb2aa-f256-4a47-8b29-58977d42f425\", \"StepNumber\": 12, \"Text\": \"În mod normal, orezul se fierbe simplu. Opţional, se poate adăuga puţină sare şi 1-2 linguri unt sau ulei de măsline. Pentru un plus de gust, în funcţie de utilizarea lui ulterioară, puteţi înlocui apa cu supă de legume sau carne. Pentru culoare, puteţi adăuga la fierbere câteva fire de şofran sau puţină curcuma.\"}, {\"Id\": \"a9461493-2c1c-4726-bbb2-e7117200e1ec\", \"StepNumber\": 13, \"Text\": \"Dacă vreţi să folosiţi orezul pentru orez prăjit, ţineţi minte că orezul trebuie să fie perfect răcit. Cel mai bun orez pentru prăjit este cel fiert cu o zi înainte, ţinut la rece peste noapte.\"}, {\"Id\": \"f125c4cb-a470-4d98-9665-49b2d2a125bb\", \"StepNumber\": 14, \"Text\": \"Orezul fiert se păstrează la rece, în frigider, pentru câteva zile.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "B9F808C4-7341-4C28-9A25-E4852FB7A7B7",
+  "Title": "Desert la pahar",
+  "Description": "Rețetă importată din Notion (Desert la pahar).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"e71fbf0b-2c57-4c7a-8daa-ce46516d97b4\", \"Name\": \"nectarine\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"b1dad9ef-0927-4566-b3d7-88e24450c14d\", \"Name\": \"zmeura\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"86441eb6-4f14-40da-b0fa-46954742f2d6\", \"Name\": \"zahar\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"9f17efc0-d7e9-4d8e-8761-9e5a069c9448\", \"Name\": \"- 300 gr biscuiti digestivi\", \"Amount\": 250, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"bdb855e8-8941-4c98-a8e8-7599dc9fd3da\", \"Name\": \"unt topit\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"c8244227-b9d1-48fe-ad4e-6971ad12d944\", \"Name\": \"ciocolata alba\", \"Amount\": 150, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"813d7fd1-065e-47b1-a3a9-56c08ecd541f\", \"Name\": \"frisca\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 7}, {\"Id\": \"68e2de25-09ac-4f55-a3be-887cdf9b63f0\", \"Name\": \"smantana\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 8}, {\"Id\": \"6a49e72a-d150-46bf-bb58-da4d0607a7d3\", \"Name\": \"-300 mascarpone\", \"Amount\": 250, \"Unit\": \"buc\", \"Order\": 9}]",
+  "Instructions": "[{\"Id\": \"47d7d940-30e0-4d1e-b6cf-9646e266e891\", \"StepNumber\": 1, \"Text\": \"NEctarinele se spala si se curata. Se taie si impreuna cu zmeura si cu 2 lg zhar se fierb cam 15-20 min, vit 1 sens invers, 90 grade.\"}, {\"Id\": \"7048632a-6125-41df-b747-42a207191910\", \"StepNumber\": 2, \"Text\": \"Cicolata alba se topeste cu smantana. Se lasa sa se raceasca\"}, {\"Id\": \"b43d933a-722a-4e99-a1d7-bb22d1c279e8\", \"StepNumber\": 3, \"Text\": \"Dupa ce s-a racit se pune in bol impreuna cu frisca si se bate. Cand frisca s-a intarit se adauga si mascarponele.\"}, {\"Id\": \"d5282b89-1858-4769-adf9-f7aa35d6b6bd\", \"StepNumber\": 4, \"Text\": \"Biscuitii cu 1lg zahar si untul topit se sfarma.\"}, {\"Id\": \"9c91ed00-f755-4026-b3c9-d19bc1221c3c\", \"StepNumber\": 5, \"Text\": \"Se aseaza in pahare/borcane cate un strat de biscuiti, crema, nectarine si se repeta cu inca un strat din fiecare.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "54B0AE8D-C12C-4230-A49A-3531CD2AAFF7",
+  "Title": "Dovlecei pane la cuptor",
+  "Description": "Rețetă importată din Notion (Dovlecei pane la cuptor).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Aperitiv",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"9b792c92-b01f-47b5-8521-1027014773c0\", \"Name\": \"-2 dovlecei\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"e7b3f0cb-8396-41f7-bf41-19bf3ea1c20e\", \"Name\": \"-4 oua\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"35817450-98f0-4840-89df-18d2a2782aab\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"12204f83-e514-4c62-8c6a-5bf41f35a5ed\", \"Name\": \"faina\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"1cb4fc75-a724-41a3-8d96-d936a9f07a40\", \"Name\": \"pesmet\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"6d522e0c-ea64-4d70-ba25-e9b294c3089f\", \"Name\": \"ulei\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"9597d154-5363-4590-91b2-61dab1ba0f78\", \"StepNumber\": 1, \"Text\": \"Se feliaza dovleceii cu mandolina. Se sareaza si se lasa un pic. Se scurg de apa.\"}, {\"Id\": \"500cc0ca-abce-45c3-8e00-e514b2f3e9e3\", \"StepNumber\": 2, \"Text\": \"Se bat oule.\"}, {\"Id\": \"3e28d8d8-9806-4176-b593-e6bb3c61e4b0\", \"StepNumber\": 3, \"Text\": \"Se trece fiecare felie prin faina, ou si pesmet si se aseaza in tava. Tava este cu foaie de copt unsa cu ulei.\"}, {\"Id\": \"b485fbc4-8c20-4560-a154-1fa9f6250bce\", \"StepNumber\": 4, \"Text\": \"Dupa ce s-au pus in tava, se ung cu putin ulei pe deasupra\"}, {\"Id\": \"c20b9887-2ee7-4489-8aa5-922e4c32578e\", \"StepNumber\": 5, \"Text\": \"Se dau la cuptor pentru 20-30 minute la 200 de grade, caldura sus-jos sau pana se rumenesc usor.\"}, {\"Id\": \"4e0f81d7-1e01-430f-be62-c1fff6336550\", \"StepNumber\": 6, \"Text\": \"Dupa 15-20 minute se intorc.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Aperitiv",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "82F34F84-898E-4C76-BA21-E8FECEBC31CC",
+  "Title": "Fajita De Pui",
+  "Description": "Rețetă importată din Notion (Fajita De Pui).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"8aebbe76-1b83-40af-8f4c-9417d0fba627\", \"Name\": \"lipii\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"de9bab26-51c7-4d4d-a137-3a1b0bd5a06f\", \"Name\": \"piept de pui\", \"Amount\": 700, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"8c133d48-eedc-49d0-b68c-793b298e0839\", \"Name\": \"dulceață de ardei iute de la Râureni\", \"Amount\": 2, \"Unit\": \"lingurițe\", \"Order\": 3}, {\"Id\": \"f02f52ef-d7c6-4dda-b768-1ea19917efb6\", \"Name\": \"sos Worcestershire\", \"Amount\": 1, \"Unit\": \"lingură\", \"Order\": 4}, {\"Id\": \"cf69014d-7d32-4791-8827-e6e4875d56b7\", \"Name\": \"sare, piper, boia\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"b6653a40-0258-437b-a45e-7f982ac202a1\", \"Name\": \"puțină zeamă de lămâie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"06a3e6ef-346e-4ed2-9f89-a08f4ee1ff91\", \"Name\": \"usturoi\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"dd84c378-ff67-441a-b539-02f5768f0c56\", \"Name\": \"ardei gras roșu\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"7236de1a-6456-4a8b-8b6c-f29f3c0150a4\", \"Name\": \"ardei gras galben\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 9}, {\"Id\": \"d7e77db5-78ac-4e10-9812-41394907782b\", \"Name\": \"ardei gras verde\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 10}, {\"Id\": \"8cad93cf-aca8-4857-b894-2f1996fb2352\", \"Name\": \"ceapă\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 11}, {\"Id\": \"d98d59f4-164d-442c-a59b-df9369c6a11b\", \"Name\": \"roșii\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 12}, {\"Id\": \"00c2894b-da71-4391-880d-efa6f4c0d58d\", \"Name\": \"sare, piper\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 13}, {\"Id\": \"272977eb-27e4-4832-9f2d-55d0008c60e5\", \"Name\": \"dulceață de ardei iute de la Râureni\", \"Amount\": 2, \"Unit\": \"lingurițe\", \"Order\": 14}, {\"Id\": \"7dfe6a46-e408-48b1-8637-6d14fb5d6f7a\", \"Name\": \"smântână 24% grăsime\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 15}, {\"Id\": \"48fac8fc-43d6-4529-8409-aeb78ffd54de\", \"Name\": \"mozzarella(cascaval/edam)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 16}]",
+  "Instructions": "[{\"Id\": \"732e88d5-df80-49ad-9a0f-8215f562ec40\", \"StepNumber\": 1, \"Text\": \"Tăiem puiul bucăți mai mari și îl punem la călit în puțin ulei.\"}, {\"Id\": \"676a4277-d15d-45ac-8730-124ebb93d356\", \"StepNumber\": 2, \"Text\": \"Condimentăm cu sare, piper, boia și usturoi.Punem dulceața de ardei iute, sosul Worcestershire și zeama de lămâie. Lăsăm puiul pe foc pentru 5-6 minute. Am îngroșat puțin sosul cu 1 lingură de făină amestecată separat cu puțină apă (se formează o pastă).\"}, {\"Id\": \"07f0f97f-d146-4ec9-ad99-296996a3f2aa\", \"StepNumber\": 3, \"Text\": \"Legumele: În puțin ulei punem la călit ceapa tăiată în fâșii subțiri. Adăugăm apoi ardeii tăiați felii subțiri.Condimentăm cu sare, piper. Punem dulceața de ardei iute de la Râureni și lăsăm pe foc 5 minute.\"}, {\"Id\": \"3f3e752a-de75-4985-bad8-8090839d7e4e\", \"StepNumber\": 4, \"Text\": \"Punem roșiile tăiate mărunt și lăsăm legumele pe foc până când sunt moi. Amestecăm puiul cu legumele.\"}, {\"Id\": \"16a8a3ce-8b7c-40a4-be69-5830d033a950\", \"StepNumber\": 5, \"Text\": \"Umplem lipiile cu pui și le rulăm ca pe sarmale. Le punem apoi într-o tavă termorezistentă, le ungem cu smântână și punem mozzarella dată pe răzătoare.Lăsăm tava în cuptorul preîncălzit pentru exact 5 minute. Nu trebuie să se mai gătească nimic, ci doar să se brânzifice puțin smântâna.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "F53AA9FB-CDA9-4A61-8EF2-C3FD6A700BF9",
+  "Title": "Fasole pargalita",
+  "Description": "Rețetă importată din Notion (Fasole pargalita).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"000dadba-3d1c-4bb5-a5b9-f73e823ef63b\", \"StepNumber\": 1, \"Text\": \"Se pune uleiul intr-o cratita. Cand se incinge se adauga o lingura rasa de faina, boia si usturoi pisat si se amesteca toate. Se toarna peste zeama de pe fasole si se amesteca pana se omogenizeaza. Se pune si fasolea frecata in cratita si se lasa sa fiarba, amestecand in continuu. La final se mai adauga sare si usturoi dupa gust si frunze de patrunjel tocate pentru gust.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "5CFDABD7-B75D-4D39-BAC6-19540EDD9788",
+  "Title": "Galuste  cu prune",
+  "Description": "Rețetă importată din Notion (Galuste  cu prune).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"763fc05f-d84c-4861-8a3f-9738343027e6\", \"StepNumber\": 1, \"Text\": \"Se fierb cartofii in coaja, se curata, se piseaza si se amesteca cu o lingura zahar, o lingura sare si faina pana se formeaza o caca potrivita de moale. Se curata prunele de samburi, se pune zahar in mijloc si se infasoara in coca formand galuste. Se pun la fiert in apa cu sare.\"}, {\"Id\": \"3509c42f-9403-4f7d-99c2-728fe8dd4c24\", \"StepNumber\": 2, \"Text\": \"Separat se prajeste pesmet cu zahar intr-un pic de ulei. Dupa ce au fiert, galustele se dau prin pesmet.\"}, {\"Id\": \"53d51fbe-32ca-479c-ab5e-7bc6c0fa4de6\", \"StepNumber\": 3, \"Text\": \"2 cani apa, 2 cani lapte, 2 cani gris, 1/2 cana faina, un vf . de sare, 2 lingurite zahar. Apa cu laptele se fierb, se pune gris si faina, se raceste, se adauga 2 oua intregi.In compozitia obtinuta se pun prunele.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "06F84ABF-FB2E-41CE-916F-13AD58969EB0",
+  "Title": "Ghismana",
+  "Description": "Rețetă importată din Notion (Ghismana).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Mic Dejun",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"c75fe7b4-5814-4f6f-9217-948c7e4ccbea\", \"StepNumber\": 1, \"Text\": \"Pentru 2 portii (tava mica de chec de 20x10) aveti nevoie de:\"}, {\"Id\": \"3b5a4cb2-3166-4e4d-9b0c-07fde22db70c\", \"StepNumber\": 2, \"Text\": \"170g iaurt @olympusfoods_ro\"}, {\"Id\": \"133da08e-b5b5-46a7-a32e-2837ecc87151\", \"StepNumber\": 3, \"Text\": \"1 ou\"}, {\"Id\": \"f06474bf-7d3a-4faf-8073-6ceb87f8626e\", \"StepNumber\": 4, \"Text\": \"ultimele 50g gris din mei #denearuncat (sau puteti folosi faina) gasit pe @vegis.ro\"}, {\"Id\": \"4c781e4d-626f-42b7-84e9-137ee93ef74a\", \"StepNumber\": 5, \"Text\": \"40g dovlecel taiat cubulete\"}, {\"Id\": \"ca2a1f9a-eb24-41ff-affb-bc504ed9eaca\", \"StepNumber\": 6, \"Text\": \"condimente: usturoi, ierburi de provence, fulgi de rosii toate luate de pe @vegis.ro\"}, {\"Id\": \"a28db87f-16b0-4a59-9451-74f72897b4be\", \"StepNumber\": 7, \"Text\": \"seminte de susan (optional)\"}, {\"Id\": \"f4b104b9-2793-4a86-8c4d-9ae73d456cba\", \"StepNumber\": 8, \"Text\": \"Se amesteca iaurtul cu oul apoi se adauga grisul si condimentele. Se toarna in tava tapetata cu hartie de copt si deasupra se pun cubuletele de dovlecel si semintele de susan\"}, {\"Id\": \"9e392535-893e-449e-bcf5-4b1ef26b1b61\", \"StepNumber\": 9, \"Text\": \"Se coace la 180 grade pt 35-40 min\"}, {\"Id\": \"b05fd926-6c08-4cc1-9ea7-ed6dfb111d88\", \"StepNumber\": 10, \"Text\": \"A fost o combinatie perfecta alaturi de rosii cherry si avocado\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Mic Dejun",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "B31BCC2F-F4DF-4954-A63D-4B431EB7D92A",
+  "Title": "Glazura la rece",
+  "Description": "Rețetă importată din Notion (Glazura la rece).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"3fa87913-c80f-4c53-b21b-0dbc52e9f8d4\", \"Name\": \"zahar pudra\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"1fd42706-b3d0-4386-97a9-e13d04224342\", \"Name\": \"apa calda\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 2}, {\"Id\": \"c3822b8d-40d9-4cf3-adf6-98a8be7fbde4\", \"Name\": \"otet\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"4882c3bb-ee4b-4fa0-9c57-289b3858c510\", \"Name\": \"cacao\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 4}]",
+  "Instructions": "[{\"Id\": \"5d8c45a5-0f68-49b7-8f25-2fc6364bd69d\", \"StepNumber\": 1, \"Text\": \"Se amesteca bine.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "7ED26283-77A7-4813-8F09-89839965A301",
+  "Title": "Mancare chinezeasca",
+  "Description": "Rețetă importată din Notion (Mancare chinezeasca).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"b0494e89-bbf1-46de-9832-c21118ac83a2\", \"Name\": \"Pui\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"d6c5a70e-6ffb-400a-8349-119d9ab8403b\", \"Name\": \"Legume (ardei, ciuperci, ceapa verde, dovlecel, porumb)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"6622d7fd-606f-4fdf-af67-08a82a0c633c\", \"Name\": \"Soia\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"0262edd6-d81a-42d3-93f7-d6c4a23bf4d5\", \"Name\": \"Sos de stridii\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"3fa8d71f-4049-4e46-8f0a-188f64db7b47\", \"Name\": \"Usturoi\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"ed268e0a-4573-483d-a43f-2017b11c20d7\", \"Name\": \"Ghimbir\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"283fa0c3-4e17-42bd-9fea-c37f9ff8fa26\", \"StepNumber\": 1, \"Text\": \"Se taie puiul bucatele si se pune intr-un vas, se adauga soia si usturoiul pisat. Se amesteca si se lasa la marinat vreo 20-30min la temperatura camerei sau peste noapte in frigider.\"}, {\"Id\": \"4f060e99-f3bb-40ba-98a7-ea0752e6be39\", \"StepNumber\": 2, \"Text\": \"Se caleste puiul in tigaia incinsa. Dupa ce s-a rumenit se da deoparte.\"}, {\"Id\": \"dd5a4706-c395-43b3-a9fe-d281aa9002e8\", \"StepNumber\": 3, \"Text\": \"Se adauga ceapa, apoi ardeii, ciupercile si dovleceii, sau legumele congelate. Fiecare in functie de timpul de gatire.\"}, {\"Id\": \"3c9d5414-3943-432d-912e-62e84641ec74\", \"StepNumber\": 4, \"Text\": \"Cand sunt gata se adauga puiul si se pune sos de stridii.\"}, {\"Id\": \"271927ca-4007-4ace-9000-c332f6218923\", \"StepNumber\": 5, \"Text\": \"Daca se doreste sa se ingroasa, se poate face un amestec de apa si o lingura amidon.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "243ECEAC-D400-40BD-941E-93E94A4124A1",
+  "Title": "Nuggets pui",
+  "Description": "Rețetă importată din Notion (Nuggets pui).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"b3a27edc-243f-415e-b6a4-e2e48fd6f610\", \"StepNumber\": 1, \"Text\": \"Carne condimentata cu piper, usturoi granulat, boia, 2 lg apa si lasata la marinat 10 min.\"}, {\"Id\": \"4769ce3d-aebd-425b-9a18-a473be0c592b\", \"StepNumber\": 2, \"Text\": \"Tavalite prin faina-ou batut- pesmet.\"}, {\"Id\": \"5d7408e1-d3e2-4069-9fae-fa8776f6ba15\", \"StepNumber\": 3, \"Text\": \"Stropite cu ulei\"}, {\"Id\": \"addc71cd-e6d8-41a9-804f-a10cabc2f555\", \"StepNumber\": 4, \"Text\": \"Air fry 200grade pentru 8 minute\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "EA7426C4-8260-4825-943B-AD9EB5254C2D",
+  "Title": "Paine cu chefir",
+  "Description": "Rețetă importată din Notion (Paine cu chefir).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"c98d601b-2667-473d-944c-aebec03944e7\", \"Name\": \"făina\", \"Amount\": 500, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"62295ba2-5c1b-4bf2-a2d7-857882ba85b0\", \"Name\": \"chefir\", \"Amount\": 500, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"2fd3cf0d-89c5-416b-a2a1-1749cbab1540\", \"Name\": \"praf de copt\", \"Amount\": 1, \"Unit\": \"plic\", \"Order\": 3}, {\"Id\": \"5a05984c-a690-42cd-a03b-4796d4220ba1\", \"Name\": \"ulei\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 4}]",
+  "Instructions": "[{\"Id\": \"73cd9533-e213-4d6c-9029-842a10507da4\", \"StepNumber\": 1, \"Text\": \"Se amesteca site dau la cuptor la 180 de grade\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "EC96E4B8-0AC6-49B9-A61B-3B674B32F9DA",
+  "Title": "Paine in Ninja",
+  "Description": "Rețetă importată din Notion (Paine in Ninja).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"d64e11c2-1e6c-4c72-bfbe-e2399ef09e1f\", \"Name\": \"faina (300 de tip 550 si 200 faina integrala)\", \"Amount\": 500, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"e8f34158-0f5f-4fca-97bc-d754430af754\", \"Name\": \"drojdie uscata\", \"Amount\": 1, \"Unit\": \"plic\", \"Order\": 2}, {\"Id\": \"c2639994-6b90-481d-aea3-4f55cb0d47ab\", \"Name\": \"apa\", \"Amount\": 350, \"Unit\": \"ml\", \"Order\": 3}, {\"Id\": \"acca68e2-33b4-40ec-aa86-a647abe27ac8\", \"Name\": \"sare\", \"Amount\": 10, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"ea53000f-0dac-42d8-9d48-a46d63417384\", \"Name\": \"zahar\", \"Amount\": 10, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"b9b8dc4f-9b12-438f-8d3b-4b16642def7a\", \"Name\": \"ulei\", \"Amount\": 25, \"Unit\": \"ml\", \"Order\": 6}, {\"Id\": \"17c7cac4-c654-44a6-b351-62e5a8335f7d\", \"Name\": \"Am pus apa in bol si drojdia, 2min, 37o , vit 2.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"7c08a2fb-ae9e-444d-b24a-c30d87d041b2\", \"Name\": \"Am adaugat faina, sare, zahar si ulei, framantare 4 minute.\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}]",
+  "Instructions": "[{\"Id\": \"06c909c9-de79-4a65-9806-cffa74a6741d\", \"StepNumber\": 1, \"Text\": \"Am scos aluatul si l-am pus intr-un bol sa dospeasca pentru o ora. L-am scos si l-am framantat (strecth and fold) si il mai lasam pentru 30 de minute.\"}, {\"Id\": \"8b093292-9e63-4b70-afec-fd3a319b78a7\", \"StepNumber\": 2, \"Text\": \"Apoi iarasi si il punem in recipientul de la ninja, cu foaie de copt unsa bine cu ulei (fix pentru partea de jos).\"}, {\"Id\": \"7e04b949-233b-4f50-a336-f4c70f1588d1\", \"StepNumber\": 3, \"Text\": \"Am facut aburi (steam 2-3 minute),, lasam apa si o scoatem dupa vreo 20-25 minute) apoi 190o 15 minute, 180o 25 minute. Apoi o intoarcem si mai punem 190o 15 minute. (Poate sta si mai mult, nu se arde).\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "C5E73991-2DB2-428F-B691-F1ED40FF2843",
+  "Title": "Paine integrala",
+  "Description": "Rețetă importată din Notion (Paine integrala).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"6b25b4b9-cab7-401d-a10d-cbb77c5e398e\", \"Name\": \"făină integrala (am o făină tare bună din 7 tipuri de cereale)\", \"Amount\": 500, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"37876845-a859-43fb-983c-fbb37bf8d9c2\", \"Name\": \"drojdie proaspătă, sau aproximativ 7g drojdie uscata\", \"Amount\": 0.5, \"Unit\": \"cub\", \"Order\": 2}, {\"Id\": \"d7951056-0569-4012-9846-3044a3e60c86\", \"Name\": \"apă\", \"Amount\": 325, \"Unit\": \"ml\", \"Order\": 3}, {\"Id\": \"6292671b-96b0-4567-88d4-d9f974611eb4\", \"Name\": \"O linguriță de zahăr\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"64272274-41c1-4278-86e3-3178cca9fae8\", \"Name\": \"O linguriță plină de sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"482b488d-4fc4-465f-95b3-ffeced659132\", \"Name\": \"ulei\", \"Amount\": 20, \"Unit\": \"ml\", \"Order\": 6}, {\"Id\": \"099a82de-4ccb-45ed-bc6c-44d2ed3646bc\", \"Name\": \"Semințe de susan pt presărat deasupra\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}]",
+  "Instructions": "[{\"Id\": \"7ca336d7-ae96-4b39-a4c7-a89edaec41b4\", \"StepNumber\": 1, \"Text\": \"În bol drojdia, apa, zaharul 30 sec /45 grade /vit 3\"}, {\"Id\": \"f0dfcd97-529f-4c53-a51a-064d01264310\", \"StepNumber\": 2, \"Text\": \"Adăugăm toate celelalte ingrediente 3 min/frământare\"}, {\"Id\": \"21483177-f034-4b88-a5c8-6913ef42afe6\", \"StepNumber\": 3, \"Text\": \"Rasturnam aluatul într-un castron uns cu ulei, acoperim cu folie alimentara și-l lăsăm sa dospească aproximativ 2 ore sau până își dublează volumul.\"}, {\"Id\": \"0057227a-db23-4afa-84b4-af452b893cd4\", \"StepNumber\": 4, \"Text\": \"Se formează painicile. Se pragateste o tavă cu hârtie de copt și le mai lăsăm 30 min la crescut.\"}, {\"Id\": \"4b8ed1e8-095b-4ecb-943a-5d3cfe973e99\", \"StepNumber\": 5, \"Text\": \"Se încălzește cuptorul la 180 grade, se coc în jur de 30 min sau până se rumenesc frumos. Sunt foarte gustoase și pufoase painicile integrale!\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "F73E8CFD-3899-4779-B511-874E40D0FD16",
+  "Title": "Pancakes cu sfecla si mascarpone",
+  "Description": "Rețetă importată din Notion (Pancakes cu sfecla si mascarpone).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Mic Dejun",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"8aeea825-8c25-4394-9ba6-67bee4bc7e00\", \"StepNumber\": 1, \"Text\": \"Pancakes cu sfecla rosie si crema de mascarpone\"}, {\"Id\": \"a773254e-8cea-46ce-9d68-4f65337924a1\", \"StepNumber\": 2, \"Text\": \"3oua, separat galbenusul de albus\"}, {\"Id\": \"715e292c-00e2-4759-8b9b-df79dfafded1\", \"StepNumber\": 3, \"Text\": \"100g faina\"}, {\"Id\": \"2dd48d49-1a8f-49c9-bc57-a2f0db05b57d\", \"StepNumber\": 4, \"Text\": \"50ml lapte\"}, {\"Id\": \"c629c0e2-3646-4016-bbaa-3c30432025db\", \"StepNumber\": 5, \"Text\": \"o sfecla rosie mica fiarta si data pe razatoare\"}, {\"Id\": \"008d1e17-2276-4343-816e-8df0425bc22f\", \"StepNumber\": 6, \"Text\": \"Galbenusurile se amesteca cu laptele si faina, apoi se adauga sfecla rasa(stoarcem eventual zeama si punem doar pulpa). In acest amestec incorporam albusurile batute spuma tare, cu miscari usoare de jos in sus.\"}, {\"Id\": \"1facdb95-4a7b-419d-8124-8f12e28f3b50\", \"StepNumber\": 7, \"Text\": \"Le coacem in tigaie antiaderenta.\"}, {\"Id\": \"373a2e48-bb0d-4099-b530-c26e50486edd\", \"StepNumber\": 8, \"Text\": \"Pentru crema eu am folosit mascarpone amestecat cu scortisoara, dar merg si cu crema de branza sau iaurt grecesc.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Mic Dejun",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "5C9CE125-1BBA-4968-B4AA-6EDE1140FCB2",
+  "Title": "Papanasi rapizi la cuptor",
+  "Description": "Rețetă importată din Notion (Papanasi rapizi la cuptor).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"94127aff-ae4b-4d18-a225-de64d09187fd\", \"Name\": \"oua\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"92fb8cbd-6d61-46c2-9c6d-aeed29ed9638\", \"Name\": \"branza de casa, de vaci sau ricotta\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"89656be3-eb54-4641-a73d-3ba0b55eaf3c\", \"Name\": \"cu vârf smantana\", \"Amount\": 5, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"d14d24e8-7918-406f-82e9-fb8d50c6ec94\", \"Name\": \"cu vârf gris\", \"Amount\": 4, \"Unit\": \"linguri\", \"Order\": 4}, {\"Id\": \"3c0c7293-8e13-43c8-842e-0d60a995eb32\", \"Name\": \"unt topit\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 5}, {\"Id\": \"e4105360-543c-41e0-8070-a18ceef3d8fe\", \"Name\": \"praf de copt\", \"Amount\": 1, \"Unit\": \"linguriță\", \"Order\": 6}, {\"Id\": \"242135d5-5c6f-4f9f-bb2e-0d0e473f525d\", \"Name\": \"o lingura sirop de artar sau zahar brut (optional)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}]",
+  "Instructions": "[{\"Id\": \"94658842-0e15-41a3-9b10-d1644ce86692\", \"StepNumber\": 1, \"Text\": \"Am amestecat ouăle cu branza sfărâmată si zaharul, apoi am adaugat grisul, untul topit si usor răcit, smantana si praful de copt.\"}, {\"Id\": \"6cad5dc2-7427-435d-9724-4356c6361445\", \"StepNumber\": 2, \"Text\": \"Am pus compoziția la cuptor in forme de briose.\"}, {\"Id\": \"662a9311-288d-40bc-b6bf-7e921c34bedb\", \"StepNumber\": 3, \"Text\": \"Am copt in cuptor la 180 grade C caldura sus-jos fara ventilatie pentru aproximativ 30 de minute sau pana se rumenesc frumos.\"}, {\"Id\": \"841006cf-da4b-480d-899b-d18e9e6337c8\", \"StepNumber\": 4, \"Text\": \"Am servit cu smantana si gem de capsune fara zahar.\"}, {\"Id\": \"f9feb6ff-8c35-4ff7-adf2-d936f1e61390\", \"StepNumber\": 5, \"Text\": \"Sunt delicioși calzi. Pofta mare!\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "F6C8DF87-F025-4139-8A3A-B5EB021EDE9F",
+  "Title": "Papricas de pui",
+  "Description": "Rețetă importată din Notion (Papricas de pui).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"0965362d-2e0d-4ef9-963c-bf6223eb1519\", \"Name\": \"pui circa 1500 g\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"dc35dfa8-85e4-458f-83ae-25fb4dc991a3\", \"Name\": \"untura de porc\", \"Amount\": 1, \"Unit\": \"lingură\", \"Order\": 2}, {\"Id\": \"dcf7db2b-5f21-4c56-b4ad-4a030a8c04c5\", \"Name\": \"bacon (kaiser sau chiar slaninuta afumata)\", \"Amount\": 125, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"25b1ddb3-c122-4dcd-9faf-5c333ce079ef\", \"Name\": \"cepe mari, una rosie si una alba\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"4de691be-15ef-493b-912e-8f285c6640c4\", \"Name\": \"ardei\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"1201ab28-cb98-48df-ad0a-db3ae739ab8e\", \"Name\": \"-2 rosii\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"7d829a5e-add9-4102-bbd9-bbc1353c77be\", \"Name\": \"paprica (boia)\", \"Amount\": 3, \"Unit\": \"linguri\", \"Order\": 7}, {\"Id\": \"a6591562-955b-43c9-afc5-2a20d13ac77c\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"c0f609fb-7966-4f4a-9617-df1a3f750053\", \"Name\": \"smantana dupa gust\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 9}, {\"Id\": \"c3fe3add-fa4c-4e40-abed-bd27f1ef5dd7\", \"Name\": \"frunze de patrunjel\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 10}]",
+  "Instructions": "[{\"Id\": \"25864cfe-32fb-42b0-af07-33e6103b5091\", \"StepNumber\": 1, \"Text\": \"Puiul se toaleteaza si se imparte\"}, {\"Id\": \"e4157f88-f7d4-4a55-9aec-85a3e3c7978b\", \"StepNumber\": 2, \"Text\": \"Se taie cepele marunt, rosiile, si ardeii fasii\"}, {\"Id\": \"c6bbdff8-40b7-42cd-92ae-a8c0c5d2ab55\", \"StepNumber\": 3, \"Text\": \"Intr-o tigaie se pune si se prajeste baconul. Daca nu e foarte gras se mai adauga o lingura de untura de porc\"}, {\"Id\": \"c0747bb2-5b66-43f7-b8e2-6d5c3d1124e1\", \"StepNumber\": 4, \"Text\": \"Peste bacon se adauga ceapa pana devine sticloasa\"}, {\"Id\": \"f5019dd2-0be6-4af0-814f-6db63772b0c9\", \"StepNumber\": 5, \"Text\": \"Se adauga rosiile si ardeii in tigaie\"}, {\"Id\": \"ced7aa58-1613-4757-ac18-bc6b2cc13305\", \"StepNumber\": 6, \"Text\": \"Se sting cu 250-300 ml apa\"}, {\"Id\": \"7af27744-82ac-472e-a5f8-4942a96eb508\", \"StepNumber\": 7, \"Text\": \"Se amesteca bine si se condimenteaza cu paprica\"}, {\"Id\": \"d93912d4-f5c6-42df-a9e0-6bd53060a56f\", \"StepNumber\": 8, \"Text\": \"Desupra se pun bucatile de pui sarate\"}, {\"Id\": \"81c976af-d8a3-4a92-a265-058902e4853f\", \"StepNumber\": 9, \"Text\": \"Se acopera oala si se lasa la fiert la foc mic/mediu vreo 40 min\"}, {\"Id\": \"fb279646-ad40-444d-9db0-9a35965937ae\", \"StepNumber\": 10, \"Text\": \"Se adauga apa si se intorc bucatile de pui, se mai lasa 20-30 min la fier\"}, {\"Id\": \"1f211a85-de6a-4669-ac32-0c0a25ebf52d\", \"StepNumber\": 11, \"Text\": \"Puiul se scoate din cratita\"}, {\"Id\": \"72b2e3bc-4938-4dd3-b23a-f230b4de113f\", \"StepNumber\": 12, \"Text\": \"Sosul din cratita se amesteca cu smantana care se tempereaza exact ca la ciorbe\"}, {\"Id\": \"ddb885fb-3e63-451d-878d-9e804587aa5b\", \"StepNumber\": 13, \"Text\": \"Se adauga peste pui sau se pune puiul inapoi in cratita/tigaie\"}, {\"Id\": \"af8661fc-c35f-4ce5-945a-e4784a634d85\", \"StepNumber\": 14, \"Text\": \"Se presara patrunjel tocat\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "F4BB8391-C410-479A-BC49-9E927C79FD3E",
+  "Title": "Pere cremoase",
+  "Description": "Rețetă importată din Notion (Pere cremoase).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"5e1ae868-7033-4a1a-a869-eaa3a805b7fc\", \"Name\": \"pere foarte mari\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"7846019e-1ebf-4297-bd77-fba3232b166b\", \"Name\": \"ou\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"3fd2992d-b7a6-42b9-8119-89ae4f63b51a\", \"Name\": \"unt (pe care il topim)\", \"Amount\": 70, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"ed228c49-a3d9-41ae-957b-b0b6e378beed\", \"Name\": \"migdale macinate\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"0f569cc1-09d5-4183-a0e6-6e3c57d668f9\", \"Name\": \"o lingura sirop de artar (optional)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"a1f7edb2-cea2-4690-9794-4d5dd32b5fad\", \"Name\": \"unt pentru uns vasul ceramic\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"452bfdb2-11ca-4082-8fdf-763df301a408\", \"StepNumber\": 1, \"Text\": \"Curatam perele si le taiem cubulete.\"}, {\"Id\": \"7851bde4-0567-440b-9b92-cdcc605a0107\", \"StepNumber\": 2, \"Text\": \"Intr-un bol amestecam restul ingredientelor. Turnam aceasta compozitie intr-un vas ceramic uns cu unt. Am folosit un vas mediu, dar se pot folosi si 2 vase ramekin sau yena\"}, {\"Id\": \"12358536-5f1e-4bc2-b1ce-4a3d4c775fec\", \"StepNumber\": 3, \"Text\": \"Peste compozitie adaugam perele taiate cubulete.\"}, {\"Id\": \"3ec1e1b9-df39-4689-ac35-a4ccbb279ffb\", \"StepNumber\": 4, \"Text\": \"Bagam in cuptor, setam 200 grade C si lasam pentru 25 de minute.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "661CF246-7936-42C9-9EDD-F9C14B5F21F8",
+  "Title": "Piept de pui la cuptor",
+  "Description": "Rețetă importată din Notion (Piept de pui la cuptor).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"5331f1ea-75ab-4704-a534-5fc99b8f01c3\", \"Name\": \"jumătăți piept de pui dezosat, fără piele, a câte 250 g fiecare\", \"Amount\": 3, \"Unit\": \"buc\", \"Order\": 1}]",
+  "Instructions": "[{\"Id\": \"0d925180-2710-4e29-a56e-0d9e98fa7ff6\", \"StepNumber\": 1, \"Text\": \"Condiment de casă:\"}, {\"Id\": \"fcb80e9e-9901-4018-9463-262a9632b5e2\", \"StepNumber\": 2, \"Text\": \"1 linguriță sare\"}, {\"Id\": \"a0ebadf9-9abf-436f-abe0-db8318747497\", \"StepNumber\": 3, \"Text\": \"½ linguriță piper negru măcinat\"}, {\"Id\": \"49936379-d2a8-45b6-8f9c-90fe0dd4221b\", \"StepNumber\": 4, \"Text\": \"2 lingurițe boia dulce\"}, {\"Id\": \"6793f210-7be6-4f16-870c-db747a0852c2\", \"StepNumber\": 5, \"Text\": \"2 lingurițe usturoi granulat\"}, {\"Id\": \"b6502329-8f97-4fbb-be99-cd3833eba923\", \"StepNumber\": 6, \"Text\": \"1 linguriță oregano uscat\"}, {\"Id\": \"b885fbc9-c8f3-400b-affd-c0f9f0dfaf67\", \"StepNumber\": 7, \"Text\": \"1 linguriță busuioc uscat\"}, {\"Id\": \"e616336c-c8e7-41a7-96cd-43c1a350f7da\", \"StepNumber\": 8, \"Text\": \"2 lingurițe chimen semințe\"}, {\"Id\": \"384f7460-4dbb-412e-9e21-d0b3002b73b1\", \"StepNumber\": 9, \"Text\": \"3 lingurițe zahăr brun\"}, {\"Id\": \"fe135f9c-f704-4956-bc47-db737dc4b485\", \"StepNumber\": 10, \"Text\": \"Se scoate cutia cu carne de la frigider cu 3-4 ore înainte de gătirea puiului. Am uns bine de tot pieptul de pui cu ulei de măsline. L-am mai întors de pe o parte pe alta. Se va vedea cum uleiul este absorbit încet de carnea slabă de pui.\"}, {\"Id\": \"60af940d-0272-4507-9be9-bdfab7a559ef\", \"StepNumber\": 11, \"Text\": \"Apoi am presărat toate cele 3 bucăți cu restul de condiment. Am lăsat totul pe o farfurie ca să ajungă la temperatura camerei.\"}, {\"Id\": \"4d2d5041-f456-4937-90b8-162d19397b69\", \"StepNumber\": 12, \"Text\": \"Am pus cuptorul la încins la 230 C . Am ales o tavă încăpătoare și am așternut-o cu hârtie de copt. Am pus cei 3 piepți de pui la distanță unul de altul și am dat tava la cuptor pentru 20 de minute.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "7801AAAB-D136-4109-BE21-4530F6C34C69",
+  "Title": "Pizza",
+  "Description": "Rețetă importată din Notion (Pizza).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Panificație",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"95f3ced8-3270-405e-84e4-f6cde3790fba\", \"StepNumber\": 1, \"Text\": \"Aluat\"}, {\"Id\": \"8ddbe580-7138-4b83-abdd-66d630dd6990\", \"StepNumber\": 2, \"Text\": \"300g făină de grâu tip 650\"}, {\"Id\": \"6efb7aaa-928b-4824-918d-509b5ad2ba2b\", \"StepNumber\": 3, \"Text\": \"1/2 lingură drojdie uscată\"}, {\"Id\": \"3e9e56da-5b6d-45b9-a2a2-9933c77e42de\", \"StepNumber\": 4, \"Text\": \"1 1/2 lingură ulei de măsline extravirgin\"}, {\"Id\": \"717aa88d-1be9-4469-a51a-06454e55b33a\", \"StepNumber\": 5, \"Text\": \"180ml apă călduță\"}, {\"Id\": \"ccfc19de-04fe-4ad5-a19b-c24d0c665e80\", \"StepNumber\": 6, \"Text\": \"sare\"}, {\"Id\": \"54474e10-f58a-4292-9f03-b784aec53275\", \"StepNumber\": 7, \"Text\": \"Amestecați toate ingredientele cu o spatulă apoi frământați timp de 5-10 minute aluatul, adăugând puțin ulei pentru a nu se lipi de mâini.\"}, {\"Id\": \"2a510872-6772-4b02-8229-ffe209784605\", \"StepNumber\": 8, \"Text\": \"Puneți bila de aluat într-un bol încăpător, uns cu puțin ulei, acoperiți cu un prosop de bucătărie curat și lăsați la dospit, într-un loc călduț, timp de 60-90 minute, sau până își dublează volumul.\"}, {\"Id\": \"759a31cd-5c52-4119-a941-4c47570aafe5\", \"StepNumber\": 9, \"Text\": \"Preîncălziți cuptorul la 230 grade cu ventilație.\"}, {\"Id\": \"ecfbdfa7-5d81-49b8-94f6-d176ca56939f\", \"StepNumber\": 10, \"Text\": \"Împărțiți aluatul în 2 și întindeți blaturile cu mâna, pe suprafața de lucru pudrată cu făină. Le puteți face rotunde, pătrate, dreptunghiulare sau orice formă doriți.\"}, {\"Id\": \"e2b293ad-51a7-4e1c-b93f-93438b6cdc1f\", \"StepNumber\": 11, \"Text\": \"Așezați blaturile de pizza în tavă și adăugați topping-urile preferate.\"}, {\"Id\": \"1702b0da-6a7a-4e70-b1f6-0b4ec902d5c1\", \"StepNumber\": 12, \"Text\": \"Introduceți tava în cuptorul preîncălzit și coaceți timp de 9 minute.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Italiană",
+   "Panificație",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "E74FB56E-73F2-4695-8E9B-C0850039155C",
+  "Title": "Porumb fiert",
+  "Description": "Rețetă importată din Notion (Porumb fiert).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "TMX",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"696a4881-4470-4a78-868e-f25fead1026b\", \"Name\": \"-6 stiuleti\", \"Amount\": 5, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"5fe4f555-7fb2-4283-89ec-a65b1c84ffcd\", \"Name\": \"apa\", \"Amount\": 1, \"Unit\": \"kg\", \"Order\": 2}]",
+  "Instructions": "[{\"Id\": \"d903b19f-59d7-42b6-bb40-e49969c8bc6f\", \"StepNumber\": 1, \"Text\": \"Stiuletii curatati de panuse si saratai se aseaza in vasul Varoma. Daca nu incap se mai pun si in cosul de inabusire rupti in bucati\"}, {\"Id\": \"46ead845-13c8-40be-8eb0-de8790577b5a\", \"StepNumber\": 2, \"Text\": \"Porniti cantarul si adaugati 1 kg apa\"}, {\"Id\": \"dbed4a88-269b-4421-8ffe-0c62a3ece2df\", \"StepNumber\": 3, \"Text\": \"Puneti capacul si Varoma deasupra si setati 30 min/Varoma/vit 2. Daca nu sunt chiar foarte proaspeti e posibil sa trebuiasca sa prelungiti timpul cu 5 minute\"}, {\"Id\": \"e0caedcc-0e67-4b5b-b78e-adffd6ecd34e\", \"StepNumber\": 4, \"Text\": \"Presarati sare/ piper/ unt, ce va place peste ei si mancati cu maxima placere\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "TMX",
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "B253E68D-FB17-45AC-8003-675C70B0372F",
+  "Title": "Prajitura cu caise sau piersici",
+  "Description": "Rețetă importată din Notion (Prajitura cu caise sau piersici).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"a79337b9-bb67-48bc-b5ed-b7b8f086fd8b\", \"Name\": \"fructe\", \"Amount\": 1.5, \"Unit\": \"kg\", \"Order\": 1}, {\"Id\": \"61edef91-027f-4611-9648-16c2e0f605f7\", \"Name\": \"faina\", \"Amount\": 350, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"ed3ddc0d-7794-4f1b-8f26-f66dbb69bcb2\", \"Name\": \"unt/ margarina\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"a83aabfa-1516-4d8b-b54a-78dfa8695378\", \"Name\": \"oua\", \"Amount\": 10, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"2c4bb1f0-a638-44d5-b3a1-eab6d36a5a9c\", \"Name\": \"praf de copt\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"8d9fcf03-e744-4f9c-ac14-08c8f617e05a\", \"Name\": \"-5 linguri smantana\", \"Amount\": 4, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"b7d7b9a7-0b8f-45a9-abc3-af952a894e51\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"d80af7ad-42a0-4f21-9770-394617c0073c\", \"Name\": \"zahar\", \"Amount\": 400, \"Unit\": \"g\", \"Order\": 8}]",
+  "Instructions": "[{\"Id\": \"5fde7a5e-ef8c-4571-9529-8d68c5dd75ec\", \"StepNumber\": 1, \"Text\": \"Faina, margarina, 100 gr zahar, 3 galbenusuri, praful de copt si sare se amesteca si se obtine un aluat, se intinde in tava si se coace pe jumatate. Se scoate din cuptor si se lasa sa se raceasca 5 minute. Piersicile se taie felii si se aseaza peste coca.\"}, {\"Id\": \"12e3ced5-94c1-4c8b-87e3-c91a0a8a65b8\", \"StepNumber\": 2, \"Text\": \"7 albusuri cu 300 gr zahar se bat spuma, dupa care se adauga galbenusurile, smantana si se pun in tava peste piersici. Se dau la cuptor pana se rumeneste.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "E143A365-2878-4C98-9F81-58569A7C061A",
+  "Title": "Prajitura cu capsuni si bezea",
+  "Description": "Rețetă importată din Notion (Prajitura cu capsuni si bezea).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"5cd28bbc-7575-4ca7-9003-51f8914e10c8\", \"Name\": \"capsuni sau mai mult taiati in doua\", \"Amount\": 500, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"cf9dec82-28fc-4ef5-9208-e1f21e0d58a5\", \"Name\": \"oua\", \"Amount\": 7, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"d95cc91a-8344-4f1d-85ee-6ed8709bc31c\", \"Name\": \"zahar+7pentru bezea\", \"Amount\": 11, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"b2aff197-fa41-4a77-ab81-74752863e3b6\", \"Name\": \"ulei\", \"Amount\": 11, \"Unit\": \"linguri\", \"Order\": 4}, {\"Id\": \"987d0f38-b5a6-4bb3-8c75-066939fe0592\", \"Name\": \"lapte\", \"Amount\": 12, \"Unit\": \"linguri\", \"Order\": 5}, {\"Id\": \"d26fceb7-43d1-45e4-ba31-cf207cd5a812\", \"Name\": \"faina\", \"Amount\": 13, \"Unit\": \"linguri\", \"Order\": 6}, {\"Id\": \"bc721193-3087-47b9-a3e7-01b01e1fb515\", \"Name\": \"praf de copt\", \"Amount\": 1, \"Unit\": \"plic\", \"Order\": 7}]",
+  "Instructions": "[{\"Id\": \"bd1bd681-074e-4f94-a17a-325619c402e1\", \"StepNumber\": 1, \"Text\": \"Separam galbenusurile de albusuri.Galbenusurile le mixam cu zaharul pana se albesc,apoi adaugam treptat uleiul,laptele,faina si praful de copt,amestecand continuu.\"}, {\"Id\": \"c2edadc4-80db-4f66-a5b7-7f1930d6a53b\", \"StepNumber\": 2, \"Text\": \"Tapetam o tava mai mare cu unt si faina in care turnam compozitia de blat.Dam la cuptorul preincalzit 25 minute,la foc mic.\"}, {\"Id\": \"bfad3ded-465f-446c-9236-f292802d4e22\", \"StepNumber\": 3, \"Text\": \"Capsunile le spalam si le taiem in doua.\"}, {\"Id\": \"c123660a-a043-4a43-9d22-3ff63ae0cf54\", \"StepNumber\": 4, \"Text\": \"Batem albusurile spuma cu un praf de sare,apoi punem cele 7 linguri de zahar si mixam pana se intaresc.\"}, {\"Id\": \"8e957cae-2b4d-4ed6-bfb0-be0b697ba0a1\", \"StepNumber\": 5, \"Text\": \"Scoatem blatul si punem capsunile,apoi intindem bezeaua si mai dam la cuptor aproximativ 35minute,pana se rumeneste frumos bezeaua.Scoatem si lasam cateva ore sa se raceasca inainte de a taia prajitura.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "4151DBC0-B190-4A18-AE91-019B6D1C5F41",
+  "Title": "Prajitura cu mascarpone si fructe",
+  "Description": "Rețetă importată din Notion (Prajitura cu mascarpone si fructe).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"e587af8b-ce78-4c6c-b396-1727edf5a0db\", \"Name\": \"oua\", \"Amount\": 5, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"e288d33d-2f72-4599-b8b2-f9fdea17c739\", \"Name\": \"zahar\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"59799144-2a1e-4282-94a5-12bbf128fd4d\", \"Name\": \"faina\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"388b0583-3574-42bf-a94f-d4cfef1a699d\", \"Name\": \"mascarpone\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"775753f0-167b-4952-8b81-21bf785a3e9e\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"6b67fd61-5073-480b-9b65-f5df80e89ee4\", \"Name\": \"vanilie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}, {\"Id\": \"8d8aeb82-8562-4744-94a4-2ed7a1138be4\", \"Name\": \"coaja rasa de la lamaie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"9a6a8f6c-f54e-4d3e-9b18-a929e96372ac\", \"Name\": \"fructe (mere/cirese/capsuni/caise)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"1f432da7-78b3-44a4-8853-6a2eca33cea4\", \"Name\": \"zahar pudra pentru pudrat\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 9}, {\"Id\": \"74353618-4dd4-494d-8c02-cd4360037c41\", \"Name\": \"nuci\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 10}]",
+  "Instructions": "[{\"Id\": \"bf0bf271-6d41-44d7-9c24-88b5b2ad10d1\", \"StepNumber\": 1, \"Text\": \"Montati fluturasul\"}, {\"Id\": \"b6035093-9fa2-456b-bf97-aef27b621efe\", \"StepNumber\": 2, \"Text\": \"Albusurile se batcu un praf de sare 4 min/ vit 3 5 dupa care adaugam 150 gr zahar prin orificiul capacului treptat 2 min / vit 3.5 Rezervam bezeaua\"}, {\"Id\": \"041952f0-fb1a-4cb1-bf17-d77c8c499eea\", \"StepNumber\": 3, \"Text\": \"Adaugam galbenusurile si restul 100gr zahar, coaja de lamaie si vanilie 4 min / vit 3.5\"}, {\"Id\": \"0ff6eb52-4054-4bdd-a684-45fbc7f8a699\", \"StepNumber\": 4, \"Text\": \"Adaugam mascarpone lingura cu lingura pe sus 1 min/ vit 3\"}, {\"Id\": \"fbf2e5c0-8d3e-4d09-b793-1ada5c23578f\", \"StepNumber\": 5, \"Text\": \"Cu fluturasul montat punem cate o lingura - doua de bezea / vit lingura fara timp , pana terminati de incorporat toata compozitia , sau scoateti fluturasul si amestecati cu spatula pana se incorporeaza totul\"}, {\"Id\": \"f5c779c9-1855-4827-bfdb-fbd292fa9eb2\", \"StepNumber\": 6, \"Text\": \"Scoateti fluturasul si adaugati faina amestecand de jos in sus cu miscari lejere astfel incat sa nu se piarda aerul din bezea care inlocuieste agentul de crestere\"}, {\"Id\": \"5f0cd3a4-e4e1-4666-bf02-ca2680eeb6e4\", \"StepNumber\": 7, \"Text\": \"Puneti compozitia in forma tapetata cu hartie de copt unsa cu unt .\"}, {\"Id\": \"f3a01067-5f90-488f-b054-a68513a63c90\", \"StepNumber\": 8, \"Text\": \"Asezati felii subtiri de mar sau ce fruct aveti in cercuri una pe doua randuri , primul rand se impinge in interiorul compozitiei iar celalalt ramane decorul de deasupra\"}, {\"Id\": \"4f3434e3-11bf-4ec3-9ad9-a99538840280\", \"StepNumber\": 9, \"Text\": \"Coaceti 40 - 45 min / 180 ° cuptor preincins , timpul de copt difera de la cuptor la cuptor\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "08B20B13-75EA-4AFA-9D15-0E9EBD6CF2A2",
+  "Title": "Prajitura cu nuca si crema de ness",
+  "Description": "Rețetă importată din Notion (Prajitura cu nuca si crema de ness).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"993eca26-f662-48f4-8090-0e926cf8ea65\", \"Name\": \"Blat\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"c57daa68-dac7-4da2-8272-17dcdbb732d7\", \"Name\": \"albusuri\", \"Amount\": 6, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"5b7c9ba6-ffd7-4f5e-95bb-72c3539537dd\", \"Name\": \"sare\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"e311deb5-11ef-4b2c-8132-f2537911d261\", \"Name\": \"zahar pudra\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"b7f52b2e-759d-484e-b9d9-002ec5681afa\", \"Name\": \"nuca\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"125b0d39-95fd-4245-97d2-dbd0da8f748e\", \"Name\": \"faina\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"4e1bc137-5c46-4712-a30c-d6ae04cceae7\", \"Name\": \"Crema\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 7}, {\"Id\": \"1d9df8d9-4a8a-4262-b290-4f826f136354\", \"Name\": \"galbenusuri\", \"Amount\": 6, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"966d73aa-5397-4ac1-ac91-fcef4d3e308b\", \"Name\": \"zahar pudra\", \"Amount\": 150, \"Unit\": \"g\", \"Order\": 9}, {\"Id\": \"38c1e805-d133-4d75-abd0-b5eec490737b\", \"Name\": \"lapte\", \"Amount\": 400, \"Unit\": \"ml\", \"Order\": 10}, {\"Id\": \"18683401-0b52-4435-8d2b-35828e616dd9\", \"Name\": \"amidon\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 11}, {\"Id\": \"ad1dbf23-00a7-4a69-8363-8900bc9158ad\", \"Name\": \"ness\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 12}, {\"Id\": \"dda51d63-b44e-4be4-8ba0-708f7967429d\", \"Name\": \"smanatana pentru frisca\", \"Amount\": 400, \"Unit\": \"ml\", \"Order\": 13}, {\"Id\": \"5c013b2f-8e79-4d37-b4c8-a88f79cc135c\", \"Name\": \"ciocolata neagra\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 14}]",
+  "Instructions": "[{\"Id\": \"bd6ae874-9cef-4ace-8008-09e7f7fe937c\", \"StepNumber\": 1, \"Text\": \"Blat\"}, {\"Id\": \"e8e2a9c5-6308-421a-8715-75467fc5ab17\", \"StepNumber\": 2, \"Text\": \"Pregatim mai intai blatul. Mixam albusurile cu un praf de sare pana se spumeaza.\"}, {\"Id\": \"da751df1-6c86-49fe-bcc2-a059a1225daa\", \"StepNumber\": 3, \"Text\": \"Adaugam zaharul pudra si mixam pana obtinem o bezea tare si lucioasa.\"}, {\"Id\": \"534762ab-3732-4579-b33f-16dbf831ee01\", \"StepNumber\": 4, \"Text\": \"Adaugam nuca macinata si faina si incorporam cu ajutorul unei spatule.\"}, {\"Id\": \"40824387-38ff-49df-b425-a0abbd7c66d5\", \"StepNumber\": 5, \"Text\": \"Turnam blatul in tava tapetata cu hartie de copt si nivelam. (dimensiuni tava 25*35)\"}, {\"Id\": \"f00eced8-cd78-4f41-a5ea-5ef3516288ca\", \"StepNumber\": 6, \"Text\": \"Coacem la 180 grade, in cuptorul preincalzit, pentru circa 10-15 minute.\"}, {\"Id\": \"06916c62-c4d1-4457-813f-62e7594e5caf\", \"StepNumber\": 7, \"Text\": \"Lasam sa se raceasca, intoarcem blatul pe un fund si desprindem cu grija hartia de copt.\"}, {\"Id\": \"0947806c-a475-4766-9dcc-b5e5b23c93f4\", \"StepNumber\": 8, \"Text\": \"Crema\"}, {\"Id\": \"b117b7cf-9a46-4d1c-ba8a-5c10f5b601e7\", \"StepNumber\": 9, \"Text\": \"Punem blatul pe un platou si pregatim crema. Mixam galbenusurile cu zaharul pudra pana cand compozitia devine cremoasa. Adaugam amidonul si mixam.\"}, {\"Id\": \"bcbe8070-df40-4e30-bb15-10a78404d468\", \"StepNumber\": 10, \"Text\": \"Adaugam laptele fiert si racit, putin cate putin, mixam, apoi punem vasul fie pe baie de aburi fie direct pe aragaz. Eu l-am pus direct pe aragaz, cu focul mic. Amestecam cotinuu pana cand compozitia se ingroasa. Cand trecem lingura prin compozitie si se vede fundul vasului atunci crema este gata.\"}, {\"Id\": \"8c31197d-28fe-417f-86ac-4b5b2ee0aa06\", \"StepNumber\": 11, \"Text\": \"Acoperim cu folie alimentara sa nu formeze crusta si dam crema deoparte sa se raceasta. Frecam bine nessul cu putin zahar si o lingura de apa fierbinte. Il mai diluam cu una-doua linguri de apa si il adaugam peste crema de galbenusuri si incorporam.\"}, {\"Id\": \"f4a62e98-c7fa-4d09-b844-74b979a13743\", \"StepNumber\": 12, \"Text\": \"Mixam smantana pana devine ferma. Adaugam crema de ness si amestecam cu o spatula pana o incorporam.\"}, {\"Id\": \"ca7a16a9-3c28-4f36-bca4-76e208ea799b\", \"StepNumber\": 13, \"Text\": \"Intindem stratul de crema peste blat si nivelam.\"}, {\"Id\": \"88e7e002-17f9-42d5-a190-b91e4aaf69f2\", \"StepNumber\": 14, \"Text\": \"Radem deasupra ciocolata.\"}, {\"Id\": \"dff33e02-15a1-491f-a3be-45adce8e9286\", \"StepNumber\": 15, \"Text\": \"Dam la frigider pentru 24 ore. Cand este gata taiem cu un cutit foarte bine ascutit pe care il vom sterge dupa fiecare felie.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "22F122B6-2087-4092-9E00-DF292C51C77B",
+  "Title": "Racituri / piftie",
+  "Description": "Rețetă importată din Notion (Racituri / piftie).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"f7c485fc-b55f-4c64-9ec4-370b16e74ef7\", \"Name\": \"picioare porc\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"c7649abb-a9c4-4f5a-8152-39f63e859fcf\", \"Name\": \"jumatate de ciolan afumat\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}]",
+  "Instructions": "[{\"Id\": \"38a5200d-1340-40b4-ae82-79917406a2bc\", \"StepNumber\": 1, \"Text\": \"Le-am spalat bine si le-am pus la ninja cu un pic de apa cat sa le acopere la presiune 5 minute.\"}, {\"Id\": \"ce10fd1c-ef88-46d6-a265-787b3137e2f3\", \"StepNumber\": 2, \"Text\": \"Apa a fost curata asa ca nu am schimbat-o. Daca e murdara acum se schimba.\"}, {\"Id\": \"1a87d360-9f69-41d6-8d9c-539b99b8ccae\", \"StepNumber\": 3, \"Text\": \"Am adaugat o capatana de usturoi, sare, foi de dafin, piper boabe si apa si am dat 25 min la presiunea QR, apoi slow cook 1h.\"}, {\"Id\": \"11599e47-2298-4d7e-8a24-7f8cae59a4d9\", \"StepNumber\": 4, \"Text\": \"Am oprit si am strecurat zeama si am pus pe saute cat sa mai scada zeama - vreo 30 min in functie de cata apa este.\"}, {\"Id\": \"ff095b36-9b19-4979-bd1d-b90c8d6d8d40\", \"StepNumber\": 5, \"Text\": \"Am adaugat si usturoi pisat si am gustat de sare.\"}, {\"Id\": \"fd8acf0f-7483-46fd-a32d-5c1d9b2d423c\", \"StepNumber\": 6, \"Text\": \"Cand a fost gata am strecurat direct peste carne in recipiente.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "EE3344C5-9E5A-455C-A18C-81165DE5C1F3",
+  "Title": "Rulada de banane",
+  "Description": "Rețetă importată din Notion (Rulada de banane).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"0870c612-4f4c-4609-b358-80925b3131e1\", \"StepNumber\": 1, \"Text\": \"Blat\"}, {\"Id\": \"a916f999-2734-4ea8-9c40-8aada4b3dcb3\", \"StepNumber\": 2, \"Text\": \"8 galbenusuri\"}, {\"Id\": \"e7c888d4-7749-4f74-9907-54de0258475c\", \"StepNumber\": 3, \"Text\": \"10 linguri zahar\"}, {\"Id\": \"ecddc5b7-d2c3-4f4c-bdc6-661d763e1039\", \"StepNumber\": 4, \"Text\": \"2 linguri apa\"}, {\"Id\": \"9ec6bfa6-a786-4f69-899e-5e3494101709\", \"StepNumber\": 5, \"Text\": \"coaja de la o lamaie\"}, {\"Id\": \"1b6d2496-8280-4b78-94ed-e2b5f4c04587\", \"StepNumber\": 6, \"Text\": \"praf de copt\"}, {\"Id\": \"87bab306-732a-45e2-9e6d-1137c34c92f2\", \"StepNumber\": 7, \"Text\": \"Separat se bat 8 albusuri cu 8 linguri de zahar, 5 linguri de faina, 100 gr nuca macinata. Se amesteca cu compozitia de mai sus. Se coace si se taie blatul in doua.\"}, {\"Id\": \"bce1840d-7ac6-4e1c-9a57-08d774f1af1a\", \"StepNumber\": 8, \"Text\": \"Crema\"}, {\"Id\": \"9864f875-7a69-4607-9f41-810041ca981e\", \"StepNumber\": 9, \"Text\": \"150 gr nuca macinata, 5 linguri lapte clocotit, 2 vanilii, 2 linguri zahar pudra. Se frecea un pachet de unt si se amesteca cu nucile macinate. In unt se adauga o vanilie si un ou crud. Se unge foaia cu crema astfel obtinuta, se pun bananele si se ruleaza intr-un prosop. Pe deasupra ruladei se pune glazura si nuca de cocos.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "9667E879-6611-4AE7-A6B1-6353156AFA1B",
+  "Title": "Salau de nil la cuptor",
+  "Description": "Rețetă importată din Notion (Salau de nil la cuptor).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"e8e3ef54-f5ca-4997-a880-b367026c317e\", \"StepNumber\": 1, \"Text\": \"Condimentam fileul de salau cu sare, piper, turmeric si niste usturoi taiat felii. Se da la cuptor pentru 20 de minute la 160 grade.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "34E9E3AB-1791-4DD1-998E-B903A33EE23F",
+  "Title": "Somon cu conopida",
+  "Description": "Rețetă importată din Notion (Somon cu conopida).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"42a4edd9-9859-4475-b856-565dd4b4f05c\", \"Name\": \"Somon\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"bdbcb058-8a9c-4cb0-abfc-e255c7c244f7\", \"Name\": \"somon\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"19a8a109-b84e-4458-a0c1-0dfb87e1dae2\", \"Name\": \"sos de soia\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"e40851eb-c368-4b78-b084-914134bcf6a2\", \"Name\": \"miere\", \"Amount\": 1, \"Unit\": \"linguri\", \"Order\": 4}, {\"Id\": \"3f59b165-fe74-4dcf-9481-9deebbc6df8c\", \"Name\": \"sriracha\", \"Amount\": 1, \"Unit\": \"lingurițe\", \"Order\": 5}, {\"Id\": \"15b46e9b-c2d8-4930-b0aa-c482029cffac\", \"Name\": \"ghimbir dat pe razatoare\", \"Amount\": 0.5, \"Unit\": \"lingurițe\", \"Order\": 6}, {\"Id\": \"88853755-8eaa-43e8-ba8f-f3d841b8fbf5\", \"Name\": \"pudra de usturoi\", \"Amount\": 0.25, \"Unit\": \"lingurițe\", \"Order\": 7}, {\"Id\": \"ed07ee87-5499-47c4-8538-45a153c49f86\", \"Name\": \"fulgi chilli (optional)\", \"Amount\": 0.25, \"Unit\": \"lingurițe\", \"Order\": 8}, {\"Id\": \"fa51ce20-40ea-4ef6-85fe-0ef845bc01fc\", \"Name\": \"Conopida\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 9}, {\"Id\": \"ea7e35d7-cbeb-4093-bbda-8498485e1abe\", \"Name\": \"o conopida taiata\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 10}, {\"Id\": \"d4b34d17-9e3f-44cc-ae5e-f3a94c816423\", \"Name\": \"ulei de masline\", \"Amount\": 1, \"Unit\": \"linguri\", \"Order\": 11}, {\"Id\": \"bc9e541a-90ad-42b6-a0f6-b3f8969c1232\", \"Name\": \"boia\", \"Amount\": 1, \"Unit\": \"linguri\", \"Order\": 12}, {\"Id\": \"21484c9c-4811-4591-a060-c61edd0570cb\", \"Name\": \"pudra de usturoi\", \"Amount\": 0.5, \"Unit\": \"lingurițe\", \"Order\": 13}, {\"Id\": \"c04e267d-084a-4cbd-8c9b-804a2064ddbd\", \"Name\": \"pudra ceapa\", \"Amount\": 0.25, \"Unit\": \"lingurițe\", \"Order\": 14}]",
+  "Instructions": "[{\"Id\": \"33e0796f-727e-45d9-8296-319bd413045a\", \"StepNumber\": 1, \"Text\": \"Pregateste marinda\"}, {\"Id\": \"56f50154-6030-48e3-a710-94ca337c3b8f\", \"StepNumber\": 2, \"Text\": \"Intr-un bol mic se combina sosul de soia, mierea, ghimbirul, sosul sriracha, pudra de usturoi, si fulgii de chili\"}, {\"Id\": \"ea38df2e-b2bf-4257-8819-a2b905f0ad57\", \"StepNumber\": 3, \"Text\": \"Se lasa somonul la marinat 30 de minute pe masa sau 2h in frigider\"}, {\"Id\": \"29bb9c3b-aeea-40d3-babc-0f295dd1702b\", \"StepNumber\": 4, \"Text\": \"Conopida\"}, {\"Id\": \"f66aa574-27ea-43b8-95bc-e704eb25abc3\", \"StepNumber\": 5, \"Text\": \"Cuptorul se preincalzeste la 200 grade.\"}, {\"Id\": \"3ad7063b-36df-4899-adb6-c0718b8f8373\", \"StepNumber\": 6, \"Text\": \"Se condimenteaza conopida cu boia, usturoi, ceapa, sare si piper si se stropeste cu ulei.\"}, {\"Id\": \"dc0ad6a7-be74-453d-9a63-bcfc958ffee0\", \"StepNumber\": 7, \"Text\": \"Se aseaza pe o foaie de copt intr-o tava, intr-un singur strat.\"}, {\"Id\": \"731b60a4-14ce-43b8-a6ee-96105c4072ee\", \"StepNumber\": 8, \"Text\": \"Se lasa la copt pentru 20-25 min.\"}, {\"Id\": \"f6c86315-dbfc-4dde-b10c-20e7e7cd1930\", \"StepNumber\": 9, \"Text\": \"Somonul\"}, {\"Id\": \"beb47b2f-cb36-4867-9715-35111e8f6abb\", \"StepNumber\": 10, \"Text\": \"Se incalzeste o tigaie.\"}, {\"Id\": \"031a9910-a846-4ffd-8bdc-a98c7fc580f9\", \"StepNumber\": 11, \"Text\": \"Se adauga somonul si se tine 3-4 min pe fiecare parte.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "AB052735-2C17-4E2A-8DEE-CBF708AB6306",
+  "Title": "Somon in crusta",
+  "Description": "Rețetă importată din Notion (Somon in crusta).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"9693cbee-0d2a-4134-9da4-958240f0be71\", \"Name\": \"x 300g file de somon cu piele\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"8fa5553b-0d92-445b-abe0-0a1c2731b27d\", \"Name\": \"-7 catei de usturoi\", \"Amount\": 6, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"13da2915-3882-4444-8db8-ec64af73e484\", \"Name\": \"cu varf patrunjel verde proaspat tocat\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 3}, {\"Id\": \"305f7eb4-fe0a-4bac-8dd6-2c1643c630c0\", \"Name\": \"ulei de masline extravirgin\", \"Amount\": 30, \"Unit\": \"ml\", \"Order\": 4}, {\"Id\": \"7bacd9ec-5920-408e-a15a-3e5d23bebe5a\", \"Name\": \"cu varf pesmet\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 5}, {\"Id\": \"e9b2131b-577f-4733-9ef9-3d0752ea932f\", \"Name\": \"Piper\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"fdee3124-5db7-4094-9fc3-f97dc0b1a46a\", \"StepNumber\": 1, \"Text\": \"Usturoiul zdrobit se amesteca cu patrunjelul verde tocat, piperul si uleiul de masline iar la final se adauga pesmetul si se amesteca bine. Eu am apelat la un mic tocator sa omogenizez bine cateii de usturoi, patrunjelul verde si uleiul de masline. Puneti crusta deoparte.\"}, {\"Id\": \"d2f02eb1-7ba7-4cbf-a623-70f6c07580b4\", \"StepNumber\": 2, \"Text\": \"Preincalziti cuptorul la 200C.\"}, {\"Id\": \"3859d764-72b5-4655-a067-bba7c36bb3fa\", \"StepNumber\": 3, \"Text\": \"Bucatile de somon se ung in strat ft subtire cu ulei de masline (partea fara piele) si se condimenteaza cu piper. Se adauga deasupra crusta aromata si se taseaza usor cu degetele.\"}, {\"Id\": \"969fb6a0-41b4-4b95-b670-f4e7d7c79619\", \"StepNumber\": 4, \"Text\": \"Se incinge o tigaie antiaderenta fara adaos de ulei care este potrivita si pt cuptor (deci fara parti de plastic care s-ar putea topi), se adauga bucatile de somon cu pielea in jos in tigaia fierbinte si se prajesc pentru 4 minute pe foc mediu dupa care se muta tigaia in cuptorul preincalzit si se continua coacerea pentru 10 minute.\"}, {\"Id\": \"1e0c8983-17d6-44a7-8ed4-97c6fc6f66b8\", \"StepNumber\": 5, \"Text\": \"Dupa ce a expirat timpul se muta bucatile de somon pe o farfurie si se lasa sa se odihneasca in jur de 5 minute.\"}, {\"Id\": \"4eb1cac0-f16b-4c00-b724-18fa7a2470a2\", \"StepNumber\": 6, \"Text\": \"Eu am folosit o tigaie de fonta, dar daca nu aveti o tigaie potrivita si pentru cuptor preincalziti cuptorul impreuna cu o tava astfel incat in momentul in care mutati somonul din tigaie in tava, acesta sa fie fierbinte.\"}, {\"Id\": \"1b58ae46-705c-4353-a2ea-7df72774e2da\", \"StepNumber\": 7, \"Text\": \"Serviti cu sosul alb si o garnitura la alegere. Noi am optat pt broccoli.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "ECB3C028-EF28-48C3-A940-C02468720C2B",
+  "Title": "Sos Beurre Nantais baby",
+  "Description": "Rețetă importată din Notion (Sos Beurre Nantais baby).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Aperitiv",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"0b76a25c-e41a-4b79-a99b-a294fd992d8a\", \"Name\": \"ceapa alba medie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"15ff56ac-d6ae-4a46-9b43-5e3295e0a0f5\", \"Name\": \"zeama de lamaie\", \"Amount\": 50, \"Unit\": \"ml\", \"Order\": 2}, {\"Id\": \"6556f5b4-9bbc-4a41-88c1-6cbe58c0d422\", \"Name\": \"apa ( in mod normal trebuie vin alb sec, dar cum a servit si cea mica a trebuit sa renunt la vin)\", \"Amount\": 50, \"Unit\": \"ml\", \"Order\": 3}, {\"Id\": \"60e2cd29-8954-46d9-b8f3-afa2a469da26\", \"Name\": \"smantana pt frisca (sau smantana fermentata de minim 30%)\", \"Amount\": 50, \"Unit\": \"ml\", \"Order\": 4}, {\"Id\": \"17edcb4e-17c5-4614-b3ed-e628d52a2618\", \"Name\": \"unt 82% rece, taiat cubulete\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"8d803be9-345f-4af1-8071-dc008a2e51e5\", \"Name\": \"Piper alb\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"2ae0221e-a502-4d23-90d1-f7a855c565be\", \"StepNumber\": 1, \"Text\": \"Ceapa tocata foarte marunt (data pe razatoare) se adauga intr-un vas impreuna cu apa, zeama de lamaie si se muta pe foc mic.\"}, {\"Id\": \"ec8eb245-b0fe-4b45-b810-faa3f7d88824\", \"StepNumber\": 2, \"Text\": \"Se lasa la fiert in jur de 10 minute sau pana cand scade lichidul putin sub jumatate si se ingroasa. Verificati des si amestecati sa nu riscati sa se prinda ceapa de fundul vasului.\"}, {\"Id\": \"4111829d-cc4c-4896-8701-c32a9a761dfd\", \"StepNumber\": 3, \"Text\": \"Dupa ce s-a ingrosat luati vasul de pe foc, incorporati smantana, puneti vasul inapoi pe foc si continuati sa fierbeti sosul pentru 2-3 minute.\"}, {\"Id\": \"d2e910dd-7a27-4844-babb-b8a9b564a398\", \"StepNumber\": 4, \"Text\": \"Acum flacara se scade la cel mai mic nivel si se incorporeaza treptat cubuletele reci de unt.\"}, {\"Id\": \"208170ab-af4e-44b5-ba98-6bd4c0002c75\", \"StepNumber\": 5, \"Text\": \"Nu adaugati urmatorul cub pana nu s-a topit complet cel adaugat anterior, altfel riscati sa se taie sosul.\"}, {\"Id\": \"b03f5649-3b58-45bf-9bbf-ef5200a5d15c\", \"StepNumber\": 6, \"Text\": \"Dupa ce ati incorporat tot untul se stinge focul si se adauga piper dupa gust. Sosul se serveste caldut (nu fierbinte), asadar acoperiti vasul cu un capac sau il asezati peste alt vas in care se afla apa calda (bain marie).\"}, {\"Id\": \"911365b5-d46d-4827-b63b-77c884e2cc8a\", \"StepNumber\": 7, \"Text\": \"Nu va recomand sa pregatiti sosul in avans, sunt sanse mari sa se taie in momentul in care veti incerca sa il reincalziti. Acesta trebuie sa fie gata cu 15-20 de minute inainte de momentul servirii. Eu cum am terminat cu sosul am si pus somonul la prajit in tigaie.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Aperitiv",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "FE12B8ED-A30E-455A-B54B-0137896FBA5C",
+  "Title": "Spuma de capsuni",
+  "Description": "Rețetă importată din Notion (Spuma de capsuni).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"f72914b9-f4c3-4bf7-a5e2-1cdb8de28065\", \"StepNumber\": 1, \"Text\": \"Spuma de capsuni\"}, {\"Id\": \"49f2b951-17d8-459e-8862-bd3d596e2bdb\", \"StepNumber\": 2, \"Text\": \"100 Gr zahar -10 sec/vit10\"}, {\"Id\": \"86011f6e-71c1-4020-9d45-1fca56ec5fe7\", \"StepNumber\": 3, \"Text\": \"300 Gr capsuni congelate 40 sec / progresiv 5-10\"}, {\"Id\": \"b76357e2-7419-402f-9827-180c73c60979\", \"StepNumber\": 4, \"Text\": \"adăugăm fluturele, 2 albușuri de ou si programam 4 min/ vit 4\"}, {\"Id\": \"aa9a0383-a625-48c8-ae62-60de7fd11ab1\", \"StepNumber\": 5, \"Text\": \"Spuma tratata termic\"}, {\"Id\": \"5a572f77-14a3-4399-903c-fd75a10f8b5f\", \"StepNumber\": 6, \"Text\": \"2 albusuri reci se pun in bol cu fluturele -> 7 min vit 4\"}, {\"Id\": \"fd5161bd-88dc-4e33-9e31-c06907c10981\", \"StepNumber\": 7, \"Text\": \"se adauga 50 grame zahar brun\"}, {\"Id\": \"0d3ef3fe-6545-4d6b-ab2b-05dfe4bff617\", \"StepNumber\": 8, \"Text\": \"12 min /70 garde/ vit 4\"}, {\"Id\": \"2247d0b5-8712-4b1c-859f-670099bc5698\", \"StepNumber\": 9, \"Text\": \"in ultimul minut se adauga piureul de capsuni .\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "74CD3801-971F-4233-A6BF-EB4C26FD9C41",
+  "Title": "Supa cu leurda",
+  "Description": "Rețetă importată din Notion (Supa cu leurda).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"41350b9e-4aaa-4f6b-8e08-e13984a6463e\", \"StepNumber\": 1, \"Text\": \"Supă cremoasă de pui cu leurdă și salată\"}, {\"Id\": \"49d4f99b-8cc2-480f-a101-af19a8509421\", \"StepNumber\": 2, \"Text\": \"Pt supă am fiert carnea de pui, am spumat-o și am adăugat rădăcinoasele (morcovi, pătrunjel, păstârnac, țelină), boabe de ienibahar și de piper. Când au fiert am strecurat, am blendat legumele în supă, carnea am tocat-o mărunt cu cuțitul și separat am călit o ceapă, am adăugat în supa care fierbea + salată și leurdă tocate mărunt. La final iaurt gras. Delicioasă\"}, {\"Id\": \"d07f8f24-7440-475c-8c1a-fcd903c16b99\", \"StepNumber\": 3, \"Text\": \"Pesto\"}, {\"Id\": \"f2d62afe-eeaf-4e85-9215-66b25855f7e9\", \"StepNumber\": 4, \"Text\": \"Pt pesto am adăugat în chopper leurda, nuci, migdale, caju, parmezan, ulei măsline și piper toate după gust. Se poate păstra ceva timp la frigider în borcan, sigilat bine cu ulei. Voi folosi pt paste, pe bruschete, cu cremă de brânză pe pâine prăjită și voi sigila cu ulei după fiecare întrebuințare.\"}, {\"Id\": \"da5f7782-b849-4fae-a035-e5be7f5f620e\", \"StepNumber\": 5, \"Text\": \"Unt aromatizat\"}, {\"Id\": \"d5f6253f-0445-4d6b-9f7c-1acc2a011bca\", \"StepNumber\": 6, \"Text\": \"Untul moale l-am amestecat cu leurda tocată mărunt, în folie am făcut sub formă de sul și la congelator. Voi folosi pt cartofi fierți, legume, fripturi, etc\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "8B7FD507-680D-4808-A430-BD55706388F7",
+  "Title": "Supă cremă de leurdă și cartofi",
+  "Description": "Rețetă importată din Notion (Supă cremă de leurdă și cartofi).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Supă",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"cac550ee-d6ec-4a2b-a7b6-1194571e1baf\", \"Name\": \"unt\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"706e0428-6876-4017-92d2-6a6cd668b52c\", \"Name\": \"cepe medii sau 1 mare (eu am folosit ceapă roșie)\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 2}, {\"Id\": \"36cd1234-48df-4992-b193-1d376ae309e7\", \"Name\": \"praz\", \"Amount\": 0.25, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"584f59da-5185-4a91-844a-61c2fa0afa5d\", \"Name\": \"cartofi albi făinoși\", \"Amount\": 500, \"Unit\": \"g\", \"Order\": 4}, {\"Id\": \"7b44a80c-2afc-4f4c-9ff8-da498ee84f85\", \"Name\": \"supă de pui sau apa fierbinte\", \"Amount\": 1, \"Unit\": \"l\", \"Order\": 5}, {\"Id\": \"7fa89a18-7187-407f-ba1b-8b106de8f3b9\", \"Name\": \"frunze de leurdă\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"eafcad30-122d-486f-a713-a5c375a300ff\", \"Name\": \"smântână pentru gătit\", \"Amount\": 4, \"Unit\": \"linguri\", \"Order\": 7}, {\"Id\": \"a1a70e4e-7f6e-4712-a4df-8461dbd0e305\", \"Name\": \"Sare si piper\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"6fdb35b8-83b9-4892-990d-4650578664e0\", \"Name\": \"ulei de măsline\", \"Amount\": 2, \"Unit\": \"linguri\", \"Order\": 9}]",
+  "Instructions": "[{\"Id\": \"b5dca8e1-87e1-4618-bf25-ff93e239b013\", \"StepNumber\": 1, \"Text\": \"Am început prin a tăia cartofii în cubulețe, iar ceapa și prazul, cat de mărunt am reușit.\"}, {\"Id\": \"db83d392-2a4a-4415-af02-9a088e7eeae3\", \"StepNumber\": 2, \"Text\": \"Într-o oala am pus cele doua linguri de ulei de măsline și untul, le-am lăsat să se înfierbânte, după care am adăugat ceapa și prazul. Le-am călit până au devenit sticloase. Tot acum am adăugat și cartofii și o parte din supa de pui, lăsându-i sa fiarbă aproximativ 20 de minute sau până când am putut să trec foarte ușor cu o furculiță prin ei.\"}, {\"Id\": \"1ce508db-ed16-48cb-b517-1cf707a94168\", \"StepNumber\": 3, \"Text\": \"Între timp am tăiat frunzele de leurdă in fâșii, pe care le-am adăugat peste cartofi și am completat cu restul de supă de pui. Le-am lăsat la fiert câteva minute, până s-au înmuiat.\"}, {\"Id\": \"defac7aa-08c9-41b6-a17f-27f27f4ca0b6\", \"StepNumber\": 4, \"Text\": \"Tot acum am adăugat sarea si piperul, iar cu ajutorul unui blender am transformat supa în crema fina, de un verde tare fain. Am mai pus-o puțin pe foc să mai dea într-un clocot apoi am adăugat smântâna pentru gătit și am amestecat.\"}, {\"Id\": \"99ab2048-d9d9-4997-80c6-732c7a70bb62\", \"StepNumber\": 5, \"Text\": \"Am garnisit supa cremă de cartofi cu leurdă cu bucățele mici de pâine prăjită cu usturoi și câțiva muguri de pin prăjiți. A fost hrănitoare și delicioasa!\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Supă",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "AF2CA48B-25CB-4968-AA96-6EC1F74FEE0C",
+  "Title": "Tarta Banoffe - cu banane si dulce de leche",
+  "Description": "Rețetă importată din Notion (Tarta Banoffe - cu banane si dulce de leche).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"2bf87669-5143-4941-af80-72e362aa157f\", \"Name\": \"biscuiti digestivi\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"fedf3c52-2658-4191-a2b4-f08cfcd68ccd\", \"Name\": \"unt în bucăți\", \"Amount\": 80, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"2496bb66-b3c0-4e9b-8835-4b812cd29d4c\", \"Name\": \"dulce de leche\", \"Amount\": 300, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"6f5068dd-7ad4-415e-a089-5706f694a0fb\", \"Name\": \"banane coapte (feliate aproximativ 5 mm)\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"c7cb558b-9685-4341-97b8-02543842d1a1\", \"Name\": \"smântână (35% grăsime)\", \"Amount\": 400, \"Unit\": \"g\", \"Order\": 5}, {\"Id\": \"51873dee-adf1-486a-9e6e-ac67f636e749\", \"Name\": \"brânză smântână (tip Philadelphia®)\", \"Amount\": 100, \"Unit\": \"g\", \"Order\": 6}, {\"Id\": \"12818898-d4e3-409a-b22f-b64a1957fde8\", \"Name\": \"zahăr pudra\", \"Amount\": 50, \"Unit\": \"g\", \"Order\": 7}, {\"Id\": \"10dafaba-cc19-43e6-8a45-2cb0e4d3398c\", \"Name\": \"-15 g ciocolata\", \"Amount\": 10, \"Unit\": \"buc\", \"Order\": 8}, {\"Id\": \"84971f80-0a92-4591-bea3-b6b41a9f96bc\", \"Name\": \"lapte integral la temperatura camerei\", \"Amount\": 1000, \"Unit\": \"ml\", \"Order\": 9}, {\"Id\": \"34e84a31-6584-4cc2-a560-c6930c6d6e6f\", \"Name\": \"zahăr\", \"Amount\": 130, \"Unit\": \"g\", \"Order\": 10}, {\"Id\": \"5be1ac1c-bcd6-4b88-8156-c06e6989dcb9\", \"Name\": \"zahăr brun\", \"Amount\": 120, \"Unit\": \"g\", \"Order\": 11}, {\"Id\": \"fea59d01-e5a0-46f8-b759-b5b5d14ac179\", \"Name\": \"smântână (35% grăsime) la temperatura camerei\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 12}, {\"Id\": \"28efde68-cb04-496f-b114-2db2ea4afc06\", \"Name\": \"linguriță bicarbonat de copt\", \"Amount\": 0.5, \"Unit\": \"buc\", \"Order\": 13}]",
+  "Instructions": "[{\"Id\": \"77e00ee8-6028-4a3a-a616-8f15631bf586\", \"StepNumber\": 1, \"Text\": \"Puneți biscuitii și untul în pahar și zdrobiți 20 sec / vit 7. Turnați amestecul într-o forma detașabilă de Ø 22 cm și întindeți 3 linguri de dulce de leche peste. Puneți feliile de banană deasupra și acoperiți cu dulce de leche rămas.\"}, {\"Id\": \"011d0bfc-a760-47f7-b3e7-155f30e33d90\", \"StepNumber\": 2, \"Text\": \"Așezați fluturele pe lame. Puneți în pahar smântâna, cremă de brânză și zahărul pudra. Programează vit 3.5 până când se montează crema (aveți grijă să nu bateți excesiv). Scoateți fluturele, turnați crema montată peste tarta și neteziți suprafața cu spatula. Cu ajutorul unei razatoare sau unui curatator de legume, distribuiți bucati de ciocolată pe suprafața tartei. Lasati minim 20 de minute la frigider. Se taie în porții și se servește.\"}, {\"Id\": \"b963b333-483e-45a4-a592-93686aadd090\", \"StepNumber\": 3, \"Text\": \"Dulce de leche\"}, {\"Id\": \"c6d1877e-f9c9-44a1-b710-6d63cf0b0de2\", \"StepNumber\": 4, \"Text\": \"Puneți toate ingredientele în vas. Puneți coșul pe capac în loc de pahar și puneți 55-58 min / Varoma / vit 5. In reteta zic sa il lasi 50 min dar mie mi se pare prea moale ptr tarta. Turnați dulce de leche rapid într-un borcan de sticlă și lăsați să se răcească (aproximativ 2 ore).\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "738381B8-001C-4D2F-80CB-A250F555197F",
+  "Title": "Tiramisu (mai altfel)",
+  "Description": "Rețetă importată din Notion (Tiramisu (mai altfel)).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"2de18c3e-6249-49e7-8e9f-8dd843811b51\", \"StepNumber\": 1, \"Text\": \"Tiramisu (mai altfel)\"}, {\"Id\": \"08299cde-1362-4bb0-b7af-ba9ba253b3b1\", \"StepNumber\": 2, \"Text\": \"4 galbenusuri\"}, {\"Id\": \"235425fd-eed2-43e0-a032-542e6d942efb\", \"StepNumber\": 3, \"Text\": \"un sfert ceasca zahar pudra\"}, {\"Id\": \"af4bad8b-d1a4-4881-8b46-e8fb0ebbaf2c\", \"StepNumber\": 4, \"Text\": \"60 ml lapte\"}, {\"Id\": \"3ca5be3b-49a8-4c97-bb48-105ed9c5a954\", \"StepNumber\": 5, \"Text\": \"250 gr mascarpone\"}, {\"Id\": \"76bc1a57-53f5-4712-b59d-881aa3878845\", \"StepNumber\": 6, \"Text\": \"3 albusuri (nu se pune al patrulea)\"}, {\"Id\": \"22ad1d4f-85d6-49cb-9a2e-b35afdbc35c4\", \"StepNumber\": 7, \"Text\": \"1 pachet piscoturi\"}, {\"Id\": \"b8f32e5e-142d-4696-8a62-d77914aa8fcb\", \"StepNumber\": 8, \"Text\": \"375 ml cafea amara\"}, {\"Id\": \"d7121d3f-1e47-4e02-87fd-73f02fb2e31e\", \"StepNumber\": 9, \"Text\": \"cacao\"}, {\"Id\": \"601d013d-e5e7-420d-91f8-d7cfb6070e4b\", \"StepNumber\": 10, \"Text\": \"Se freaca galbenusurile cu zaharul. Dupa ce s-au amestecat bine se pun pe foc la baien marie (intr-o alta cratita cu apa). Se adauga si laptele si se amesteca bine pana se ingroasa. Dupa ce s-a ingrosat se ia de pe foc si se lasa la racit. Cand e gata racita, se adauga mascarpone.\"}, {\"Id\": \"26833671-a1e0-4da3-acf1-85c96da84f34\", \"StepNumber\": 11, \"Text\": \"Albusurile se bat spuma, dupa care se adauga peste compozitia obtinuta anterior si se amesteca bine.\"}, {\"Id\": \"5de47dbc-d6dc-4c2c-a6bf-327c2bbc0c6f\", \"StepNumber\": 12, \"Text\": \"Intr-un vas de chec se pune pe dedesubt hartie de compt, apoi un strat de crema, apoi un strat de piscoturi inmuiate in cafea (nu foarte tare ca sa nu se flescaiasca), apoi un strat de crema, unul de piscoturi si tot asa.Ultimul strat va fi din crema.\"}, {\"Id\": \"88e9f6ba-7f3e-4add-89f8-223acf5db7d4\", \"StepNumber\": 13, \"Text\": \"Se da totul la frigider timp de 6 ore. Apoi se rastoarna continutul pe un platou, se scoate hartia de copt si se pudreaza cu cacao.\"}, {\"Id\": \"03dda295-9eb5-4e5a-bfb5-dacbfbf2dd12\", \"StepNumber\": 14, \"Text\": \"TIP! Ultimul strat, in loc de crema se pune ciocolata nutella, astfel incat cand se rastoarna este mai tare si se poate taia mai bine.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "87AA588C-28C6-4524-8C24-E855DE09EA15",
+  "Title": "Tocana de miel cu masline si ceapa murata",
+  "Description": "Rețetă importată din Notion (Tocana de miel cu masline si ceapa murata).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Fel Principal",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"7ac39023-f15d-42ec-973e-fe955998377e\", \"Name\": \"a bunch of fresh rosemary , (15g)\", \"Amount\": 0.5, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"73031b86-564a-4d8f-9da2-412ee8102ed4\", \"Name\": \"lamb shoulder , bone out\", \"Amount\": 800, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"bdc71abd-e43b-4c57-b32b-c1263ac4d954\", \"Name\": \"mixed-colour olives , (stone in)\", \"Amount\": 150, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"4da87794-42d9-4b49-ab4b-3fa245197f01\", \"Name\": \"x 280 g jar of silverskin pickled onions\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"cdd4e8b9-447c-420d-abbb-0f5f479d0ad9\", \"Name\": \"x 400 g tins of plum tomatoes\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"75124b97-482b-4c85-a9b8-42fe82615dff\", \"Name\": \"potatoes\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"09b3d711-b023-4694-8c30-f93053cb74fd\", \"StepNumber\": 1, \"Text\": \"Preheat the oven to 170ºC/325ºF/gas 3.\"}, {\"Id\": \"41090c9e-3d81-4847-b19a-7001b08319d8\", \"StepNumber\": 2, \"Text\": \"Place a 30cm shallow casserole pan on a high heat, strip in the rosemary leaves, add 1 tablespoon of olive oil, and crisp up for 1 minute while you dice the lamb into 3cm chunks.\"}, {\"Id\": \"be71db9f-8c76-4c31-820e-9b20c09525b9\", \"StepNumber\": 3, \"Text\": \"Scoop out the rosemary and put aside, adding the lamb to the pan for 2 minutes to get some colour.\"}, {\"Id\": \"79ae1660-84aa-4eb1-911f-8089ee0193a9\", \"StepNumber\": 4, \"Text\": \"Meanwhile, squash the olives and remove the stones. Drain the pickled onions and stir into the pan with the olives. Toss well, then pour in the tinned tomatoes, breaking them up with a wooden spoon, as well as 2 tins’ worth of water.\"}, {\"Id\": \"96227de9-0d7e-45c0-b775-a177deeeff21\", \"StepNumber\": 5, \"Text\": \"Cover and cook in the oven for 2 hours, or until thick, delicious and tender, stirring halfway and loosening with a splash of water, if needed.\"}, {\"Id\": \"b84e4885-f6ed-4eb7-af6f-bcc08fb326ef\", \"StepNumber\": 6, \"Text\": \"Taste, season to perfection with sea salt and black pepper, sprinkle over the crispy rosemary leaves, and serve. Simple.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Fel Principal",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "112C3CC0-6F9B-4520-860D-6C2D37708D05",
+  "Title": "Tort de biscuiti cu crema de branza si capsuni",
+  "Description": "Rețetă importată din Notion (Tort de biscuiti cu crema de branza si capsuni).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"2ecb818b-cac4-44f1-8dde-f919958bfab0\", \"Name\": \"mascarpone (250g)- 2 cutii Almette- 2-3 lg de miere/sirop de artar/ agave etc (sau dupa gust)- Vanilie- 1-2 lg zeama de lamaie- 1 ceasca de lapte- Aprox 400g biscuiti (eu i-am folosit pe cei din video, care sunt indulciti cu sirop de agave. Se gasesc in farmacii gen Remedium sau Tei)- Capsuni (eu am folosit cam 300g, dar puteti pune mai multe sau felii mai groase)\", \"Amount\": 1, \"Unit\": \"cutie\", \"Order\": 1}]",
+  "Instructions": "[{\"Id\": \"f2c20b00-c75c-4bd3-b371-21114ce94a6e\", \"StepNumber\": 1, \"Text\": \"Amestecam mascarponele cu alemtte, vanilia, zeama de lamaie si indulcitorul.\"}, {\"Id\": \"73025147-1235-48c1-9642-c50d309dd0a9\", \"StepNumber\": 2, \"Text\": \"Biscuitii se inmoaie in lapte si se aseaza uniform in tava. Daca folositi biscuitii pe care i-am folosit eu, sa ii inmuiati bine de tot ca sunt mai tari.\"}, {\"Id\": \"c3a5446c-72fc-4fd2-bbae-cc75f91e0c1b\", \"StepNumber\": 3, \"Text\": \"Peste stratul de biscuiti intindeti un strat dr crema (nu foarte gros) apoi asezati bucati/felii de capsuni si peste ele inca un strat dr crema.\"}, {\"Id\": \"0f150e70-0b78-48c7-8fda-79221a50befa\", \"StepNumber\": 4, \"Text\": \"Urmeaza din nou un strat de biscuiti inmuiati in lapte, ultimul strat dr crema si din nou capsuni.\"}, {\"Id\": \"01e901c4-42a8-4d5d-a588-bdc1b98feef0\", \"StepNumber\": 5, \"Text\": \"Se lasa la rece minim 5 ore, preferabil peste noapte.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "7F4E5F4E-481D-401D-851B-666CADB9A1C5",
+  "Title": "Turte de cartofi",
+  "Description": "Rețetă importată din Notion (Turte de cartofi).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Aperitiv",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"57ccddbe-9ee7-4773-b0f3-1e2877859c42\", \"Name\": \"piure\", \"Amount\": 250, \"Unit\": \"buc\", \"Order\": 1}, {\"Id\": \"c115b71e-465d-4c4d-a5f1-b9063b711e40\", \"Name\": \"cascaval\", \"Amount\": 80, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"c732ea2d-0d4b-4b40-abb8-8c85eda64a7d\", \"Name\": \"faina\", \"Amount\": 60, \"Unit\": \"g\", \"Order\": 3}, {\"Id\": \"ec022e34-f5f6-438b-a8b3-280fe57380c5\", \"Name\": \"curcuma\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"b6c89c6a-5b13-4b94-ac38-332c8a968968\", \"Name\": \"ou\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"72cb0822-7420-4e54-85b9-9a037357b7cc\", \"Name\": \"seminte susan\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"a6d4f247-217d-40b0-9599-a46c85249114\", \"StepNumber\": 1, \"Text\": \"Am pus ingredientele si le-am amestecat pana se obtine un aluat moale si lipicioas.\"}, {\"Id\": \"73eb9b4f-eae5-4dab-8574-721e4f9000f1\", \"StepNumber\": 2, \"Text\": \"Se tapeteaza tava cu hartie de copt si se formeaza turte sau bilute cu mainile umede.\"}, {\"Id\": \"3eb96135-d119-4535-b0bd-e5392950c8e8\", \"StepNumber\": 3, \"Text\": \"Se pot unge cu galbenus de-asupra\"}, {\"Id\": \"03dd67bf-174b-4580-9d48-a8151c880399\", \"StepNumber\": 4, \"Text\": \"Se dau la cuptor 20-22 min, la 190 grade\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Aperitiv",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "70722018-2A27-474D-ABE5-E1D28A2F055B",
+  "Title": "Unt de arahide",
+  "Description": "Rețetă importată din Notion (Unt de arahide).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Mic Dejun",
+  "IsFavorite": 0,
+  "Ingredients": "[]",
+  "Instructions": "[{\"Id\": \"b6f012d3-87a8-45d7-bd17-d7483c5fc3c6\", \"StepNumber\": 1, \"Text\": \"Arahide crude prăjite la cuptor la 150 grade vreo 20 minute\"}, {\"Id\": \"93a098c2-db3b-42cb-8fe5-8aef8205b02f\", \"StepNumber\": 2, \"Text\": \"Mixate 10 secunde/ viteza 5, apoi 6 minute/ viteza 10.\"}, {\"Id\": \"7a5b5ea8-ffab-40ba-9774-fcce737a5a60\", \"StepNumber\": 3, \"Text\": \"Cost: 12 lei/kg. Se păstrează cel puțin 3 luni, la temperatura camerei.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Mic Dejun",
+   "Notion"
+  ]
+ },
+ {
+  "Id": "1B9525E0-1719-4201-8760-80ECA5AF3ED0",
+  "Title": "Vargabeles",
+  "Description": "Rețetă importată din Notion (Vargabeles).",
+  "ImageUrl": "",
+  "PrepTime": "00:15:00",
+  "CookTime": "00:30:00",
+  "Servings": 4,
+  "Difficulty": 2,
+  "CuisineType": "Desert",
+  "IsFavorite": 0,
+  "Ingredients": "[{\"Id\": \"312c5f97-3933-4a00-8aa7-fc56c4263edd\", \"Name\": \"ricotta\", \"Amount\": 250, \"Unit\": \"g\", \"Order\": 1}, {\"Id\": \"7a17ff96-9c2c-4ba0-875f-b0db572684b3\", \"Name\": \"paste\", \"Amount\": 200, \"Unit\": \"g\", \"Order\": 2}, {\"Id\": \"63ad60e1-a4ba-4b90-ad4e-fb7c02bdc598\", \"Name\": \"oua\", \"Amount\": 2, \"Unit\": \"buc\", \"Order\": 3}, {\"Id\": \"c4e34e50-d05c-4cad-a9b0-b22b7d852837\", \"Name\": \"zahar\", \"Amount\": 120, \"Unit\": \"buc\", \"Order\": 4}, {\"Id\": \"7241b371-2fac-42ba-afd9-a2c34a6e11a7\", \"Name\": \"stafide inmuiate in prealabil (hidratate)\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 5}, {\"Id\": \"98cef4b6-0cf2-4d15-bfac-a023b3a9ec70\", \"Name\": \"esenta de vanilie\", \"Amount\": 1, \"Unit\": \"buc\", \"Order\": 6}]",
+  "Instructions": "[{\"Id\": \"02574de7-c50e-45bc-aef9-156098ff7270\", \"StepNumber\": 1, \"Text\": \"Se fierb pastele al dente. Se amesteca oule cu branza, aharul, stafidele si esenta de vanilie. Se adauga si pastele. Se pun in forma.\"}, {\"Id\": \"90e37f8c-0a84-4cc6-b961-28896d739cd9\", \"StepNumber\": 2, \"Text\": \"Se dau la cuptor pana se rumenesc.\"}, {\"Id\": \"7c24169c-1d18-4f2e-9d02-747a30d4fed2\", \"StepNumber\": 3, \"Text\": \"Am pus in ninja la 120gr pentru 30 minute. In cuptor se poate da la temperatura mai mare (170-180)\"}, {\"Id\": \"1228e775-5f3f-4354-bbdb-db3c1b33f937\", \"StepNumber\": 4, \"Text\": \"Se pune o foaie de copt deasupra ca sa nu se arda.\"}, {\"Id\": \"bffa7f4f-bad0-4bd2-b604-e25af2f5096d\", \"StepNumber\": 5, \"Text\": \"Se poate incerca si varianta cu aluat deasupra.\"}]",
+  "ExportedAt": "2026-12-22T11:05:01",
+  "LastModified": "2026-12-22T11:05:01",
+  "Categories": [
+   "Desert",
+   "Notion"
+  ]
  }
 ]
