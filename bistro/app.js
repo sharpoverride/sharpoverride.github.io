@@ -891,10 +891,10 @@ function renderRecipeDetail(recipeId) {
           <!-- Ingredients Column -->
           <div class="md:col-span-4 space-y-8">
                <div class="sticky top-8">
-                  <h3 class="font-title text-2xl font-bold text-primary mb-6">Ingrediente</h3>
+                  <h3 class="font-title text-2xl font-bold text-primary mb-8">Ingrediente</h3>
                   
                   <!-- Scaling Component -->
-                  <div class="mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center justify-between">
+                  <div class="mb-8 bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-center justify-between">
                       <span class="text-sm font-semibold text-gray-700">Porții</span>
                       <div class="flex items-center gap-3">
                           <button class="w-8 h-8 rounded-lg bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-100 hover:border-gray-300 font-bold"
@@ -905,7 +905,7 @@ function renderRecipeDetail(recipeId) {
                       </div>
                   </div>
                   
-                  <ul id="ingredients-list" class="space-y-4">
+                  <ul id="ingredients-list" class="space-y-6">
                       ${renderIngredientsList(recipe)}
                   </ul>
               </div>
@@ -913,11 +913,11 @@ function renderRecipeDetail(recipeId) {
           
           <!-- Instructions Column -->
           <div class="md:col-span-8">
-              <h3 class="font-title text-2xl font-bold text-primary mb-8">Instrucțiuni</h3>
+              <h3 class="font-title text-2xl font-bold text-primary mb-10">Instrucțiuni</h3>
               
               <div class="space-y-12 relative before:absolute before:left-4 before:top-4 before:bottom-0 before:w-0.5 before:bg-gray-100">
                   ${recipe.Instructions.sort((a,b) => a.StepNumber - b.StepNumber).map(inst => `
-                       <div class="relative pl-12 group">
+                       <div class="relative pl-12 py-2 group">
                            <!-- Step Number Bubble -->
                            <div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-white border-2 border-gray-200 text-gray-400 font-bold flex items-center justify-center text-sm z-10 group-hover:border-accent group-hover:text-accent transition-colors">
                                ${inst.StepNumber}
@@ -981,7 +981,7 @@ function renderIngredientsList(recipe) {
     ` : '';
     
     return `
-      <li class="flex items-start gap-3 group cursor-pointer" onclick="toggleIngredientCheck('${ing.Id}')">
+      <li class="flex items-start gap-4 py-1 group cursor-pointer" onclick="toggleIngredientCheck('${ing.Id}')">
            <div class="mt-1 w-5 h-5 rounded-full border-2 transition-colors flex items-center justify-center ${checkBg}">
                ${checkIcon}
            </div>
