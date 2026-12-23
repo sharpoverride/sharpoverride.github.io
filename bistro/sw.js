@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bistro-gem-v25';
+const CACHE_NAME = 'bistro-gem-v26';
 const ASSETS = [
   './',
   './index.html',
@@ -46,6 +46,26 @@ self.addEventListener('fetch', (e) => {
 
   // Avoid caching POST, PUT, DELETE
   if (e.request.method !== 'GET') {
+    return;
+  }
+
+  // Network-first for the app shell and recipe data so updates show on the
+  // next open, not one reload later. Cache is the offline fallback.
+  const url = new URL(e.request.url);
+  const networkFirst = e.request.mode === 'navigate'
+    || url.pathname.endsWith('/app.js')
+    || url.pathname.endsWith('/recipes.json')
+    || url.pathname.endsWith('/index.html');
+  if (networkFirst) {
+    e.respondWith(
+      fetch(e.request).then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const cacheCopy = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, cacheCopy));
+        }
+        return networkResponse;
+      }).catch(() => caches.match(e.request))
+    );
     return;
   }
 

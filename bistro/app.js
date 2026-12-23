@@ -1738,6 +1738,16 @@ window.addEventListener('DOMContentLoaded', async () => {
   
   // 4. Register PWA Service Worker for offline support
   if ('serviceWorker' in navigator) {
+    // Auto-update: when a new service worker takes control, reload once so
+    // the page runs the fresh version instead of the cached one.
+    if (navigator.serviceWorker.controller) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+    }
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js')
         .then(reg => console.log('Service Worker: Înregistrat cu succes', reg.scope))
