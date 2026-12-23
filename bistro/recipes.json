@@ -7073,7 +7073,11 @@
     "Instructions": "[{\"Id\": \"d977eaf9-9351-4d4f-ac97-f7a091f9c229\", \"StepNumber\": 1, \"Text\": \"Fierbe sau coace cartoful până devine moale.\"}, {\"Id\": \"392a3a3b-c5a6-42cd-9908-563cd059ad5f\", \"StepNumber\": 2, \"Text\": \"În blender, amestecă cartoful, banana și ouăle.\"}, {\"Id\": \"f6849504-fc27-492c-8c8d-f7ccb0f00e5a\", \"StepNumber\": 3, \"Text\": \"Adaugă cacao, praful de copt și îndulcitorul, apoi mixează.\"}, {\"Id\": \"67640253-5e36-44ef-ac42-afc960d08ed5\", \"StepNumber\": 4, \"Text\": \"Împarte compoziția în 5 forme.\"}, {\"Id\": \"0a801bc9-2755-4c38-a276-340a9aadf386\", \"StepNumber\": 5, \"Text\": \"Coace la 175°C timp de 20–25 de minute, apoi lasă să se răcească puțin.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "8A1A41BB-6475-4B7E-83BC-D156CE740047",
@@ -7092,7 +7096,11 @@
     "Instructions": "[{\"Id\": \"2f9f4968-8e6b-42fc-973d-04e1cd2e7dd8\", \"StepNumber\": 1, \"Text\": \"Amestecă amidonul, cacaoa și îndulcitorul.\"}, {\"Id\": \"a46fb979-f58d-4c18-82c4-de03949210f2\", \"StepNumber\": 2, \"Text\": \"Adaugă laptele rece treptat, amestecând cu telul.\"}, {\"Id\": \"7ab2ec93-d6e3-4fa5-8b81-4c2ead905717\", \"StepNumber\": 3, \"Text\": \"Gătește la foc mediu, amestecând 5-6 minute, până se îngroașă.\"}, {\"Id\": \"9b6ba7dc-53c0-48ea-88b5-778708041550\", \"StepNumber\": 4, \"Text\": \"Oprește focul și adaugă esența de vanilie.\"}, {\"Id\": \"cb01f9b5-335d-43dd-a758-b2e3a92be3c1\", \"StepNumber\": 5, \"Text\": \"Toarnă în 8 recipiente.\"}, {\"Id\": \"22d1aa08-3dda-4dad-8424-20fab7726304\", \"StepNumber\": 6, \"Text\": \"Lasă să se răcească, apoi ține la frigider 2-3 ore.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "B86EB932-AC6B-4F55-AAD9-2F92282BBD33",
@@ -7111,7 +7119,11 @@
     "Instructions": "[{\"Id\": \"cb80e28a-e801-4b2c-b93a-45ebb997f1c8\", \"StepNumber\": 1, \"Text\": \"Fierbe cartofii 20–25 min.\"}, {\"Id\": \"b150a8eb-3e8f-4f1e-bd99-1414dfcbbcc7\", \"StepNumber\": 2, \"Text\": \"Întinde cartofii în tavă/airfryer și zdrobește-i.\"}, {\"Id\": \"2080ab9c-f0ce-4799-a5a2-88ae93bbdab4\", \"StepNumber\": 3, \"Text\": \"Acoperă fiecare cu 15 g mozzarella și 20 g șuncă/mușchi.\"}, {\"Id\": \"7111dfe6-6c9c-4f91-b658-1c17fb335d8e\", \"StepNumber\": 4, \"Text\": \"Unge cu ulei, sare și piper.\"}, {\"Id\": \"450bab7b-1650-40c3-95e6-dfed7262114a\", \"StepNumber\": 5, \"Text\": \"Coace 12 min la 200°C la cuptor sau 9 min la 185°C în airfryer.\"}, {\"Id\": \"6b598aef-86b7-4ff7-90cb-9c44321f1434\", \"StepNumber\": 6, \"Text\": \"Presară ceapă verde și pătrunjel deasupra.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "FEC5CA81-553F-454D-ADA9-B3F1FC6C05A6",
@@ -7130,7 +7142,11 @@
     "Instructions": "[{\"Id\": \"670ff7d7-d6a6-4cfd-9b32-f75d2fa6b6f1\", \"StepNumber\": 1, \"Text\": \"Amestecă baza.\"}, {\"Id\": \"6e54a83d-382a-402e-8622-75b07926e8bc\", \"StepNumber\": 2, \"Text\": \"Lasă 5 min, apoi amestecă din nou.\"}, {\"Id\": \"b656c03a-3901-4178-ba73-efe6a6087769\", \"StepNumber\": 3, \"Text\": \"Pune la frigider minimum 1 oră.\"}, {\"Id\": \"7674cdc4-260f-41d4-a722-246b5ed7ccf1\", \"StepNumber\": 4, \"Text\": \"Adaugă un strat de iaurt + miere (Rocher + 1 linguriță cacao).\"}, {\"Id\": \"ea99f6f7-a93f-44a0-b185-4d8610ddd131\", \"StepNumber\": 5, \"Text\": \"Adaugă toppingul ales.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Mic Dejun', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Mic Dejun",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "4F4BD0DC-EDD7-4AC4-B795-6384496557E0",
@@ -7149,7 +7165,11 @@
     "Instructions": "[{\"Id\": \"496b78d2-ad0e-400b-9164-3dab3346a2d5\", \"StepNumber\": 1, \"Text\": \"Amestecă ingredientele.\"}, {\"Id\": \"d918e015-10f9-4e0e-893a-8fa4b5c24ff5\", \"StepNumber\": 2, \"Text\": \"Gătește 1-3 min pe fiecare parte.\"}, {\"Id\": \"e9ab0350-1738-44c8-b775-5f4704fe890a\", \"StepNumber\": 3, \"Text\": \"Umplutura din lapte+îndulcitor+cacao sau cremă tartinabilă fără zahăr.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "2D8890EB-FEB5-40B0-8691-C7E2C1958FC4",
@@ -7168,7 +7188,11 @@
     "Instructions": "[{\"Id\": \"4513fd35-7933-4220-9278-914a22e9217f\", \"StepNumber\": 1, \"Text\": \"Așază feliile subțiri de dovleac plăcintar pe o tavă cu hârtie de copt și pune mozzarella rasă deasupra.\"}, {\"Id\": \"04be698f-320b-465d-9755-ea2391559f85\", \"StepNumber\": 2, \"Text\": \"Coace la 190°C timp de 12 minute.\"}, {\"Id\": \"182161ca-1440-4b23-9d04-eaba8bff6779\", \"StepNumber\": 3, \"Text\": \"Întinde cremă de brânză light pe fiecare felie coaptă.\"}, {\"Id\": \"c49883ea-3b1e-45a4-b6d7-5b31e18c7902\", \"StepNumber\": 4, \"Text\": \"Adaugă 40 g prosciutto crud-uscat sau somon afumat, rucola și roșii cherry.\"}, {\"Id\": \"2c02fda9-bcbc-4c22-bf92-271980cb9713\", \"StepNumber\": 5, \"Text\": \"Acoperă cu cealaltă felie de dovleac și presează ușor.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Gustare', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Gustare",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "8C9C97C3-9E9E-4EA4-98D4-6245CF8E396E",
@@ -7187,7 +7211,11 @@
     "Instructions": "[{\"Id\": \"8475470f-3012-4547-ab8d-d2969e7521be\", \"StepNumber\": 1, \"Text\": \"Sursa nu detaliază blendarea.\"}, {\"Id\": \"a1046c10-9f31-4768-9358-39f26ad72769\", \"StepNumber\": 2, \"Text\": \"Ouăle pot fi fierte, dar gustul este mai bun prăjit.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Aperitiv', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Aperitiv",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "1C377F4D-B873-42FA-B929-EC8189999D65",
@@ -7206,7 +7234,11 @@
     "Instructions": "[{\"Id\": \"8d17b144-3a59-4138-af21-b7963674fb01\", \"StepNumber\": 1, \"Text\": \"Amestecă ingredientele pentru blat.\"}, {\"Id\": \"947fd912-8c16-487a-97d6-9821437bd769\", \"StepNumber\": 2, \"Text\": \"Întinde blatul pe hârtie de copt, în formă rotundă.\"}, {\"Id\": \"46dc02c5-93bd-4a2e-b5d3-6e06be0a7d64\", \"StepNumber\": 3, \"Text\": \"Coace la 200°C timp de 8–10 minute.\"}, {\"Id\": \"1d2543df-111c-442a-b48b-05d752807790\", \"StepNumber\": 4, \"Text\": \"Adaugă sosul, mozzarella, salamul și roșia.\"}, {\"Id\": \"bf312283-9a63-40fa-8a8f-6aaa8ec035ed\", \"StepNumber\": 5, \"Text\": \"Coace încă 8–10 minute.\"}, {\"Id\": \"bed4fe7d-b6ed-40fb-a638-bf1df8977cda\", \"StepNumber\": 6, \"Text\": \"Adaugă busuioc proaspăt.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "A1B16553-C15B-446D-BE87-B29F79AA10B1",
@@ -7225,7 +7257,11 @@
     "Instructions": "[{\"Id\": \"7d625cd6-57fb-44c1-9444-78f9d7ffc9f6\", \"StepNumber\": 1, \"Text\": \"Pasează bananele, adaugă ouăle, iaurtul și cacaua; opțional mierea, praful copt și ciocolata.\"}, {\"Id\": \"fd696ad4-d256-48a8-be77-bc096fcb11dc\", \"StepNumber\": 2, \"Text\": \"Pune compoziția într-o tavă cu hârtie de copt.\"}, {\"Id\": \"136b7458-6180-4931-80eb-7787106c8ce5\", \"StepNumber\": 3, \"Text\": \"Coace în airfryer la 160°C timp de 35 min sau la cuptor la 180°C timp de 50 min.\"}, {\"Id\": \"c0ac8d5a-1a60-4c19-b143-3a993669c7a3\", \"StepNumber\": 4, \"Text\": \"Verifică cu testul scobitorii și lasă să se răcească înainte de tăiere.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "1E893A91-C454-4F2C-9811-DFD4780E5811",
@@ -7244,7 +7280,11 @@
     "Instructions": "[{\"Id\": \"90ac3c1b-8988-4019-9bef-77d53189f22d\", \"StepNumber\": 1, \"Text\": \"Bate albușurile spumă cu sare.\"}, {\"Id\": \"58004437-800a-4d94-83b5-98f9a360a12c\", \"StepNumber\": 2, \"Text\": \"Amestecă gălbenușurile cu iaurtul, vanilia, sucul și coaja.\"}, {\"Id\": \"be4db69d-928d-4829-941d-d0008355a258\", \"StepNumber\": 3, \"Text\": \"Adaugă făina și praful de copt.\"}, {\"Id\": \"bb8b8ee9-dfc0-4ec8-b91e-219e3bf08152\", \"StepNumber\": 4, \"Text\": \"Încorporează albușurile ușor.\"}, {\"Id\": \"c113178a-d1b1-4953-8230-ed35a06088fd\", \"StepNumber\": 5, \"Text\": \"Pune în formă și coace la cuptor la 170°C timp de 35–40 min (friteuză cu aer la 150°C timp de 22–25 min, microunde 8–10 min la mediu-mare).\"}, {\"Id\": \"df4f04a0-25cb-41bb-b0ec-f2fbc4f9f961\", \"StepNumber\": 6, \"Text\": \"Răcește și taie în 4.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "4DD01B37-91CA-42E2-94D9-7CBAE6FC3CF7",
@@ -7263,7 +7303,11 @@
     "Instructions": "[{\"Id\": \"62d6f575-be54-4f10-a6ac-f06fabdc50ef\", \"StepNumber\": 1, \"Text\": \"Amestecă năutul cu condimente și ulei.\"}, {\"Id\": \"1847a6b7-f179-4c7c-a4ef-1c4ce4d885b2\", \"StepNumber\": 2, \"Text\": \"Coace la 200°C timp de 20–25 de minute, până devine crocant.\"}, {\"Id\": \"4bd19524-d08d-4d98-a44f-80fae7d579b1\", \"StepNumber\": 3, \"Text\": \"Fierbe oul.\"}, {\"Id\": \"ee832263-aeb4-4e31-a5b4-3c91cb51f747\", \"StepNumber\": 4, \"Text\": \"Prepară guacamole din avocado pasat cu suc de lămâie, sare și piper.\"}, {\"Id\": \"35354d4d-fbc5-4534-8dd5-94e5ae657e4b\", \"StepNumber\": 5, \"Text\": \"Servește împreună.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Gustare', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Gustare",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "B0CA010B-CE52-42FD-9C9D-6A465D0494CC",
@@ -7282,7 +7326,11 @@
     "Instructions": "[{\"Id\": \"072b1d95-dc55-4db5-bd44-48a97888e12d\", \"StepNumber\": 1, \"Text\": \"Amestecă.\"}, {\"Id\": \"d760bb0d-c040-4b63-940e-4690c637d830\", \"StepNumber\": 2, \"Text\": \"Microunde 2–3 min, airfryer 15–20 min 165°C sau cuptor 25 min 180°C.\"}, {\"Id\": \"30a703be-4fe3-44c3-a078-bc62fe2d52d7\", \"StepNumber\": 3, \"Text\": \"Răcește să se lege.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "76D99839-8B61-4468-AB10-139BA495F153",
@@ -7301,7 +7349,11 @@
     "Instructions": "[{\"Id\": \"bf57e940-ae4f-48d2-a66c-de6a74287c3a\", \"StepNumber\": 1, \"Text\": \"Amestecă ingredientele, fără ciocolată.\"}, {\"Id\": \"4671b1f5-c35f-45bc-99a8-ed63e501d19e\", \"StepNumber\": 2, \"Text\": \"Pune compoziția într-o formă mică termorezistentă.\"}, {\"Id\": \"707e4d52-4162-4ff8-91e5-22c2d3a2b854\", \"StepNumber\": 3, \"Text\": \"Așază pătrățelul de ciocolată în mijloc.\"}, {\"Id\": \"b9f5e6a2-6640-424b-b626-02b3458e07c3\", \"StepNumber\": 4, \"Text\": \"Coace în friteuză cu aer 10 min la 175°C sau încălzește la microunde 50 sec la putere maximă.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "BF5C0284-C5DF-43E3-98DD-7BA2B74B656A",
@@ -7320,7 +7372,11 @@
     "Instructions": "[{\"Id\": \"c90daf59-bc3d-4b1b-8fe3-bdae0fb60fcf\", \"StepNumber\": 1, \"Text\": \"Pune totul în blender și mixează fin.\"}, {\"Id\": \"61b51a8c-a599-448a-bcc1-002a1700d6f6\", \"StepNumber\": 2, \"Text\": \"Lasă ovăzul să se hidrateze 3–5 min.\"}, {\"Id\": \"a8999f5d-658a-40e2-a6b6-d8c809664682\", \"StepNumber\": 3, \"Text\": \"Toarnă compoziția într-o tavă mică.\"}, {\"Id\": \"46f7d03f-4001-4d93-babe-03f92ecf77ca\", \"StepNumber\": 4, \"Text\": \"Adaugă toppingul.\"}, {\"Id\": \"055084ad-b07f-4bca-b0a6-1818805c8096\", \"StepNumber\": 5, \"Text\": \"Coace la 180°C timp de 20–25 min, până când centrul este ușor moale.\"}, {\"Id\": \"cad6698f-db86-444d-930f-e428d973f541\", \"StepNumber\": 6, \"Text\": \"Lasă să se răcească minimum 20 min în tavă.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "FA1A9F2F-A208-4BCA-B4C4-34A660C080D6",
@@ -7339,7 +7395,11 @@
     "Instructions": "[{\"Id\": \"5294027a-62d7-4000-81f9-ca09553ef9ad\", \"StepNumber\": 1, \"Text\": \"Amestecă blatul și întinde-l rotund pe hârtie de copt.\"}, {\"Id\": \"41244e5c-993f-4a64-b9c0-b90c6410a4d2\", \"StepNumber\": 2, \"Text\": \"Coace 12-15 min la 180°C.\"}, {\"Id\": \"5ebfe1c8-0b47-448f-8776-41b277c2bc7a\", \"StepNumber\": 3, \"Text\": \"Adaugă toppingul.\"}, {\"Id\": \"34a76bcb-1e8a-4d46-ba98-6a18f3cbefb0\", \"StepNumber\": 4, \"Text\": \"Mai coace încă 5-7 min.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "F73006D4-636B-491C-AAEC-5E62D62F50E9",
@@ -7358,7 +7418,11 @@
     "Instructions": "[{\"Id\": \"82e486f8-578d-421a-b140-504df41d8dcd\", \"StepNumber\": 1, \"Text\": \"Fierbe ouăle, apoi răcește-le.\"}, {\"Id\": \"f29c3ba1-dcf5-4102-a51e-9aa940f9ae9f\", \"StepNumber\": 2, \"Text\": \"Taie ouăle fierte.\"}, {\"Id\": \"9b61f18c-b6e9-48a4-b41d-08fb8670fdc6\", \"StepNumber\": 3, \"Text\": \"Taie avocado în cuburi.\"}, {\"Id\": \"4eb0ad2d-6211-4603-afec-4ec5e14c8e07\", \"StepNumber\": 4, \"Text\": \"Toacă ceapa roșie și castravetele.\"}, {\"Id\": \"a4c3ce31-6ae5-4233-a44c-ef79063b8c84\", \"StepNumber\": 5, \"Text\": \"Pune totul într-un bol.\"}, {\"Id\": \"e94045a6-c384-44d1-b0c2-3177ad6eadee\", \"StepNumber\": 6, \"Text\": \"Adaugă zeama de lămâie, muștarul, sarea și piperul.\"}, {\"Id\": \"147dd2e4-0770-453e-b77c-58b46378d0fd\", \"StepNumber\": 7, \"Text\": \"Amestecă până obții o compoziție cremoasă.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Salată', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Salată",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "84F2C1FB-DF87-4240-8DD4-594A93CF4E73",
@@ -7377,7 +7441,11 @@
     "Instructions": "[{\"Id\": \"6b7a7125-caad-4a2e-a1aa-aa38d80942f7\", \"StepNumber\": 1, \"Text\": \"Așază prima lipie cu șuncă și cașcaval.\"}, {\"Id\": \"079c37db-5bc4-48a9-a51c-b98dcebbebc4\", \"StepNumber\": 2, \"Text\": \"Pune a doua lipie deasupra, apoi adaugă sosul și mozzarella.\"}, {\"Id\": \"9d10d7ec-debd-4e16-902d-08408d143876\", \"StepNumber\": 3, \"Text\": \"Adaugă legumele opționale și busuiocul.\"}, {\"Id\": \"9574c9b1-9c01-4fb2-a3b2-d545f00213d8\", \"StepNumber\": 4, \"Text\": \"Coace 12 min în friteuză cu aer sau 15 min la cuptor, la 190°C.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "09CE1E5C-40AA-4284-B3AE-B1A6E4842085",
@@ -7396,7 +7464,11 @@
     "Instructions": "[{\"Id\": \"a99bc586-5c95-4fd6-ab3f-729b5ab5b063\", \"StepNumber\": 1, \"Text\": \"Amestecă iaurt, chia, miere.\"}, {\"Id\": \"6cdde422-4fac-4e30-9ee4-93b3daa2e35f\", \"StepNumber\": 2, \"Text\": \"Lasă la frigider 3 ore.\"}, {\"Id\": \"02c0f7fd-da75-4010-86a7-289d2d2db474\", \"StepNumber\": 3, \"Text\": \"Pune toppingul din cacao, miere și lapte deasupra.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Mic Dejun', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Mic Dejun",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "DDE03918-AAD6-4B72-BE13-4650CCA88C4F",
@@ -7415,7 +7487,11 @@
     "Instructions": "[{\"Id\": \"4eab845c-a5d6-44de-a54e-0d19b7b861da\", \"StepNumber\": 1, \"Text\": \"Unge vasul cu ulei.\"}, {\"Id\": \"fb5772e2-fcd7-410c-978c-86069ad51710\", \"StepNumber\": 2, \"Text\": \"Preîncălzește cuptorul la 165°C.\"}, {\"Id\": \"29e2f146-2154-41ed-9b7f-43b60b0f5acb\", \"StepNumber\": 3, \"Text\": \"Scurge iaurtul de zer.\"}, {\"Id\": \"aa4be451-5aba-49f3-9593-0296d6ce7629\", \"StepNumber\": 4, \"Text\": \"Amestecă ingredientele.\"}, {\"Id\": \"f630ea81-f756-4f90-bb7c-82a7620cafef\", \"StepNumber\": 5, \"Text\": \"Presară zahăr brun sau aluloză.\"}, {\"Id\": \"6e38f0a6-45ae-4c7a-a070-ba0f5b7568d9\", \"StepNumber\": 6, \"Text\": \"Coace 25–30 min.\"}, {\"Id\": \"ebec0078-a71c-422e-857a-1faafe9d7045\", \"StepNumber\": 7, \"Text\": \"Presară încă zahăr brun deasupra.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "0D38BA65-8684-47B2-BC44-629FB67650DA",
@@ -7434,7 +7510,11 @@
     "Instructions": "[{\"Id\": \"6cf2d8c0-a0b0-4dec-a3fa-900dab29a9aa\", \"StepNumber\": 1, \"Text\": \"Amestecă ingredientele.\"}, {\"Id\": \"0b2cf4b7-40a6-49eb-9780-107c1333961f\", \"StepNumber\": 2, \"Text\": \"Gătește la microunde 2 min sau la cuptor/airfryer aproximativ 10 min.\"}, {\"Id\": \"2a941691-6f93-4788-9e2f-00705bacc26b\", \"StepNumber\": 3, \"Text\": \"Răcește puțin.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "3A35286E-0969-4769-819C-A202A7FEB752",
@@ -7453,7 +7533,11 @@
     "Instructions": "[{\"Id\": \"33b44ba7-40ef-4943-8be1-4dfaeacdd16f\", \"StepNumber\": 1, \"Text\": \"Amestecă ingredientele.\"}, {\"Id\": \"9c2846ab-f50c-4c3f-8de7-35b682029c1c\", \"StepNumber\": 2, \"Text\": \"Gătește la microunde 3–4 min, la cuptor 175°C 22 min sau la friteuză cu aer cald 155°C 17 min.\"}]",
     "ExportedAt": "2026-12-23 05:40:24.0000000",
     "LastModified": "2026-12-23 05:40:24.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "0AFC9F0E-6996-4D62-88DC-1094C11492F7",
@@ -7472,7 +7556,11 @@
     "Instructions": "[{\"Id\": \"fc976ce6-46ef-4690-8ffa-80f836710983\", \"StepNumber\": 1, \"Text\": \"Amestecă ricotta light cu parmezanul ras și sarea.\"}, {\"Id\": \"07926dd1-28e6-49c5-81db-528295c1441b\", \"StepNumber\": 2, \"Text\": \"Lasă la rece 15 minute.\"}, {\"Id\": \"18b33144-ddd5-4b1e-b785-23c38711dc5f\", \"StepNumber\": 3, \"Text\": \"Dă brânza prin oul bătut, apoi prin fulgii de porumb (pesmet).\"}, {\"Id\": \"8efa8618-abf4-4f34-9eac-b01fab3d62b5\", \"StepNumber\": 4, \"Text\": \"Coace 12 minute la cuptor sau 10 minute în air fryer (10–12 minute).\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "AB792ECD-3820-4AA5-93BD-6B0D55F80356",
@@ -7491,7 +7579,11 @@
     "Instructions": "[{\"Id\": \"4dc94332-20e8-4577-8575-39c9835cef1b\", \"StepNumber\": 1, \"Text\": \"Spăl bine portocalele și le fierb întregi, cu tot cu coajă, timp de o oră.\"}, {\"Id\": \"6dc3c15a-9b88-4d5d-ae84-94f866dbc7eb\", \"StepNumber\": 2, \"Text\": \"Le scot din apă, le las să se răcească, le tai, scot sâmburii, le pasez cu tot cu coajă în blender.\"}, {\"Id\": \"532cae86-b7a7-4c0d-8ad1-a6b70a3da118\", \"StepNumber\": 3, \"Text\": \"Torn pasta într-un bol, adaug ouăle, făina de migdale, mierea și praful de copt, amestec bine.\"}, {\"Id\": \"74f4939e-fa1a-4863-bcbd-b3008edc64f5\", \"StepNumber\": 4, \"Text\": \"Tapetez o formă de tort cu hârtie de copt, torn compoziția, coc 45 minute în cuptorul preîncălzit la 175 °C.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "82E6ACF5-86CF-4168-AAF4-5DADAA704E04",
@@ -7510,7 +7602,11 @@
     "Instructions": "[{\"Id\": \"f1ebeac0-b082-4495-85ea-fba02da59220\", \"StepNumber\": 1, \"Text\": \"Preîncălzește cuptorul la 180°C și tapetează tava de 18x18 cm.\"}, {\"Id\": \"916bf067-8b9f-4896-9bab-7b7da05d8f5a\", \"StepNumber\": 2, \"Text\": \"Curăță merele de cotor, păstrează coaja și taie-le cubulețe de 6-8 mm.\"}, {\"Id\": \"b8f762b6-7761-4559-b596-b3ebe0469adc\", \"StepNumber\": 3, \"Text\": \"Bate ouăle cu iaurtul natural 2%, apoi amestecă fulgii de ovăz măcinați fin și lasă compoziția la repaus 10 minute.\"}, {\"Id\": \"12ddf029-b7e0-4bd1-997b-5d53494b1a30\", \"StepNumber\": 4, \"Text\": \"Adaugă praful de copt, scorțișoara măcinată și coaja de portocală rasă, apoi încorporează merele.\"}, {\"Id\": \"b3aac04a-1155-438d-b37a-f45ab79c0efe\", \"StepNumber\": 5, \"Text\": \"Toarnă compoziția în tavă și coace aproximativ 35 minute, verificând cu scobitoarea la 30 minute.\"}, {\"Id\": \"043964db-2d2a-495f-a4ff-72b8561e1e8e\", \"StepNumber\": 6, \"Text\": \"Lasă să se răcească, apoi taie în 9 pătrate.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "16538752-7D05-46C7-AB66-7335E1F13734",
@@ -7529,7 +7625,11 @@
     "Instructions": "[{\"Id\": \"d34544b6-2a51-4bb7-9392-3eb88fd2379f\", \"StepNumber\": 1, \"Text\": \"Zdrobește bananele coapte.\"}, {\"Id\": \"94193a78-fbf2-4783-9905-edffd961441b\", \"StepNumber\": 2, \"Text\": \"Amestecă toate ingredientele, în afară de fistic.\"}, {\"Id\": \"de96d3c4-d3c9-4c36-91d0-e7777dfe1ded\", \"StepNumber\": 3, \"Text\": \"Adaugă fisticul tocat.\"}, {\"Id\": \"04083249-0db4-4c1d-b5cf-7826a41b33a7\", \"StepNumber\": 4, \"Text\": \"Toarnă compoziția într-o tavă de ~13x15 cm și coace 30 min la 180°C.\"}, {\"Id\": \"a3935001-c816-4909-a20c-394dddb33b81\", \"StepNumber\": 5, \"Text\": \"Lasă la răcit, apoi decorează cu iaurt grecesc și fistic.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "B5B66F4E-31A2-406A-BD3E-7BBA1373D99A",
@@ -7548,7 +7648,11 @@
     "Instructions": "[{\"Id\": \"4e829844-c3a4-4705-a54e-f2165b586363\", \"StepNumber\": 1, \"Text\": \"Topiți ciocolata la bain-marie sau la microunde, în reprize de 15 secunde.\"}, {\"Id\": \"7a921cf8-c6d1-48df-8d30-8b05590933c7\", \"StepNumber\": 2, \"Text\": \"Separați ouăle și bateți bine albușurile.\"}, {\"Id\": \"9165b7d6-dfb1-4489-808e-570421913b37\", \"StepNumber\": 3, \"Text\": \"Amestecați gălbenușurile în ciocolata topită, apoi încorporați ușor albușurile cu spatula.\"}, {\"Id\": \"64f3991e-34f8-40f8-b9e6-b4e933137d76\", \"StepNumber\": 4, \"Text\": \"Coaceți 30 de minute la 175°C.\"}, {\"Id\": \"5f323c3f-a62c-431b-91ee-2096ae35d8a1\", \"StepNumber\": 5, \"Text\": \"Lăsați să se răcească puțin, opțional glazurați și serviți rece.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "87B15424-F34A-48A8-8D08-7CA26D7928B0",
@@ -7567,7 +7671,11 @@
     "Instructions": "[{\"Id\": \"aa08a177-d40a-4cf5-a1b5-30763066fda3\", \"StepNumber\": 1, \"Text\": \"Se amestecă bine ingredientele, se lasă la repaus 5 minute cât se încinge tigaia.\"}, {\"Id\": \"ac48fb34-14ff-4e27-a4a5-6f6cf554eeaf\", \"StepNumber\": 2, \"Text\": \"Se coc 2-3 minute pe fiecare parte sau până apar bule.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Mic Dejun', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Mic Dejun",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "82DDAC63-2B66-4CFE-B90A-411A747AE955",
@@ -7586,7 +7694,11 @@
     "Instructions": "[{\"Id\": \"8954ed51-de91-4653-a840-0eb251e66f19\", \"StepNumber\": 1, \"Text\": \"Amestecă iaurtul grecesc cu căpșunile tăiate fin și semințele de chia.\"}, {\"Id\": \"66b4ee36-47be-4e48-a5af-ec95fb115eb9\", \"StepNumber\": 2, \"Text\": \"Pune amestecul la frigider minimum 2-3 ore, ideal peste noapte.\"}, {\"Id\": \"a7799ee3-9f15-428d-9246-783611622123\", \"StepNumber\": 3, \"Text\": \"Pentru gem, pune zmeura, apa și îndulcitorul cu stevia la foc mic pentru 2-3 minute.\"}, {\"Id\": \"e69fafa9-9170-4cd7-b5cd-3159fc6f0d5f\", \"StepNumber\": 4, \"Text\": \"Dizolvă amidonul de porumb în puțină apă rece și adaugă-l în cratiță, amestecând până când gemul se îngroașă.\"}, {\"Id\": \"ed0502da-acb6-4c9e-ad3b-8fc6f75844b5\", \"StepNumber\": 5, \"Text\": \"Lasă gemul să se răcească, apoi toarnă-l peste baza de iaurt și chia.\"}, {\"Id\": \"5e3939dc-80b6-49e2-a5fe-fc61be540ea0\", \"StepNumber\": 6, \"Text\": \"Toarnă deasupra ciocolata neagră topită.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Mic Dejun', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Mic Dejun",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "91FAAB94-162B-4716-BA75-B89CD370D310",
@@ -7605,7 +7717,11 @@
     "Instructions": "[{\"Id\": \"303a6ae7-3bd9-4dd3-b087-818665969c46\", \"StepNumber\": 1, \"Text\": \"Zdrobiți bananele.\"}, {\"Id\": \"1db2290a-1528-4aaa-abc3-8dd10a8aae1e\", \"StepNumber\": 2, \"Text\": \"Adăugați iaurtul grecesc, ouăle întregi, albușul, esența de vanilie, sarea, opțional praful de copt și scorțișoara/cacaua, plus îndulcitorul dacă este nevoie; amestecați până obțineți un amestec omogen.\"}, {\"Id\": \"e4de0ec6-1e2d-41ad-ae71-9333b7abe8fb\", \"StepNumber\": 3, \"Text\": \"Turnați compoziția într-o formă mică tapetată sau din silicon.\"}, {\"Id\": \"77011061-5221-46de-8e16-9fafd84bb1ca\", \"StepNumber\": 4, \"Text\": \"Coaceți la 170°C timp de 35-40 min, sau în airfryer la 160°C timp de 22-25 min, sau la microunde 6-8 min la putere medie.\"}, {\"Id\": \"cfafc2f0-60f3-454a-93df-d3b811d59646\", \"StepNumber\": 5, \"Text\": \"Lăsați la răcit 10-15 min.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "FC54FB86-DE5A-46FD-8318-6A6128B02C95",
@@ -7624,7 +7740,11 @@
     "Instructions": "[{\"Id\": \"728faf94-abc7-41ad-9a14-ceb5ee20e64a\", \"StepNumber\": 1, \"Text\": \"Separă albușurile de gălbenușuri și bate albușurile cu sarea până devin spumă tare.\"}, {\"Id\": \"683fbc01-fbc2-41eb-a460-57bccd8818f3\", \"StepNumber\": 2, \"Text\": \"Într-un bol mare amestecă gălbenușurile cu iaurtul, îndulcitorul, amidonul, coaja și zeama de lămâie și praful de copt.\"}, {\"Id\": \"5e7723d9-afc3-4030-95ca-a09ba0846d4b\", \"StepNumber\": 3, \"Text\": \"Adaugă afinele ușor în compoziție.\"}, {\"Id\": \"69460c1c-6846-486b-bac7-45c5c2c9822a\", \"StepNumber\": 4, \"Text\": \"Încorporează albușurile bătute cu mișcări largi, de jos în sus.\"}, {\"Id\": \"9c1a0271-d1bb-44c9-a959-93d1411fb915\", \"StepNumber\": 5, \"Text\": \"Tapetează tava cu hârtie de copt și toarnă compoziția.\"}, {\"Id\": \"09cf00c7-f501-47fe-8908-d777a91af293\", \"StepNumber\": 6, \"Text\": \"Coace la 170°C timp de 40-45 de minute, până trece testul cu scobitoarea.\"}, {\"Id\": \"4ff3cd84-021a-4b55-90a5-0d3f66c16a97\", \"StepNumber\": 7, \"Text\": \"Lasă să se răcească 15 minute înainte de a tăia tortul.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "C29385AC-4377-4564-9BA3-BEBD6B03E00B",
@@ -7643,7 +7763,11 @@
     "Instructions": "[{\"Id\": \"da8c3834-7a98-4ac8-a6a0-4a59ef381b61\", \"StepNumber\": 1, \"Text\": \"Amestecă ușor iaurtul grecesc, crema de brânză light, ouăle, sarea, esența de vanilie, zeama de lămâie și îndulcitorul, fără a introduce aer, până la o compoziție perfect fină.\"}, {\"Id\": \"8f00fb06-6ac0-41ff-a571-8e3910df030e\", \"StepNumber\": 2, \"Text\": \"Coace la 175°C timp de 50 de minute, sau în air fryer la 155°C timp de 35 de minute, sau la microunde aproximativ 12 minute la putere medie; centrul trebuie să rămână ușor moale.\"}, {\"Id\": \"8dc49ff8-6350-45ea-b4b2-4aa41aa76cd0\", \"StepNumber\": 3, \"Text\": \"Pentru gem, gătește fructele de pădure cu stevia și amidonul la foc mic până obții un sos ușor.\"}, {\"Id\": \"9bee93fc-f9b4-49cf-9adf-c5bab1fccc3c\", \"StepNumber\": 4, \"Text\": \"Lasă cheesecake-ul la frigider minimum 12 ore, taie-l în 6 porții și servește-l cu gem.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "0226ED41-DCEB-479A-A38C-213538A11FB2",
@@ -7662,7 +7786,11 @@
     "Instructions": "[{\"Id\": \"ab7585f4-38b8-4442-8bb5-65a2e2437d47\", \"StepNumber\": 1, \"Text\": \"Pune murele congelate, bananele congelate, laptele 1,5%, pudra proteică, îndulcitorul după gust și sarea rasă în blender.\"}, {\"Id\": \"96f2c645-96ab-4140-8be1-01add1b17348\", \"StepNumber\": 2, \"Text\": \"Blendează totul până devine foarte cremos, oprind blenderul și amestecând cu spatula dacă este nevoie.\"}, {\"Id\": \"c772e6e5-cb45-48e9-a58b-79900fc98b99\", \"StepNumber\": 3, \"Text\": \"Servește imediat ca înghețată moale sau congelează scurt pentru o textură mai fermă.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "F86090DB-B190-40B4-8583-3CE95DE908DD",
@@ -7681,7 +7809,11 @@
     "Instructions": "[{\"Id\": \"4dbfa328-dc39-4809-ab0c-1409028a4f5c\", \"StepNumber\": 1, \"Text\": \"Se blendează iaurtul, ouăle și bananele până se obține o compoziție fină.\"}, {\"Id\": \"27272172-e034-4c09-bf62-35ae6929e4a5\", \"StepNumber\": 2, \"Text\": \"Se încorporează afinele întregi cu o spatulă.\"}, {\"Id\": \"6edb7d68-92a5-4c9d-bc23-201b66193e51\", \"StepNumber\": 3, \"Text\": \"Se toarnă compoziția în formă și se coace aproximativ 50 de minute la 180°C, sau la air fryer aproximativ 40 de minute la 170°C, sau la microunde 10 minute la putere maximă.\"}, {\"Id\": \"c3a62cd8-bd06-4929-86dc-bc47ee3345a7\", \"StepNumber\": 4, \"Text\": \"Se lasă la răcit înainte de tăiere; dacă este cazul, se scurge sucul de fructe.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "0A8CFD0B-12CF-42E9-8E14-7C59B37FFA8E",
@@ -7700,7 +7832,11 @@
     "Instructions": "[{\"Id\": \"9fc90be2-4322-443d-ae36-5655a8270831\", \"StepNumber\": 1, \"Text\": \"Pune laptele, amidonul de porumb, espresso, sarea și îndulcitorul lichid în cratiță și amestecă cu telul până nu mai există cocoloașe.\"}, {\"Id\": \"6e102005-7b34-4f27-b7ad-c9628482e853\", \"StepNumber\": 2, \"Text\": \"Gătește la foc mic timp de 7-8 minute, amestecând constant, până se obține o cremă groasă.\"}, {\"Id\": \"f4e50155-49cd-4689-8dc2-95ab72e5a6d9\", \"StepNumber\": 3, \"Text\": \"Toarnă compoziția în tavă sau recipient, lasă să se răcească, apoi dă la frigider minimum 4 ore.\"}, {\"Id\": \"52a926cc-5be6-4b5a-a3b7-0b08a8d8e73a\", \"StepNumber\": 4, \"Text\": \"Taie în porții și pudrează cu cacao.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "F78EEEF0-DD1C-47B7-BEA7-749DD117F646",
@@ -7719,7 +7855,11 @@
     "Instructions": "[{\"Id\": \"38525108-3ae5-4e7c-8d52-38594369023b\", \"StepNumber\": 1, \"Text\": \"Preîncălzește cuptorul la 220°C static sau 200°C ventilator.\"}, {\"Id\": \"b14440b1-0963-4869-b6e1-1e940a414304\", \"StepNumber\": 2, \"Text\": \"Pe o tavă cu hârtie de copt, pune puiul, ardeii, ceapa, uleiul, condimentele și sarea, într-un singur strat; coace 18-20 de minute, amestecând o dată.\"}, {\"Id\": \"6a8347a8-a1ed-44f1-a433-ea17e869a204\", \"StepNumber\": 3, \"Text\": \"Adaugă fasolea în ultimele 5 minute.\"}, {\"Id\": \"1859e7c3-d563-4b69-8f3c-7901c2e4ee74\", \"StepNumber\": 4, \"Text\": \"Zdrobește avocado cu zeama de lime, coriandru și sare.\"}, {\"Id\": \"31c6a1a7-de65-4d1d-a147-8a7d5187d6b3\", \"StepNumber\": 5, \"Text\": \"Încălzește lipiile 30 de secunde pe fiecare parte într-o tigaie uscată.\"}, {\"Id\": \"0e267fc3-d7b7-452b-b28c-79993911bb8e\", \"StepNumber\": 6, \"Text\": \"Asamblează: pui, legume, fasole, avocado, iaurt.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "A34B1A45-4085-4E5E-BE5A-88927CF37036",
@@ -7738,7 +7878,11 @@
     "Instructions": "[{\"Id\": \"2ea89f1a-15e9-4c1e-8dac-3852f5be0f7f\", \"StepNumber\": 1, \"Text\": \"Taie cartofii în felii și așază-i în tavă; amestecă-i cu 1 lingură de ulei de măsline și condimente.\"}, {\"Id\": \"88c4dbea-6c55-483a-93b5-a8f1a521adf9\", \"StepNumber\": 2, \"Text\": \"Taie pieptul de pui în bucăți și amestecă-l cu iaurtul grecesc, pasta de roșii, 1 lingură de ulei de măsline și condimente.\"}, {\"Id\": \"4d9189cd-f97e-4164-8f13-d0690f613c31\", \"StepNumber\": 3, \"Text\": \"Așază puiul peste cartofi, apoi adaugă ceapa, ardeiul gras și roșiile cherry.\"}, {\"Id\": \"02693028-f9d7-4cff-bcc0-0e8a2b8dbfdc\", \"StepNumber\": 4, \"Text\": \"Coace la 180°C timp de 45-55 de minute.\"}, {\"Id\": \"86e7cb5a-0e88-4a19-bca2-c84788e7dacc\", \"StepNumber\": 5, \"Text\": \"Opțional, servește cu lipie.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "D8D2B425-0F74-48BA-888D-A6C0D332C9E1",
@@ -7757,7 +7901,11 @@
     "Instructions": "[{\"Id\": \"2d0f7009-ac81-4bae-9095-b8ea0c92088f\", \"StepNumber\": 1, \"Text\": \"Cartofii fierți și scurși se presează în tavă cu fundul unui pahar, inclusiv pe margini; se adaugă sare și piper, se ung cu ulei și se coc 20 min la 180°C.\"}, {\"Id\": \"7782c32b-fe89-4e66-ab9b-820d76984d5d\", \"StepNumber\": 2, \"Text\": \"Puiul tăiat cubulețe se rumenește, se pune peste crustă și se presară cașcavalul.\"}, {\"Id\": \"b26479ea-6f3e-4dc3-abe5-c0aed48a5e96\", \"StepNumber\": 3, \"Text\": \"Ceapa și ciupercile se călesc până se evaporă lichidul, apoi se întind peste.\"}, {\"Id\": \"140de49e-524a-4fd0-a22c-094726ffb6a9\", \"StepNumber\": 4, \"Text\": \"Ouăle se bat cu iaurt, sare și piper și se toarnă peste.\"}, {\"Id\": \"ef2acc6c-3815-463e-91bd-7a81c4e111bc\", \"StepNumber\": 5, \"Text\": \"Se coace încă 35-40 min la 180°C, până devine închegată și rumenă.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "7E7D2236-0E55-4CF6-89BF-0320B6DC1DA4",
@@ -7776,7 +7924,11 @@
     "Instructions": "[{\"Id\": \"bca8211c-1b7b-4533-bd74-c901f8e52505\", \"StepNumber\": 1, \"Text\": \"Taie pieptul de pui astfel încât să poată fi umplut.\"}, {\"Id\": \"02de8e9e-53c5-4fc7-9401-99b0819190de\", \"StepNumber\": 2, \"Text\": \"Pune șunca și cașcavalul în interior și închide bine.\"}, {\"Id\": \"5add904c-4e51-45b0-8880-4f6bced498e8\", \"StepNumber\": 3, \"Text\": \"Bate oul separat; amestecă fulgii de porumb zdrobiți cu condimentele.\"}, {\"Id\": \"502da717-09a2-406f-aef1-0e4e5c2da8f6\", \"StepNumber\": 4, \"Text\": \"Treci fiecare bucată prin ou, apoi prin fulgi.\"}, {\"Id\": \"aa557d66-96b5-49e1-83b7-7b2ee2d6403f\", \"StepNumber\": 5, \"Text\": \"Gătește la 190°C timp de 15-20 min la cuptor sau în air fryer.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "72DF495E-3547-46E0-B94E-D9FFC7C887B7",
@@ -7795,7 +7947,11 @@
     "Instructions": "[{\"Id\": \"5b69eafc-beb1-4023-8c49-cc8df327b397\", \"StepNumber\": 1, \"Text\": \"Ouăle fierte se zdrobesc împreună cu gălbenușurile crude; se adaugă iaurtul, muștarul, zeama de lămâie, sarea și piperul, apoi se mixează cu blender vertical până la o cremă fină și se păstrează la frigider.\"}, {\"Id\": \"cef1e452-3ce0-43ac-8f52-2873d0853409\", \"StepNumber\": 2, \"Text\": \"Carnea se fierbe la foc mic până intră furculița; separat se fierb cartofii în coajă, morcovii și mazărea, apoi se scurg și se răcesc.\"}, {\"Id\": \"eccd5d0f-111f-4bfb-b80d-a1036c97e638\", \"StepNumber\": 3, \"Text\": \"Carnea, cartofii curățați, morcovii și castraveții se taie cubulețe cât bobul de mazăre; se pun în bol cu mazărea, iar maioneza se încorporează treptat, după gust; se lasă 1 oră la frigider.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Salată', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Salată",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "8C561E8D-2225-4A2A-95B9-6F20475B7C4E",
@@ -7814,7 +7970,11 @@
     "Instructions": "[{\"Id\": \"93126d19-79fc-43ee-829e-f9d8b84d98cc\", \"StepNumber\": 1, \"Text\": \"Amestecă toate ingredientele într-un bol.\"}, {\"Id\": \"0e3579f8-5821-4c82-a768-a269245a32fb\", \"StepNumber\": 2, \"Text\": \"Servește salata pe pâine prăjită, crackers, lipii sau cartofi copți în coajă.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Salată', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Salată",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "6D6FECB2-7F8D-413D-85F5-E6BD234C673F",
@@ -7833,7 +7993,11 @@
     "Instructions": "[{\"Id\": \"19212d00-4798-4150-9d63-bcf84edfa91b\", \"StepNumber\": 1, \"Text\": \"Blendează zucchini, ouăle, ovăzul și sarea.\"}, {\"Id\": \"7bb41c43-4cb3-4fee-9741-571234ce1f1e\", \"StepNumber\": 2, \"Text\": \"Coace compoziția în tigaie antiaderentă, la foc mediu, 2-3 minute pe fiecare parte.\"}, {\"Id\": \"cc47e203-208f-4255-ac7b-d77a49fe4f32\", \"StepNumber\": 3, \"Text\": \"Sugestii de umplere: cremă de brânză cu somon; pui cu legume; dulce cu iaurt și fructe.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Panificație', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Panificație",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "4B4C408B-75BA-4E0F-865E-3518ECDFE56F",
@@ -7852,7 +8016,11 @@
     "Instructions": "[{\"Id\": \"6f0acd32-47c3-4883-90b2-b263534c29b0\", \"StepNumber\": 1, \"Text\": \"Drojdia împreună cu zahărul și puțină apă călduță se lasă 5-10 minute până face spumă.\"}, {\"Id\": \"bad6dc78-2337-49ec-97e2-cb2293d7f7e6\", \"StepNumber\": 2, \"Text\": \"Se amestecă făina cu sarea, iaurtul și drojdia activată (opțional ou și ulei), apoi se frământă 5-7 minute.\"}, {\"Id\": \"e90d591f-0309-4c27-a7a7-298a53fda88b\", \"StepNumber\": 3, \"Text\": \"Aluatul se lasă la dospit, acoperit, 60-90 minute.\"}, {\"Id\": \"0a924d82-e062-4e70-91bf-b85122486a37\", \"StepNumber\": 4, \"Text\": \"Pentru umplutură se zdrobește telemeaua și se amestecă cu crema de brânză, mărarul și piperul.\"}, {\"Id\": \"9b86d24e-6a75-4564-acd7-02076bb5a39f\", \"StepNumber\": 5, \"Text\": \"Aluatul se împarte în 10 bile, se întind, se pune umplutură în mijloc, se închid și se aplatizează ușor.\"}, {\"Id\": \"4f414b12-9834-4194-8691-d95c85a70be1\", \"StepNumber\": 6, \"Text\": \"Se coc la cuptor la 180°C timp de 20-25 minute, unse cu ou, sau se prăjesc în tigaie antiaderentă la foc mic-mediu, 4-5 minute pe fiecare parte.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Panificație', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Panificație",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "64386081-DB30-48F7-B27D-51A577E3C5CC",
@@ -7871,7 +8039,11 @@
     "Instructions": "[{\"Id\": \"544850d4-ca40-48bc-8159-c0889bf68887\", \"StepNumber\": 1, \"Text\": \"Preîncălzește cuptorul la 190°C.\"}, {\"Id\": \"d7d7b91c-a581-48e4-9435-2f0088022214\", \"StepNumber\": 2, \"Text\": \"Taie puiul, ceapa și ardeii.\"}, {\"Id\": \"1d304b4c-4437-4d64-99bb-95b04dc98276\", \"StepNumber\": 3, \"Text\": \"Pune toate ingredientele în tavă mare, mai puțin parmezanul; clătește conserva cu ~100 ml apă și adaugă apa; amestecă.\"}, {\"Id\": \"a81d3c43-6ab5-43b2-9299-d559177dcae9\", \"StepNumber\": 4, \"Text\": \"Presară parmezanul deasupra.\"}, {\"Id\": \"cd79a3d5-78e8-41f4-b525-b36c58dd5da1\", \"StepNumber\": 5, \"Text\": \"Acoperă cu folie și coace ~45 min, apoi fără folie 5-10 min pentru gratinare.\"}, {\"Id\": \"9127945b-f183-4c8e-a086-957307525dd8\", \"StepNumber\": 6, \"Text\": \"Lasă să se odihnească 5 min.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "D8F3AD2A-AE95-4118-AB82-4859EAF29217",
@@ -7890,7 +8062,11 @@
     "Instructions": "[{\"Id\": \"7d84075f-58d6-4197-bb6d-204eeaca4c51\", \"StepNumber\": 1, \"Text\": \"Preîncălzește cuptorul la 180°C și pregătește o tavă tapetată.\"}, {\"Id\": \"40c39ea0-4aa2-450f-bdda-1ba764028989\", \"StepNumber\": 2, \"Text\": \"Zdrobește brânza, apoi amestecă oul, eritritolul, vanilia, coaja de lămâie și sarea.\"}, {\"Id\": \"92eb94cb-b015-45ca-bc44-762398a3d890\", \"StepNumber\": 3, \"Text\": \"Adaugă făina și praful de copt și omogenizează până obții un aluat moale.\"}, {\"Id\": \"c200cf50-d583-4433-94ca-3ce5a080fd55\", \"StepNumber\": 4, \"Text\": \"Lasă aluatul la repaus 10 minute.\"}, {\"Id\": \"bada09f5-c1df-49c3-96d1-0a65f6509a8c\", \"StepNumber\": 5, \"Text\": \"Cu mâinile umede formează 4 bile aplatizate ușor și fă o gaură mică în fiecare.\"}, {\"Id\": \"c0332f4f-a27f-439b-99e4-f7964a91109e\", \"StepNumber\": 6, \"Text\": \"Coace 20-25 minute, până devin aurii și fermi.\"}, {\"Id\": \"dbc4a5ca-5430-4139-ab26-efa245ead4bf\", \"StepNumber\": 7, \"Text\": \"Lasă să se răcească 5-10 minute, apoi servește cu iaurt grecesc și gem.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "B8D07201-E229-4849-9D42-B6CFA0FA95CF",
@@ -7909,7 +8085,11 @@
     "Instructions": "[{\"Id\": \"372cc15e-5076-44ad-a0b3-1f614f44fe39\", \"StepNumber\": 1, \"Text\": \"Carnea de porc se taie cubulețe și se rumenește în ulei, în 2 tranșe, câte 1-2 minute; apoi se scoate din oală.\"}, {\"Id\": \"67c3723f-46b2-4820-aa14-e6a92556f50e\", \"StepNumber\": 2, \"Text\": \"În aceeași oală se călește ceapa tocată fin 6-8 minute, deglazând cu 1 lingură de apă.\"}, {\"Id\": \"29e5cc06-68c7-4b06-ba9f-67c918e008b3\", \"StepNumber\": 3, \"Text\": \"Se adaugă usturoiul și cimbrul și se lasă 20 de secunde; se oprește focul, se pune boiaua, apoi passata și se reduce 4-5 minute.\"}, {\"Id\": \"2633e49e-2ab1-4edb-a4bd-82d7c5ab7563\", \"StepNumber\": 4, \"Text\": \"Se adaugă fasolea și apa fierbinte și se fierbe descoperit 10 minute, zdrobind unele boabe de peretele oalei pentru legare.\"}, {\"Id\": \"92a87cba-80d3-45f2-aab2-31f43ad8d8ad\", \"StepNumber\": 5, \"Text\": \"Carnea se pune înapoi cu sucurile, se dă în clocot și se condimentează cu piper și pătrunjel.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Fel Principal', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Fel Principal",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "ED238464-A3E9-4EE4-A371-9CC0C575AB81",
@@ -7928,7 +8108,11 @@
     "Instructions": "[{\"Id\": \"1f9063f0-da71-46be-9968-65f5c6b98837\", \"StepNumber\": 1, \"Text\": \"Drojdia se activează în 3-4 linguri lapte cald și 1 lingură făină albă, 10-15 min.\"}, {\"Id\": \"372c8e36-4567-47a1-b147-cb587229bcb2\", \"StepNumber\": 2, \"Text\": \"Se rezervă 30 ml lapte; oul și gălbenușurile pentru aluat se bat cu eritritol, coaja de portocală și restul de lapte.\"}, {\"Id\": \"0aee700e-1f43-4dee-b0d1-826d75e2b52b\", \"StepNumber\": 3, \"Text\": \"Se amestecă făinurile, sarea și laptele praf; se adaugă drojdia activată și amestecul de ou, apoi se frământă 10-15 min.\"}, {\"Id\": \"3ac09a7e-7cc0-4e2e-b08a-e0c64cc6445f\", \"StepNumber\": 4, \"Text\": \"Untul se încorporează treptat și se frământă încă 8-10 min; aluatul dospește 1-2 ore la cald.\"}, {\"Id\": \"8553c41b-2ac8-4dd5-83bf-fb027b7bd3b5\", \"StepNumber\": 5, \"Text\": \"Curmalele se înmoaie 10 min în lapte cald, se blend cu laptele și cacaoa, iar nucile se amestecă.\"}, {\"Id\": \"9f0162c3-1049-47c2-a6a4-ddf85ed2d2ef\", \"StepNumber\": 6, \"Text\": \"Aluatul se întinde dreptunghi, se întinde umplutura lăsând margine, se rulează și se pune în formă de chec tapetată cu îmbinarea în jos; se lasă la dospit 30-45 min.\"}, {\"Id\": \"0a6c9d54-4956-45a0-ae7c-bd405333f08d\", \"StepNumber\": 7, \"Text\": \"Se unge cu gălbenuș și lapte; se coace 40-45 min la 175°C; se răcește bine înainte de feliere.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Panificație', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Panificație",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "5205BE7F-9452-4B6D-B5BF-F82197F1132E",
@@ -7947,7 +8131,11 @@
     "Instructions": "[{\"Id\": \"05e6202a-cdae-4e98-a546-c5b72a62ab64\", \"StepNumber\": 1, \"Text\": \"Dovleacul se taie în jumătate, se scot semințele și se coace cu tăietura în jos pe hârtie de copt, 60–90 min la 190°C; se lasă să se răcească, se scurge dacă este apos și se cântărește 400 g.\"}, {\"Id\": \"b68dfbb9-32c1-448a-b1fd-32b546d64eec\", \"StepNumber\": 2, \"Text\": \"Ouăle se bat cu mierea, opțional, 2–3 min până devin spumoase; se încorporează dovleacul zdrobit, apoi ovăzul amestecat cu praful de copt și sarea; se lasă la repaus 5 min.\"}, {\"Id\": \"24fab29a-8481-486f-a752-8038fc935541\", \"StepNumber\": 3, \"Text\": \"Opțional, se poate adăuga scorțișoară sau vanilie.\"}, {\"Id\": \"b677082c-48a8-4a3a-ad51-348c496b018c\", \"StepNumber\": 4, \"Text\": \"Jumătate din afine se pune în compoziție, iar restul deasupra; se toarnă în tava rotundă de 20 cm tapetată și se coace 35–45 min la 175°C până când centrul nu mai tremură.\"}, {\"Id\": \"c39f1731-c534-4755-b950-17817a8bf590\", \"StepNumber\": 5, \"Text\": \"Se lasă să se răcească înainte de tăiere.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "09A8C672-C02D-4B15-AABF-1D4B90CF5E10",
@@ -7966,7 +8154,11 @@
     "Instructions": "[{\"Id\": \"4f3ea8a4-f7d2-49d8-91fb-7d3d34ce7aaf\", \"StepNumber\": 1, \"Text\": \"Curăță kaki și blendează-le împreună cu cacaua până obții o cremă fină.\"}, {\"Id\": \"e817ac04-4f66-4e87-92cb-ea47aa82611c\", \"StepNumber\": 2, \"Text\": \"Toarnă crema în recipient și lasă la frigider minimum 2 ore.\"}, {\"Id\": \"31a2435e-a797-48bc-8f7d-eae77de68957\", \"StepNumber\": 3, \"Text\": \"Taie budinca în 9 bucăți și pudrează cu cacao.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   },
   {
     "Id": "5599294F-4638-478A-88AF-DAD8E8EEDEB5",
@@ -7985,6 +8177,10 @@
     "Instructions": "[{\"Id\": \"b71f5f1b-3266-440a-8a03-526924ed8ba3\", \"StepNumber\": 1, \"Text\": \"Blendează fin toate ingredientele.\"}, {\"Id\": \"8e321de1-fcba-43f3-8b31-430d8a03eaa0\", \"StepNumber\": 2, \"Text\": \"Lasă la frigider minimum 1–2 ore.\"}]",
     "ExportedAt": "2026-12-23 05:57:28.0000000",
     "LastModified": "2026-12-23 05:57:28.0000000",
-    "Categories": "['Desert', 'BogdanT', 'Sănătos / Proteic']"
+    "Categories": [
+      "Desert",
+      "BogdanT",
+      "Sănătos / Proteic"
+    ]
   }
 ]
