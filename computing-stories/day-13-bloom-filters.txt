@@ -1,0 +1,27 @@
+Day thirteen. Bloom filters.
+
+Back in nineteen seventy, Burton Bloom, who was at the Computer Usage Company in Massachusetts, picked a typesetting problem to make a point about memory. The problem was automatic hyphenation, deciding where a word may break across lines.
+
+So, suppose simple rules hyphenate ninety per cent of English words correctly, and the other ten per cent need a dictionary. In a vocabulary of five hundred thousand words, that's fifty thousand exceptions. Too many for the fast core memory of the machine, so the dictionary sits on disk. For every word, the program first asks, is this one of the exceptions? If not, apply the rules. If so, go to the disk.
+
+Now, most words aren't exceptions, so most of those disk accesses would only confirm they didn't need to happen. What Bloom wanted was a small structure in core memory that could reject ordinary words quickly, even if it occasionally sent one to the disk unnecessarily. That waste was acceptable. Missing a real exception wasn't.
+
+His starting point was close to Day eight's hash tables. Store the fifty thousand exceptions in core memory. It works, but it stores the words themselves. At Bloom's estimate of at least nineteen bits per word, and with room left empty so probing stayed short, the table came to about two million bits. That was a lot in nineteen seventy.
+
+So he tried storing less, just a short code derived from the word. The table shrinks, but two words can share a code, and an ordinary word may get mistaken for an exception. Bloom called that an allowable error, because the mistake only costs a needless trip to the disk, where the dictionary settles it. And the error runs one way only. An exception is never reported as ordinary, because its code is certainly there.
+
+Then he removed the table altogether. This was his Method Two, the structure that now carries his name. Take an array of m bits, all set to zero. To insert an item, run it through k different hash functions, functions that turn the item into k positions in the array, spread out as if at random, and set those k bits to one. To test an item, compute the same k positions. If any of them is zero, the item was definitely never inserted, because if it had been, that bit would have been set. If all k are one, the item is probably present, though other items may have set those bits.
+
+A definitely not is certain. A probably yes is not, but you can work out its probability. After n insertions, a given bit has had k times n chances to be set, so the fraction of bits still zero is roughly e to the power of minus k n over m, where e is the base of natural logarithms. A non-member gets falsely accepted only if all k of its bits happen to be one, which gives a false positive probability of about one minus e to the power of minus k n over m, all raised to the power of k.
+
+Choosing k is a trade off. More hash functions means more bits that a non-member must find set, but it also fills the array faster. The balance comes when about half the bits are one, at k equal to m over n times the natural log of two. There, the false positive rate is roughly zero point six one eight five raised to the power of m over n, so it depends mainly on how many bits you spend per item. Ten bits per item, with k at seven, gives about point eight per cent false positives. Sixteen bits gives about zero point zero four six per cent.
+
+For one hundred million items, ten bits each comes to one hundred and twenty-five megabytes. A sixty-four-bit hash of each item, with no overhead, is eight hundred megabytes. In exchange, about eight in a thousand queries for absent items come back probably yes and have to be checked for real. But if most queries are for absent items, and that check means a disk read or a network call, the other ninety-nine point two per cent never happen.
+
+At an allowable error rate of one in sixteen, Method Two needed under three hundred thousand bits for the fifty thousand exceptions, against the conventional table's two million. Of the five hundred thousand words, about seventy-eight thousand would reach the disk, the true exceptions plus roughly one sixteenth of the rest, so about eighty-four per cent of the disk accesses disappeared. It only had to be wrong in the cheap direction, and only rarely.
+
+The costs show up elsewhere. You can't delete an item, because clearing its k bits might clear bits that other items rely on, and that would let a present item be reported absent, the one error the design promises never to make. Counting variants use a small counter per bit, so a deletion decrements rather than clears, at several times the space. You can't list the set or count it exactly, and if you insert far beyond the planned n, the array fills up and false positives climb steeply. It's a gatekeeper in front of a slower source of truth, not a replacement for one.
+
+And that's where it turns up. Storage engines like Cassandra and RocksDB keep Bloom filters for their on-disk files, so a lookup for an absent key usually stops in memory. Crawlers and caches use them to avoid fetching the same thing twice. Each case is Bloom's hyphenation program with different nouns, a large set, a slow authoritative check, mostly negative answers. The dictionary still lives on the disk. What's changed is how often anybody has to go and look.
+
+Question to carry through the day. Where in a system you use is definitely not, probably yes enough, because the expensive check only has to run on the probably?
