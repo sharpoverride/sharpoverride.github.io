@@ -136,9 +136,13 @@
     html { scroll-behavior:auto; }
   }
 
-  .watch { background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .watch:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+  .watch, .playit { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .watch:hover, .playit:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
     background: color-mix(in srgb, var(--hue) 7%, transparent); transform: translateY(-1px); }
+  .vizpanel { --amber:#b97a12; --green:#2e6b34; --red:#b3261e; --blue:#405a7a; }
+  @media (prefers-color-scheme: dark) {
+    .vizpanel { --amber:#e0aa4e; --green:#7fc98a; --red:#ff9d94; --blue:#9db8d9; }
+  }
   .vizpanel { display:grid; grid-template-rows: 0fr; opacity:0; visibility:hidden;
     transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .3s ease, visibility 0s linear .45s; }
   .vizpanel.open { grid-template-rows: 1fr; opacity:1; visibility:visible;
@@ -161,6 +165,7 @@
   .viz-stage th, .viz-stage td { border:1px solid var(--line); padding:.45rem .65rem; text-align:center; min-width:3.2rem; }
   .viz-stage td.hl { background:#fdeec9; outline:2px solid var(--amber); font-weight:700; color:#4a3205; }
   .viz-stage td.good { background:#e2f0e2; color:var(--green); font-weight:700; }
+  .viz-stage td.bad { background:#fbe3e0; color:var(--red); font-weight:700; }
   .viz-stage td.dim { opacity:.35; }
   .viz-boards { display:flex; gap:.65rem; justify-content:center; flex-wrap:wrap; margin-top:.7rem; }
   .viz-board { border:1px solid var(--line); border-radius:12px; padding:.65rem .9rem; min-width:8rem;
@@ -175,6 +180,23 @@
     background:var(--card); text-align:center; }
   .viz-cands .win { background:#e2f0e2; color:var(--green); font-weight:700; }
   .viz-cands .lose { opacity:.45; }
+  .viz-cands .haz { background:#fbe3e0; color:var(--red); }
+  .viz-cands .on { background:#fdeec9; outline:2px solid var(--amber); color:#4a3205; font-weight:700; }
+  .viz-lanes { display:grid; grid-template-columns:7rem 1fr; gap:.5rem; align-items:center; margin:.55rem 0; }
+  .viz-lane { display:flex; gap:.4rem; flex-wrap:wrap; }
+  .viz-chip { border:1px solid var(--line); border-radius:8px; padding:.38rem .6rem; background:var(--card); font-size:.92rem; }
+  .viz-chip.on { background:#fdeec9; outline:2px solid var(--amber); color:#4a3205; font-weight:700; }
+  .viz-chip.done { opacity:.55; }
+  .viz-chip.hazard { background:#fbe3e0; color:var(--red); }
+  .viz-chip.wait { background:#e4e9f2; color:#405a7a; }
+  .viz-chip.good { background:#e2f0e2; color:var(--green); }
+  .viz-nodes { text-align:center; font-size:1.08rem; line-height:2.1; margin:.7rem 0; }
+  .viz-node { display:inline-block; border:2px solid var(--ink); border-radius:50%;
+    min-width:2.75rem; height:2.75rem; line-height:2.6rem; padding:0 .3rem;
+    background:var(--card); text-align:center; }
+  .viz-node.on { outline:3px solid var(--amber); background:#fdeec9; color:#4a3205; }
+  .viz-node.good { outline:3px solid var(--green); background:#e2f0e2; color:#1e4622; }
+  .viz-node.bad { outline:3px solid var(--red); background:#fbe3e0; color:#6e1610; }
   .viz-formula { text-align:center; font-size:1.28rem; margin:1.1rem 0; }
   .viz-cycle { text-align:center; font-size:1.08rem; line-height:1.9; margin-top:.7rem; }
   .viz-smallnote { color:var(--muted); font-size:.92rem; text-align:center; }
@@ -183,10 +205,33 @@
     .viz-stage th, .viz-stage td { padding:.32rem .38rem; min-width:2.5rem; font-size:.92rem; }
     .viz-board { min-width:6.2rem; padding:.5rem .55rem; }
     .viz-formula { font-size:1.05rem; }
+    .viz-lanes { grid-template-columns:4.8rem 1fr; }
+    .viz-nodes { font-size:1rem; }
+    .viz-node { min-width:2.4rem; height:2.4rem; line-height:2.25rem; }
   }
 
-  .vizpanel { --amber:#b97a12; --green:#2e6b34; --red:#b3261e; }
-  @media (prefers-color-scheme: dark) { .vizpanel { --amber:#e0aa4e; --green:#7fc98a; --red:#ff9d94; } }
+  .g-score { margin-left:auto; border:1px solid var(--line); border-radius:999px;
+    padding:.3rem .8rem; color:var(--muted); font-size:.88rem; font-family: system-ui, sans-serif; }
+  .g-feedback { min-height:2.6em; margin:.7rem .1rem; font-size:1.02rem; line-height:1.55; max-width:42rem; }
+  .g-good { color:var(--green); font-weight:700; }
+  .g-bad { color:var(--red); font-weight:700; }
+  .viz-btn.sel { background:#fdeec9; outline:2px solid var(--amber); color:#4a3205; font-weight:700; }
+  .viz-btn:disabled { opacity:.4; cursor:default; }
+  .g-nodes { display:flex; gap:.5rem; flex-wrap:wrap; justify-content:center; margin:.7rem 0; }
+  .g-node { border:1px solid var(--line); border-radius:12px; padding:.65rem .9rem;
+    background:var(--card); color:var(--ink); text-align:center; min-width:5.4rem; font-size:1rem; }
+  .g-node:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+    background: color-mix(in srgb, var(--hue) 7%, transparent); }
+  .g-node.sel { background:#fdeec9; outline:2px solid var(--amber); color:#4a3205; }
+  .g-node.merged { background: color-mix(in srgb, var(--hue) 9%, var(--card)); }
+  .g-q { margin-top:1rem; }
+  .g-q p { margin:.4rem 0; line-height:1.55; max-width:42rem; }
+  .g-note { color:var(--muted); font-size:.94rem; line-height:1.6; max-width:42rem;
+    border-top:1px solid var(--line); padding-top:.7rem; margin-top:1rem; }
+  @media (max-width: 640px) {
+    .g-node { min-width:4.6rem; padding:.55rem .6rem; }
+  }
+
   .v2-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; }
   .v2-col { border:1.5px solid var(--line); border-radius:12px; padding:.65rem .5rem;
     text-align:center; background:var(--card);
@@ -249,6 +294,29 @@
     .v2-shape { display:none; }
     .viz-stage table.v2-table th, .viz-stage table.v2-table td { padding:.32rem .38rem; }
   }
+
+  .v2o-diagram { display:flex; flex-wrap:wrap; gap:.5rem; align-items:flex-end;
+    justify-content:center; padding:.6rem 0; }
+  .v2o-node { border:2px solid var(--line); border-radius:10px; padding:.5rem .65rem;
+    text-align:center; min-width:4.2rem; background:var(--card); font-size:.86rem; line-height:1.45; }
+  .v2o-node.amber { border-color:var(--amber); }
+  .v2o-node.red { border-color:var(--red); color:var(--red); }
+  .v2o-node.green { border-color:var(--green); }
+  .v2o-node.grey { opacity:.45; }
+  .v2o-barwrap { text-align:center; font-size:.7rem; color:var(--muted);
+    font-family:system-ui, sans-serif; }
+  .v2o-bar { width:26px; background:var(--amber); border-radius:4px 4px 0 0;
+    margin:0 auto; transition:height .4s, background .4s; }
+  .v2o-bar.hazard { background:var(--red); }
+  .v2o-arrow { align-self:center; color:var(--muted); }
+  .v2o-register { flex-basis:100%; font-size:1.35rem; font-weight:700; text-align:center; padding:.5rem; }
+  .v2o-register.red { color:var(--red); }
+  .v2o-register.green { color:var(--green); }
+  .v2o-flag { color:var(--red); font-weight:700; }
+  @media (max-width: 640px) {
+    .v2o-node { min-width:3.6rem; padding:.45rem .5rem; }
+    .v2o-bar { width:20px; }
+  }
 </style>
 </head>
 <body>
@@ -256,7 +324,7 @@
   <p class="kicker">One idea a day</p>
   <h1>Computing Stories</h1>
   <p class="lede">Computer science, told through the people behind it: where each idea came from, what problem forced it into existence, and where it quietly runs today. Listen in order, or read along.</p>
-  <div class="stats"><span>18 stories</span><span>≈ 126 minutes of audio</span><span>English readings</span><span>Video for Days 1–16</span><span>New story every day</span></div>
+  <div class="stats"><span>19 stories</span><span>≈ 133 minutes of audio</span><span>English readings</span><span>Video for Days 1–16</span><span>New story every day</span></div>
 </header>
 <main>
 
@@ -653,7 +721,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
-          <button class="copy" type="button" aria-live="polite">Copy text</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="playit" type="button" aria-expanded="false">Play it</button>
 <a class="dl video" href="day-12-huffman-coding.mp4" target="_blank" rel="noopener">Video</a>
           <a class="dl" href="day-12-huffman-coding.mp3" download>MP3</a>
         </div>
@@ -672,6 +740,27 @@
 <p>Huffman coding still ships in plenty of places where a fast, simple, good-enough code is what you want. DEFLATE, the algorithm inside ZIP, gzip, and PNG, first replaces repeated strings with back-references, and then Huffman-codes the result. Two practical adjustments matter there. The first is canonical codes: the file stores only the codeword lengths, and both sides rebuild the same codewords from those lengths by an agreed rule, so the tree itself never has to travel. The second is that DEFLATE caps codeword lengths at fifteen bits. On skewed frequencies an unrestricted tree can produce very long codewords, and decoders would rather not buffer those. Finding the best code under a length cap takes a different algorithm, called package-merge, because just truncating Huffman&#x27;s tree would break the Kraft budget.</p>
 <p>Huffman went on to a long career, mostly in other areas, and in nineteen ninety-nine, the year he died, he received the IEEE Hamming Medal. The same Hamming whose error-correcting codes were yesterday&#x27;s story. It&#x27;s a small field, and the coincidences pile up. The term paper itself settled the question Fano had set. Among codes that spend whole bits per symbol, merging the two rarest, again and again, isn&#x27;t a heuristic. It&#x27;s the optimum.</p>
 <p>Question to carry today. Huffman is provably optimal, and still wasteful on skewed data. So when a system you use claims to be optimal, what is the class of solutions it&#x27;s optimal within, and who chose that class?</p>
+        </div></div>
+        <div class="vizpanel" id="game12Panel"><div class="vizpanel-inner">
+          <p class="viz-note">Merge like Huffman. Six symbols with probabilities A .40, B .20,
+          C .15, D .12, E .08, F .05. A fixed code needs 3 bits each. Predict: can a
+          prefix-free code average under 2.4 bits? Build the tree yourself:
+          <b>select two nodes to merge</b>, repeat until one node remains. Merged nodes
+          count as one symbol with summed probability.</p>
+          <div class="viz-stage"><div class="g-nodes" id="g12Nodes"></div>
+          <p class="viz-smallnote" id="g12Depths"></p></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g12="reset">Reset</button>
+            <span class="g-score" id="g12Score">Score 0</span>
+          </div>
+          <div class="g-feedback" id="g12Fb" aria-live="polite">Which two should become siblings first? Choose before reading any hint — the game will tell you what your choice costs.</div>
+          <div class="g-q"><p><b>Transfer:</b> one symbol has probability .99, the other .01. Best per-symbol Huffman average?</p>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g12-transfer="0">About 0.08 bits, near entropy</button>
+            <button class="viz-btn" type="button" data-g12-transfer="1">1 bit — lengths are whole numbers</button>
+            <button class="viz-btn" type="button" data-g12-transfer="0">2 bits</button>
+          </div></div>
+          <p class="g-note"><b>Where the model breaks:</b> codeword lengths must be integers, so on skewed sources Huffman sits above entropy (here 2.33 vs 2.278 bits). Arithmetic coding, which spends fractional bits across a message, closes that gap.</p>
         </div></div>
       </div>
     </article>
@@ -722,7 +811,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
-          <button class="copy" type="button" aria-live="polite">Copy text</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button>
 <a class="dl video" href="day-14-consensus-and-raft.mp4" target="_blank" rel="noopener">Video</a>
           <a class="dl" href="day-14-consensus-and-raft.mp3" download>MP3</a>
         </div>
@@ -740,6 +829,35 @@
 <p>There&#x27;s one more subtlety, the kind Ongaro and Ousterhout worked to make visible rather than bury. A new leader can&#x27;t declare an entry from a previous term committed just because a majority now holds it; an old leader from a still earlier term might yet overwrite it in some interleavings. Instead, the leader commits an entry from its own term, and everything before it becomes committed as a consequence. It&#x27;s a small rule. But leave it out, and you&#x27;ve got a real way to lose data that a client was told was safe.</p>
 <p>And they tested whether the understandability goal had been met, rather than assuming it. Forty-three students at Stanford and Berkeley learned both Paxos and Raft, and answered questions on each. Thirty-three of them scored higher on Raft, with mean scores of twenty-five point seven against twenty point eight, out of sixty. That&#x27;s the note the work ends on. The protocol&#x27;s guarantees match Paxos, but the argument for why it&#x27;s correct fits in a person&#x27;s head — which matters when that person is the one debugging it at three a.m.</p>
 <p>Question to carry through the day. Where else in the systems you use is a majority doing the real work, and what would break if the overlap between two majorities could be empty?</p>
+        </div></div>
+        <div class="vizpanel" id="viz14Panel"><div class="vizpanel-inner">
+          <p class="viz-note">One diagram the whole way through. Drag the cluster size, make your predictions before the reveals, and the numbers in the sentence below the diagram follow you. Beat timestamps are approximate; touching anything pauses audio sync, and sync pauses at a prediction until you answer or skip.</p>
+          <div class="viz-stage v2-stage">
+            <div class="v2o-diagram" id="v14Diagram"></div>
+            <p class="v2-reactive" id="v14Reactive"></p>
+            <div class="viz-controls v2-sliderrow">
+              <label for="v14Cluster">Cluster: <b id="v14ClusterCount">5</b> machines</label>
+              <input type="range" id="v14Cluster" min="3" max="7" step="1" value="5" aria-label="Cluster size, 3 to 7 machines">
+            </div>
+            <p class="viz-smallnote">The slider runs 3–7, the range the story's arithmetic covers.
+            Failures tolerated stays masked until you have recorded the first prediction.</p>
+          </div>
+          <p class="viz-progress v2-beatlabel" id="v14BeatLabel"></p>
+          <p class="viz-beat v2-beattext" id="v14BeatText"></p>
+          <div class="v2-predict" id="v14PredictBox">
+            <p id="v14PredictQ"></p>
+            <div class="viz-controls">
+              <input type="number" step="any" id="v14PredictInput" aria-label="Your prediction">
+              <button class="viz-btn v2-primary" type="button" id="v14PredictBtn">Record prediction</button>
+              <button class="viz-btn" type="button" id="v14SkipBtn">Skip prediction</button>
+            </div>
+          </div>
+          <div class="v2-feedback" id="v14Feedback" aria-live="polite"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="v14Prev">← Prev</button>
+            <button class="viz-btn" type="button" id="v14Sync">Sync to audio</button>
+            <button class="viz-btn v2-primary" type="button" id="v14Next">Next →</button>
+          </div>
         </div></div>
       </div>
     </article>
@@ -818,7 +936,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
-          <button class="copy" type="button" aria-live="polite">Copy text</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button>
 
           <a class="dl" href="day-17-backpropagation.mp3" download>MP3</a>
         </div>
@@ -835,6 +953,36 @@
 <p>Rumelhart&#x27;s group wanted hidden units that would discover their own features. The obstacle was not the forward direction. It was sending one number, the error, back through a million weights without paying for each weight separately. Merging the contributions node by node is what made that affordable.</p>
 <p>Question to carry through the day. Backpropagation suits many inputs and one output. If a function took three inputs and produced a million outputs, which direction would you differentiate in, and what would each pass cost you?</p>
         </div></div>
+        <div class="vizpanel" id="viz17Panel"><div class="vizpanel-inner">
+          <p class="viz-note">One diagram the whole way through. Drag the depth, make your predictions before the reveals, and the numbers in the sentence below the diagram follow you. Beat timestamps are approximate; touching anything pauses audio sync, and sync pauses at a prediction until you answer or skip.</p>
+          <div class="viz-stage v2-stage">
+            <div class="v2o-diagram" id="v17Diagram"></div>
+            <p class="v2-reactive" id="v17Reactive"></p>
+            <div class="viz-controls v2-sliderrow">
+              <label for="v17Depth">Depth: <b id="v17DepthCount">10</b> layers</label>
+              <input type="range" id="v17Depth" min="1" max="30" step="1" value="10" aria-label="Depth in layers, 1 to 30">
+            </div>
+            <p class="viz-smallnote">The slider stops at 30 layers: the story's worked case is 10,
+            and (¼)³⁰ is already below 10⁻¹⁸. The derivative factor isn't shown
+            until you've recorded the depth prediction.</p>
+          </div>
+          <p class="viz-progress v2-beatlabel" id="v17BeatLabel"></p>
+          <p class="viz-beat v2-beattext" id="v17BeatText"></p>
+          <div class="v2-predict" id="v17PredictBox">
+            <p id="v17PredictQ"></p>
+            <div class="viz-controls">
+              <input type="number" step="any" id="v17PredictInput" aria-label="Your prediction">
+              <button class="viz-btn v2-primary" type="button" id="v17PredictBtn">Record prediction</button>
+              <button class="viz-btn" type="button" id="v17SkipBtn">Skip prediction</button>
+            </div>
+          </div>
+          <div class="v2-feedback" id="v17Feedback" aria-live="polite"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="v17Prev">← Prev</button>
+            <button class="viz-btn" type="button" id="v17Sync">Sync to audio</button>
+            <button class="viz-btn v2-primary" type="button" id="v17Next">Next →</button>
+          </div>
+        </div></div>
       </div>
     </article>
     <article class="card" data-day="18" data-title="Dynamic programming" data-src="day-18-dynamic-programming.mp3" style="--hue:#2f6d5a">
@@ -850,7 +998,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
-          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button><button class="playit" type="button" aria-expanded="false">Play it</button>
 
           <a class="dl" href="day-18-dynamic-programming.mp3" download>MP3</a>
         </div>
@@ -900,7 +1048,7 @@
             </div>
             <p class="viz-smallnote">The slider stops at 4 because those are the returns the story gives:
             A 0, 3, 5, 6, 7 · B 0, 1, 2, 9, 10 · C 0, 4, 5, 6, 6.
-            Totals stay masked until you have made both predictions.</p>
+            Totals aren't shown until you've predicted both.</p>
           </div>
           <p class="viz-progress v2-beatlabel" id="v2BeatLabel"></p>
           <p class="viz-beat v2-beattext" id="v2BeatText"></p>
@@ -918,6 +1066,118 @@
             <button class="viz-btn" type="button" id="v2SyncBtn">Sync to audio</button>
             <button class="viz-btn v2-primary" type="button" id="v2NextBtn">Next →</button>
           </div>
+        </div></div>
+        <div class="vizpanel" id="game18Panel"><div class="vizpanel-inner">
+          <p class="viz-note">Beat the greedy manager. You have <b>4 crews</b> to split
+          among three projects. Returns depend on crews assigned:</p>
+          <div class="viz-stage"><div class="viz-boards" id="g18Boards"></div>
+          <p class="viz-smallnote" id="g18Left"></p></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g18="check">Check my allocation</button>
+            <button class="viz-btn" type="button" data-g18="greedy">Watch the greedy manager</button>
+            <button class="viz-btn" type="button" data-g18="reset">Reset</button>
+            <span class="g-score" id="g18Score">Score 0</span>
+          </div>
+          <div class="g-feedback" id="g18Fb" aria-live="polite">Predict first: what is the best total you can reach? Allocate all 4 crews, then check. Notice project B before you decide.</div>
+          <div id="g18Dp"></div>
+          <div class="g-q"><p><b>Transfer:</b> B's jump at 3 crews only happens if A also got a crew (shared power). What must change?</p>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g18-transfer="0">Nothing, crews left is enough</button>
+            <button class="viz-btn" type="button" data-g18-transfer="1">The state must also record whether A was funded</button>
+            <button class="viz-btn" type="button" data-g18-transfer="0">Use greedy instead</button>
+          </div></div>
+          <p class="g-note"><b>Where the model breaks:</b> the table is exact only if the state captures everything about the past that affects the future. Add a hidden dependency and merging histories becomes an error; add too many state variables and the table itself explodes (the curse of dimensionality).</p>
+        </div></div>
+      </div>
+    </article>
+    <article class="card" data-day="19" data-title="Concurrency and the lost update" data-src="day-19-concurrency-and-the-lost-update.mp3" style="--hue:#8c4a2f">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30 H86 M14 70 H86"/><circle cx="50" cy="50" r="10"/><path d="M50 30 V40 M50 60 V70"/><circle cx="26" cy="30" r="5"/><circle cx="74" cy="70" r="5"/></svg>
+        <span class="num">19</span>
+      </div>
+      <div class="body">
+        <p class="meta">Day 19 · 28 Dec 2026 · 6:54</p>
+        <h2>Concurrency and the lost update</h2>
+        <p class="people">Edsger Dijkstra</p>
+        <p class="hook">Two cash machines, one account. Both read 100, both write 70, and neither program is wrong on its own — the fault is in the timing between them.</p>
+        <div class="actions">
+          <button class="play" type="button">▶&nbsp; Listen</button>
+          <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button><button class="playit" type="button" aria-expanded="false">Play it</button>
+
+          <a class="dl" href="day-19-concurrency-and-the-lost-update.mp3" download>MP3</a>
+        </div>
+        <div class="transcript"><div class="transcript-inner">
+<p>In the mid-nineteen sixties, Edsger Dijkstra and a small team at Eindhoven were building an operating system called T H E, for an Electrologica X eight computer. The system was split into layers, and inside it several processes ran at once. One dealt with input, one with the operator&#x27;s console, one with buffering output, and above them sat the user programs. Each process, read on its own, was an ordinary sequential program. The difficulty was where they met. They shared memory: buffers, counters, lists of who was waiting for what. And a process could be stopped between any two of its steps while another ran.</p>
+<p>Dijkstra&#x27;s nineteen sixty-five notes, Cooperating Sequential Processes, are mostly about that meeting point. To see the problem the way he would have stripped it down, take the smallest version of it. An account holds one hundred. Two cash machines each withdraw thirty at the same moment. Each machine runs the same three steps. Read the balance. Subtract thirty. Write the result back.</p>
+<p>Run one machine at a time and everything is fine. One hundred becomes seventy, then seventy becomes forty. But the scheduler is free to interleave the steps. Machine A reads one hundred. Machine B reads one hundred. Machine A writes seventy. Machine B writes seventy. Both customers walk away with thirty. The account says seventy, as if only one of them had been there.</p>
+<p>Neither program has a bug you can point at. Each read a correct value and wrote a correct subtraction. The fault is in an assumption neither program stated: that reading, subtracting and writing happen as one indivisible step. They do not. Between machine A&#x27;s read and machine A&#x27;s write, the world changed, and machine A&#x27;s write overwrote machine B&#x27;s. This is a race condition. The result depends on the timing of steps that were each, on their own, correct. And this particular shape of it is called a lost update.</p>
+<p>The obvious repair is a flag. Before touching the balance, a machine checks a shared boolean called busy. If it is false, the machine sets it to true, does its work, then sets it back to false. If it is true, the machine waits. It feels like a lock on a door. Walk it through with the same interleaving, though. Machine A checks busy and finds it false. Before machine A sets it, machine B checks busy and also finds it false. Machine A sets busy to true and enters. Machine B sets busy to true and enters. Both are inside, and the withdrawal plays out again unchanged. The flag did not remove the problem. It moved it. Checking the flag and setting it are two steps, and the gap between them is where the other process slips in. Any repair built from ordinary reads and writes has this gap somewhere, because the gap is what ordinary reads and writes are.</p>
+<p>So Dijkstra asked for something the hardware or the operating system would guarantee as a single step. He called it a semaphore: an integer that processes may touch only through two operations. The first operation is called P. If the value is above zero, P decreases it by one and the process continues. If the value is zero, the process waits. The second operation is called V. V increases the value by one, waking a waiter if there is one. What makes it work is that each operation is indivisible. Two P operations on the same semaphore take effect in some order, never halfway through each other.</p>
+<p>Now replay the withdrawal with a semaphore starting at one. Machine A performs P. The value goes from one to zero, and machine A proceeds. Machine B performs P. The value is zero, so machine B waits, having read nothing. Machine A reads one hundred, writes seventy, and performs V. The value returns to one, and machine B is woken. Machine B now reads seventy, the current balance, not a stale one, and writes forty. The region between P and V is the critical section, and the property we have bought is mutual exclusion: at most one process is inside it at a time.</p>
+<p>You can write that property as an invariant. If the semaphore starts at one, then at all times the semaphore value plus the number of processes inside the critical section equals one. So the number inside can never reach two. That little invariant is the whole proof, and it holds for any number of machines, not just two.</p>
+<p>Two limits are worth stating plainly. First, the semaphore protects only the code between P and V, and only for processes that bother to use it. If a machine checks whether the balance is at least thirty, releases the semaphore, and then withdraws, the gap is back. The check and the withdrawal were one decision, so they have to sit inside the same critical section.</p>
+<p>Second, exclusion can be overdone. Suppose a transfer from account A to account B locks account A first, then locks account B, while a transfer from account B to account A locks account B first, then account A. Interleave them. The first transfer holds account A and waits for account B. The second holds account B and waits for account A. Neither can proceed, neither will ever release what it holds, and no amount of waiting helps. That is deadlock, and notice that every lock worked as it was designed to work. The standard repair is an agreed order: always lock the lower-numbered account first. Then the second transfer tries to lock account A first, waits holding nothing, and the first transfer finishes and releases both locks. The cycle cannot form, because a process waiting for a lock only ever waits on a higher-numbered account than any it already holds.</p>
+<p>Back in Eindhoven, this was the point of the exercise. Dijkstra was not trying to make the processes faster. On one processor they took turns anyway. He wanted the interleavings that remained to be ones the programmers had reasoned about, instead of all the interleavings the scheduler could invent. A semaphore does not remove concurrency. It draws a small region where concurrency is not allowed, and makes the programmer say where that region is.</p>
+<p>Question to carry through the day. Where in a system you know is there a read, check, write sequence that assumes nobody else acts in between, and what actually guarantees that?</p>
+        </div></div>
+        <div class="vizpanel" id="viz19Panel"><div class="vizpanel-inner">
+          <p class="viz-note">One diagram the whole way through. You choose the interleaving, make your predictions before the reveals, then toggle the semaphore and replay. Beat timestamps are approximate; touching anything pauses audio sync, and sync pauses at a prediction until you answer or skip.</p>
+          <div class="viz-stage v2-stage">
+            <div class="v2o-diagram" id="v19Diagram"></div>
+            <p class="v2-reactive" id="v19Reactive"></p>
+            <div class="viz-controls">
+              <button class="viz-btn" type="button" id="v19StepA">Run A step</button>
+              <button class="viz-btn" type="button" id="v19StepB">Run B step</button>
+              <button class="viz-btn" type="button" id="v19Sem">Semaphore: off</button>
+              <button class="viz-btn" type="button" id="v19Reset">Reset account</button>
+            </div>
+            <p class="viz-smallnote">Each machine: read balance, subtract 30, write back.
+            Toggling the semaphore resets the account, so the same interleaving
+            can be replayed blocked at P.</p>
+          </div>
+          <p class="viz-progress v2-beatlabel" id="v19BeatLabel"></p>
+          <p class="viz-beat v2-beattext" id="v19BeatText"></p>
+          <div class="v2-predict" id="v19PredictBox">
+            <p id="v19PredictQ"></p>
+            <div class="viz-controls">
+              <input type="number" step="any" id="v19PredictInput" aria-label="Your prediction">
+              <button class="viz-btn v2-primary" type="button" id="v19PredictBtn">Record prediction</button>
+              <button class="viz-btn" type="button" id="v19SkipBtn">Skip prediction</button>
+            </div>
+          </div>
+          <div class="v2-feedback" id="v19Feedback" aria-live="polite"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="v19Prev">← Prev</button>
+            <button class="viz-btn" type="button" id="v19Sync">Sync to audio</button>
+            <button class="viz-btn v2-primary" type="button" id="v19Next">Next →</button>
+          </div>
+        </div></div>
+        <div class="vizpanel" id="game19Panel"><div class="vizpanel-inner">
+          <p class="viz-note">Be the scheduler. An account holds <b>100</b>. Two cash
+          machines each withdraw <b>30</b>: read the balance, then write back
+          balance − 30. <b>You</b> choose whose step runs next. First predict: can
+          both customers get their 30 while the account ends above 40?</p>
+          <div class="viz-stage">
+            <p class="viz-register">Balance stored: <b id="g19Bal">100</b> &nbsp; <span id="g19Lock"></span></p>
+            <div class="viz-lanes"><b>Machine A</b><div class="viz-lane" id="g19LaneA"></div></div>
+            <div class="viz-lanes"><b>Machine B</b><div class="viz-lane" id="g19LaneB"></div></div>
+            <p class="viz-smallnote" id="g19Local"></p>
+          </div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="g19BtnA" data-g19="stepA">Run A's next step</button>
+            <button class="viz-btn" type="button" id="g19BtnB" data-g19="stepB">Run B's next step</button>
+            <button class="viz-btn" type="button" data-g19="resetNo">Reset, no lock</button>
+            <button class="viz-btn" type="button" data-g19="resetSem">Reset, with semaphore</button>
+            <span class="g-score" id="g19Score">Score 0</span>
+          </div>
+          <div class="g-feedback" id="g19Fb" aria-live="polite">Try to break it: interleave the steps so a withdrawal disappears. Then reset with the semaphore and try again.</div>
+          <div class="g-q"><p><b>Transfer:</b> a machine checks “balance ≥ 30?” inside the lock, releases it, then withdraws. Safe?</p>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g19-transfer="0">Safe, the check was locked</button>
+            <button class="viz-btn" type="button" data-g19-transfer="1">No — check and withdrawal are one decision; the gap is back</button>
+          </div></div>
+          <p class="g-note"><b>Where the model breaks:</b> a lock protects only the code between P and V, and only for processes that use it. Lock two accounts in opposite orders and both transfers wait forever — deadlock, with every lock working as designed. An agreed global lock order prevents the cycle.</p>
         </div></div>
       </div>
     </article>
@@ -1039,6 +1299,589 @@ document.getElementById('speed').addEventListener('click', e => {
   e.target.textContent = speeds[speedIdx] + '×';
 });
 
+// Visualization v2 (Days 17, 14, 19): persistent diagram, 7 beats,
+// prediction gates, reactive sentence. Syncs to the shared sticky
+// player only while that day is loaded and the panel is open; manual
+// interaction pauses sync; sync pauses the audio at a prediction gate.
+(function () {
+  function fmtSci(x) {
+    if (x >= 0.001) return x.toPrecision(3);
+    const e = Math.floor(Math.log10(x));
+    return (x / Math.pow(10, e)).toFixed(2) + "×10" +
+      String(e).replace(/-/g, "⁻").replace(/[0-9]/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]);
+  }
+  function makeV2(day, cfg) {
+    const card = document.querySelector('.card[data-day="' + day + '"]');
+    const panel = document.getElementById('viz' + day + 'Panel');
+    const watchBtn = card.querySelector('.watch');
+    const dayIndex = cards.indexOf(card);
+    const $ = id => document.getElementById('v' + day + id);
+    const state = Object.assign({beat: 0, preds: {}, sync: false}, cfg.init);
+    let lastGateBeat = -1;
+    const gatePending = () => cfg.gates && cfg.gates[state.beat] && !(state.beat in state.preds);
+    function pauseSync() { state.sync = false; }
+    function draw() {
+      const beat = cfg.beats[state.beat];
+      $('Diagram').innerHTML = cfg.render(state);
+      $('Reactive').textContent = cfg.reactive(state);
+      $('BeatLabel').textContent = 'Beat ' + (state.beat + 1) + ' of ' + cfg.beats.length +
+        ' · ' + beat.t + ' · ≈' + Math.floor(beat.sec / 60) + ':' +
+        String(beat.sec % 60).padStart(2, '0') + ' in the audio' +
+        (state.sync ? ' · synced' : ' · manual');
+      $('BeatText').innerHTML = beat.text;
+      const need = gatePending();
+      $('PredictBox').className = 'v2-predict' + (need ? ' show' : '');
+      if (need) {
+        $('PredictQ').innerHTML = '<b>Predict first.</b> ' + cfg.gates[state.beat].q;
+        if (lastGateBeat !== state.beat) { $('PredictInput').value = ''; lastGateBeat = state.beat; }
+      }
+      let fb = '';
+      if (cfg.reveals && cfg.reveals[state.beat]) {
+        const r = cfg.reveals[state.beat], p = state.preds[r.gate];
+        fb = (p === null || p === undefined ? 'You skipped the prediction. '
+          : 'You predicted ' + p + (r.unit || '') + '. ') + r.text;
+      }
+      const fbEl = $('Feedback');
+      fbEl.innerHTML = fb;
+      fbEl.className = 'v2-feedback' + (fb ? ' show' : '');
+      $('Prev').disabled = state.beat === 0;
+      $('Next').disabled = state.beat === cfg.beats.length - 1 || !!need;
+      $('Sync').textContent = state.sync ? 'Sync on — touch anything to pause' : 'Sync to audio';
+      if (cfg.onDraw) cfg.onDraw(state);
+    }
+    function recordPrediction(skip) {
+      if (!gatePending()) return;
+      pauseSync();
+      if (skip) state.preds[state.beat] = null;
+      else {
+        const v = parseFloat($('PredictInput').value);
+        if (Number.isNaN(v)) { $('PredictInput').focus(); return; }
+        state.preds[state.beat] = v;
+      }
+      draw();
+    }
+    watchBtn.addEventListener('click', () => {
+      const open = !panel.classList.contains('open');
+      panel.classList.toggle('open', open);
+      watchBtn.setAttribute('aria-expanded', open);
+      watchBtn.textContent = open ? 'Hide visualization' : 'Watch it move';
+      if (!open) pauseSync();
+      draw();
+    });
+    $('Prev').addEventListener('click', () => { pauseSync(); if (state.beat > 0) state.beat--; draw(); });
+    $('Next').addEventListener('click', () => {
+      pauseSync();
+      if (state.beat < cfg.beats.length - 1 && !gatePending()) state.beat++;
+      draw();
+    });
+    $('PredictBtn').addEventListener('click', () => recordPrediction(false));
+    $('SkipBtn').addEventListener('click', () => recordPrediction(true));
+    $('Sync').addEventListener('click', () => {
+      state.sync = true;
+      if (current !== dayIndex) load(dayIndex);
+      else if (audio.paused) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); }
+      draw();
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!state.sync || current !== dayIndex || !panel.classList.contains('open')) return;
+      let target = 0;
+      cfg.beats.forEach((b, i) => { if (audio.currentTime >= b.sec) target = i; });
+      if (target !== state.beat) state.beat = target;
+      if (gatePending()) {
+        state.sync = false;
+        audio.pause();
+        draw();
+        const fbEl = $('Feedback');
+        fbEl.innerHTML = 'Audio paused for your prediction. Record it, then press Sync to audio to resume.';
+        fbEl.className = 'v2-feedback show';
+      } else if (target !== undefined) draw();
+    });
+    if (cfg.wire) cfg.wire(state, draw, pauseSync, $);
+    draw();
+  }
+
+  // Day 17: backpropagation, depth slider 1-30.
+  makeV2(17, {
+    init: {depth: 10},
+    beats: [
+      {t: 'A million knobs, one error', sec: 0, text: 'A network with a million weights, one forward pass in 10 milliseconds. Nudge one weight, rerun, compare — that is the obvious way to learn what each weight did.'},
+      {t: 'The naive way, priced', sec: 25, text: 'A million weights means a million and one passes for a single gradient, before any weight has moved. Training does this for every batch, so something in that arithmetic must be avoidable.'},
+      {t: 'Who gets the blame?', sec: 105, text: 'Hidden units have no target of their own. The error is one number at the output; every weight needs its share of it. That sharing problem is credit assignment.'},
+      {t: 'One number travelling backwards', sec: 150, text: 'Give each value v an adjoint v̄ = dL/dv: how much the loss moves when v moves. Local rules pass it backwards — for y = w·h, h̄ = ȳ·w and w̄ = ȳ·h; for h = tanh(z), z̄ = h̄(1 − h²). Contributions arriving at a node are added, so paths merge instead of multiplying.'},
+      {t: 'Memory is the price', sec: 255, text: 'The backward pass needs the forward activations. Storing all 100 layers is the naive cost; checkpointing every tenth layer and recomputing between them peaks at about 20 layers’ worth, for roughly one extra forward pass.'},
+      {t: 'Depth shrinks the signal', sec: 300, text: 'A sigmoid’s derivative is at most ¼. Through depth-many layers, the sigmoid-derivative factor alone multiplies the gradient by at most (¼) per layer — other factors, like the weights, also apply. Drag the depth slider and watch that factor.'},
+      {t: 'Where the product breaks', sec: 350, text: '<span class="v2o-flag">Boundary:</span> ReLU’s derivative is 1 where active, and a residual connection’s Jacobian is I + J<sub>F</sub> — both change the product, not the method. Question to carry: three inputs, a million outputs — which direction do you differentiate in, and what does each pass cost?'}
+    ],
+    gates: {
+      1: {q: 'How many hours would one gradient take by nudging each weight in turn?', unit: ' hours'},
+      5: {q: 'After 10 sigmoid layers, the sigmoid-derivative factor alone shrinks the gradient by at most 1 in roughly how many?'}
+    },
+    reveals: {
+      2: {gate: 1, unit: ' hours', text: 'The answer is about 2.8 hours (1,000,001 × 10 ms). Backpropagation gets the same gradient for a small multiple of one forward pass.'},
+      6: {gate: 5, text: '(¼)¹⁰ ≈ 9.54×10⁻⁷, about 1 in 1,048,576 — that is the sigmoid-derivative factor alone, before weights and other factors. It is the vanishing-gradient pressure that made depth need ReLU and residual connections.'}
+    },
+    wire(state, draw, pauseSync, $) {
+      $('Depth').addEventListener('input', e => { pauseSync(); state.depth = Number(e.target.value); draw(); });
+    },
+    onDraw(state) { document.getElementById('v17DepthCount').textContent = state.depth; },
+    render(state) {
+      const n = Math.min(state.depth, 12);
+      let h = '';
+      for (let i = 0; i < n; i++) {
+        const frac = Math.pow(0.25, i + 1);
+        const height = Math.max(3, Math.round(90 * Math.pow(frac, 0.18)));
+        h += '<div class="v2o-barwrap"><div class="v2o-bar' + (state.beat >= 5 ? ' hazard' : '') +
+          '" style="height:' + height + 'px"></div>layer ' + (i + 1) + '</div>';
+      }
+      if (state.depth > 12) h += '<div class="v2o-barwrap">… ' + (state.depth - 12) + ' more</div>';
+      const masked = !(5 in state.preds);
+      h += '<div class="v2o-node ' + (state.beat >= 3 ? 'green' : 'amber') + '">loss L<br>adjoint L̄ = 1<br>derivative factor ≤ ' +
+        (masked ? '?' : fmtSci(Math.pow(0.25, state.depth))) + '</div>';
+      return h;
+    },
+    reactive(state) {
+      const masked = !(5 in state.preds);
+      return 'With ' + state.depth + ' sigmoid layer' + (state.depth === 1 ? '' : 's') +
+        ', the sigmoid-derivative factor alone shrinks the gradient reaching the first layer by at most (¼)^' + state.depth + ' = ' +
+        (masked ? '? (record your prediction to see it)' : fmtSci(Math.pow(0.25, state.depth))) +
+        ' of what left the output, before weights and other factors.';
+    }
+  });
+
+  // Day 14: Raft, cluster-size slider 3-7. Video button stays alongside.
+  makeV2(14, {
+    init: {n: 5},
+    beats: [
+      {t: 'One log, several machines', sec: 0, text: 'Stanford, 2012: Ongaro and Ousterhout need a replicated log that survives machines dying. Paxos was the standard answer, and a year with it convinced them understandability was a design goal, not a luxury.'},
+      {t: 'The naive fix fails', sec: 80, text: 'Let one machine decide and copy to the rest: when it dies mid-decision, nobody knows whether the command committed. Let everyone decide: two halves of a partitioned cluster can both say yes to different commands.'},
+      {t: 'Majorities must overlap', sec: 120, text: 'Require a majority to agree. Any two majorities of the same cluster share at least one machine, so two conflicting decisions cannot both pass. Drag the cluster size and watch the overlap.'},
+      {t: 'Who leads, and for how long', sec: 210, text: 'Time is divided into terms, one vote per machine per term, so at most one leader per term. Each follower picks a random election timeout, typically 150–300 ms, so they do not all stand at once. In the simulation in the story, fixed timers could split votes for over ten seconds; adding 50 ms of randomness to the timeout brought the worst of 1,000 trials to 513 ms.'},
+      {t: 'Logs that match stay matched', sec: 300, text: 'If two logs hold an entry with the same index and term, everything before it matches too. A candidate missing committed entries cannot collect a majority — the overlap machine refuses it.'},
+      {t: 'Committing the previous term', sec: 370, text: 'A leader never declares a previous term’s entry committed by counting replicas. It commits an entry from its own term, and the earlier entries ride along behind it.'},
+      {t: 'Where it breaks', sec: 420, text: '<span class="v2o-flag">Boundary:</span> safety always holds; progress does not — with unlucky timing elections can keep splitting (the FLP result), randomness only makes it unlikely. Question to carry: where else is a majority doing the real work, and what breaks if the overlap could be empty?'}
+    ],
+    gates: {
+      1: {q: 'A 5-machine cluster tolerates 2 failures. How many does a 6-machine cluster tolerate?', unit: ' failures'},
+      3: {q: 'In the story\'s simulation, with 50 ms of randomness added to the timeout, the worst split-vote delay across 1,000 trials was roughly how many milliseconds?', unit: ' ms'}
+    },
+    reveals: {
+      2: {gate: 1, unit: ' failures', text: 'Still 2. A majority of 6 is 4, so 6 tolerates 2 — the same as 5, with one more machine to fail. That is why clusters are odd-sized. Try it on the slider.'},
+      4: {gate: 3, unit: ' ms', text: 'In the story\'s simulation, the worst of 1,000 trials was 513 ms, against over ten seconds with fixed timers. Randomness converts a livelock into a rarity.'}
+    },
+    wire(state, draw, pauseSync, $) {
+      $('Cluster').addEventListener('input', e => { pauseSync(); state.n = Number(e.target.value); draw(); });
+    },
+    onDraw(state) { document.getElementById('v14ClusterCount').textContent = state.n; },
+    render(state) {
+      const maj = Math.floor(state.n / 2) + 1;
+      let h = '';
+      for (let i = 0; i < state.n; i++) {
+        const cls = i < maj ? 'green' : (state.beat >= 2 ? 'grey' : 'amber');
+        const label = i === 0 && state.beat >= 3 ? 'leader' : (i < maj ? 'in majority' : 'can fail');
+        h += '<div class="v2o-node ' + cls + '">machine ' + (i + 1) + '<br>' + label + '</div>';
+      }
+      return h;
+    },
+    reactive(state) {
+      const maj = Math.floor(state.n / 2) + 1, tol = state.n - maj, overlap = 2 * maj - state.n;
+      if (!(1 in state.preds))
+        return 'With ' + state.n + ' machines the majority is ' + maj +
+          '; failures tolerated: ? (record your prediction to unmask).';
+      return 'With ' + state.n + ' machines: majority ' + maj + ', tolerates ' + tol +
+        ' failure' + (tol === 1 ? '' : 's') + ', and any two majorities overlap in at least ' +
+        overlap + ' machine' + (overlap === 1 ? '' : 's') + '.';
+    }
+  });
+
+  // Day 19: concurrency. The reader is the scheduler; semaphore toggle
+  // resets the account and replays the same choices blocked at P.
+  makeV2(19, {
+    init: {sem: false, steps: {A: 0, B: 0}, balance: 100, read: {}, inside: null, log: []},
+    beats: [
+      {t: 'Two machines, one account', sec: 0, text: 'Eindhoven, mid-1960s: Dijkstra’s THE system runs processes that share memory and can be stopped between any two steps. Shrink it: an account holds 100, two cash machines each withdraw 30 — read, subtract, write.'},
+      {t: 'You are the scheduler', sec: 55, text: 'Run the steps in any order with the A/B buttons. First, predict: if both machines read before either writes, what balance is stored at the end?'},
+      {t: 'The lost update', sec: 67, text: 'Both read 100, both write 70. Two customers leave with 30 each; the account says 70, as if one had never come. Neither program is wrong alone — the fault is the unstated assumption that read–subtract–write is indivisible.'},
+      {t: 'A flag does not fix it', sec: 126, text: 'Guard with a shared busy flag: check, then set. But check and set are two steps — both machines can see false before either sets true. The gap moved; it did not close.'},
+      {t: 'One indivisible step', sec: 188, text: 'Dijkstra’s semaphore: P decrements or waits, V increments and wakes, each indivisible. Toggle the semaphore on and replay your interleaving. Predict the final balance first.'},
+      {t: 'The invariant', sec: 269, text: 'With the semaphore starting at 1: (semaphore value) + (machines inside) = 1 at any stable moment — so two inside is impossible, for any number of machines. The region between P and V is the critical section.'},
+      {t: 'Where it breaks', sec: 291, text: '<span class="v2o-flag">Boundary:</span> the lock protects only what is inside it — check the balance outside and the gap returns; and two locks taken in opposite orders deadlock, every lock working as designed. Question to carry: where is there a read–check–write that assumes nobody acts in between, and what actually guarantees that?'}
+    ],
+    gates: {
+      1: {q: 'Both machines read before either writes. Final stored balance?'},
+      4: {q: 'Semaphore on, same interleaving. Final stored balance?'}
+    },
+    reveals: {
+      2: {gate: 1, text: 'Both write 100 − 30 = 70; the second write overwrites the first. Stored: 70, though 60 left the account.'},
+      5: {gate: 4, text: 'B waits at P having read nothing, then reads the current 70 and writes 40. Stored: 40, matching the 60 withdrawn.'}
+    },
+    wire(state, draw, pauseSync, $) {
+      const reset = () => {
+        state.steps = {A: 0, B: 0}; state.balance = 100;
+        state.read = {}; state.inside = null; state.log = [];
+      };
+      const step = m => {
+        pauseSync();
+        if (state.steps[m] >= 3) { draw(); return; }
+        if (state.sem && state.steps[m] === 0) {
+          if (state.inside && state.inside !== m) {
+            state.log.push(m + ' waits at P (semaphore 0)');
+            draw();
+            return;
+          }
+          state.inside = m;
+          state.log.push(m + ' P: 1 → 0, inside');
+        }
+        const s = state.steps[m];
+        if (s === 0) { state.read[m] = state.balance; state.log.push(m + ' reads ' + state.balance); }
+        if (s === 1) state.log.push(m + ' computes ' + state.read[m] + ' − 30 = ' + (state.read[m] - 30));
+        if (s === 2) {
+          state.balance = state.read[m] - 30;
+          state.log.push(m + ' writes ' + state.balance);
+          if (state.sem && state.inside === m) {
+            state.inside = null;
+            state.log.push(m + ' V: 0 → 1, wakes waiter');
+          }
+        }
+        state.steps[m]++;
+        draw();
+      };
+      $('StepA').addEventListener('click', () => step('A'));
+      $('StepB').addEventListener('click', () => step('B'));
+      $('Sem').addEventListener('click', () => { pauseSync(); state.sem = !state.sem; reset(); draw(); });
+      $('Reset').addEventListener('click', () => { pauseSync(); reset(); draw(); });
+    },
+    onDraw(state) {
+      document.getElementById('v19Sem').textContent = 'Semaphore: ' + (state.sem ? 'on' : 'off');
+    },
+    render(state) {
+      const names = ['read balance', 'subtract 30', 'write back'];
+      const done = state.steps.A >= 3 && state.steps.B >= 3;
+      let h = '<div class="v2o-register' + (done ? (state.balance === 70 ? ' red' : ' green') : '') +
+        '">Balance stored: ' + state.balance + '</div>';
+      h += ['A', 'B'].map(m => {
+        const s = state.steps[m];
+        const cls = state.inside === m ? 'green' : (s >= 3 ? 'grey' : 'amber');
+        const next = s >= 3 ? 'done' : 'next: ' + names[s];
+        return '<div class="v2o-node ' + cls + '">Machine ' + m + '<br>' + next +
+          (state.read[m] !== undefined ? '<br>read ' + state.read[m] : '') + '</div>';
+      }).join('<div class="v2o-arrow">·</div>');
+      h += '<div class="v2o-node ' + (state.sem ? 'green' : 'red') + '">semaphore<br>' +
+        (state.sem ? (state.inside ? '0 — ' + state.inside + ' inside' : '1 — free') : 'off') + '</div>';
+      return h;
+    },
+    reactive(state) {
+      return state.log.length ? state.log.slice(-3).join(' · ')
+        : 'Account 100, two withdrawals of 30 queued. Sequentially the balance would end at 40.';
+    }
+  });
+})();
+
+// "Play it" games (Days 18, 12 and 19).
+(function () {
+  function wireToggle(day) {
+    const card = document.querySelector('.card[data-day="' + day + '"]');
+    const panel = document.getElementById('game' + day + 'Panel');
+    const btn = card.querySelector('.playit');
+    btn.addEventListener('click', () => {
+      const open = !panel.classList.contains('open');
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'Hide game' : 'Play it';
+    });
+  }
+  wireToggle(18);
+  wireToggle(12);
+  wireToggle(19);
+})();
+
+// Day 18 game: beat the greedy manager.
+(function () {
+  const RET = [[0,3,5,6,7],[0,1,2,9,10],[0,4,5,6,6]], NAMES = ['A','B','C'];
+  const panel = document.getElementById('game18Panel');
+  const boardsEl = document.getElementById('g18Boards');
+  const leftEl = document.getElementById('g18Left');
+  const fb = document.getElementById('g18Fb');
+  const dpEl = document.getElementById('g18Dp');
+  const scoreEl = document.getElementById('g18Score');
+  let alloc = [0,0,0], pts = 0, tried = false, dpAwarded = false, gTimer = null;
+  const used = () => alloc.reduce((a, b) => a + b, 0);
+  const total = () => alloc.reduce((s, a, i) => s + RET[i][a], 0);
+  function render() {
+    boardsEl.innerHTML = NAMES.map((n, i) =>
+      '<div class="viz-board"><b>Project ' + n + '</b><div class="viz-tokens">' +
+      '●'.repeat(alloc[i]) + '○'.repeat(4 - alloc[i]) + '</div>' +
+      '<div class="viz-ret">returns ' + RET[i].join(' / ') + '<br>for 0–4 crews<br>now: <b>' +
+      RET[i][alloc[i]] + '</b></div>' +
+      '<div class="viz-controls" style="justify-content:center">' +
+      '<button class="viz-btn" type="button" data-adj="' + i + ',-1">− crew</button>' +
+      '<button class="viz-btn" type="button" data-adj="' + i + ',1">+ crew</button></div></div>').join('');
+    leftEl.textContent = 'Crews assigned: ' + used() + ' of 4 · current total return: ' + total();
+    scoreEl.textContent = 'Score ' + pts;
+  }
+  function showDp() {
+    if (dpEl.innerHTML) return;
+    dpEl.innerHTML = '<p class="g-q"><b>Now the table.</b> Work backwards. C alone, with 0–4 crews left, ' +
+      'returns 0, 4, 5, 6, 6. With 4 crews left for B and C together, which split do you pick?</p>' +
+      '<div class="viz-controls">' + [0,1,2,3,4].map(b =>
+        '<button class="viz-btn" type="button" data-dpick="' + b + '">B gets ' + b + ', C gets ' + (4 - b) + '</button>').join('') +
+      '</div><div class="g-feedback" id="g18DpFb" aria-live="polite"></div>';
+  }
+  function check() {
+    if (used() < 4) { fb.innerHTML = 'Assign all 4 crews first (' + used() + ' assigned).'; return; }
+    const tot = total();
+    if (tot === 13) {
+      if (!tried) pts += 3;
+      tried = true;
+      fb.innerHTML = '<span class="g-good">13 — the optimum, split 0-3-1.</span> B needed all three crews together; no single crew looked worth it. Now see how a table finds this without trying all 15 splits.';
+      showDp();
+    } else {
+      tried = true;
+      fb.innerHTML = '<span class="g-bad">Total ' + tot + '.</span> ' +
+        (tot === 10 ? 'That is exactly what greedy gets. ' : '') +
+        'The optimum is higher. Look at what B does at 3 crews, or watch the greedy manager fail, then retry.';
+    }
+    render();
+  }
+  function greedy() {
+    alloc = [0,0,0];
+    let step = 0;
+    clearInterval(gTimer);
+    const moves = [[2,4],[0,3],[0,2],[0,1]];
+    fb.textContent = 'Greedy gives each crew to the biggest immediate gain…';
+    gTimer = setInterval(() => {
+      if (step >= 4) {
+        clearInterval(gTimer); gTimer = null;
+        fb.innerHTML = '<span class="g-bad">Greedy ends 3-0-1, total 10.</span> Every step looked sensible; B\'s unlock needs three crews together and greedy decides one at a time. Beat it yourself, or check the table below.';
+        showDp();
+        return;
+      }
+      const mv = moves[step++];
+      alloc[mv[0]]++;
+      render();
+      fb.textContent = 'Crew ' + step + ': biggest gain is project ' + NAMES[mv[0]] + ' (+' + mv[1] + ').';
+    }, 1100);
+    render();
+  }
+  function dpick(b) {
+    const dpFb = document.getElementById('g18DpFb');
+    const tot = RET[1][b] + RET[2][4 - b];
+    if (b === 3) {
+      if (!dpAwarded) { pts += 2; dpAwarded = true; }
+      dpFb.innerHTML = '<span class="g-good">9 + 4 = 13.</span> The B+C row for 0–4 crews is 0, 4, 5, 9, 13. At A with 4 crews: giving A 0 leaves 13, A 1 leaves 3+9=12, A 2 leaves 5+5=10 — so A gets none. Reconstruction: 0-3-1. On this small problem the table tries 20 options, more than the 15 splits; the saving appears as states and stages grow.';
+    } else {
+      dpFb.innerHTML = '<span class="g-bad">' + RET[1][b] + ' + ' + RET[2][4 - b] + ' = ' + tot + '.</span> Try the split where B crosses its threshold.';
+    }
+    render();
+  }
+  panel.addEventListener('click', e => {
+    const adj = e.target.closest('[data-adj]');
+    if (adj) {
+      const parts = adj.dataset.adj.split(',').map(Number);
+      const i = parts[0], d = parts[1];
+      if (d > 0 && used() >= 4) return;
+      if (d < 0 && alloc[i] === 0) return;
+      alloc[i] += d;
+      render();
+      return;
+    }
+    const dp = e.target.closest('[data-dpick]');
+    if (dp) { dpick(Number(dp.dataset.dpick)); return; }
+    const tr = e.target.closest('[data-g18-transfer]');
+    if (tr) {
+      tr.classList.add('sel');
+      if (tr.dataset.g18Transfer === '1' && !tr.dataset.done) { pts += 2; tr.dataset.done = '1'; render(); }
+      return;
+    }
+    const act = e.target.closest('[data-g18]');
+    if (!act) return;
+    if (act.dataset.g18 === 'check') check();
+    else if (act.dataset.g18 === 'greedy') greedy();
+    else if (act.dataset.g18 === 'reset') {
+      clearInterval(gTimer); gTimer = null;
+      alloc = [0,0,0];
+      dpEl.innerHTML = '';
+      fb.textContent = 'Predict first: what is the best total you can reach?';
+      render();
+    }
+  });
+  render();
+})();
+
+// Day 12 game: merge like Huffman.
+(function () {
+  const PROB = {A:.40, B:.20, C:.15, D:.12, E:.08, F:.05};
+  const panel = document.getElementById('game12Panel');
+  const nodesEl = document.getElementById('g12Nodes');
+  const depthsEl = document.getElementById('g12Depths');
+  const fb = document.getElementById('g12Fb');
+  const scoreEl = document.getElementById('g12Score');
+  let nodes = [], sel = [], pts = 0, optimal = true, depths = {};
+  function render() {
+    nodesEl.innerHTML = nodes.map((n, i) =>
+      '<button type="button" class="g-node' + (n.leaves.length > 1 ? ' merged' : '') +
+      (sel.includes(i) ? ' sel' : '') + '" data-node="' + i + '"><b>' + n.name + '</b><br>' +
+      n.p.toFixed(2) + '</button>').join('');
+    scoreEl.textContent = 'Score ' + pts;
+  }
+  function reset() {
+    nodes = Object.keys(PROB).map(k => ({name: k, p: PROB[k], leaves: [k]}));
+    sel = []; optimal = true;
+    depths = {A:0, B:0, C:0, D:0, E:0, F:0};
+    depthsEl.textContent = '';
+    fb.textContent = 'Which two should become siblings first?';
+    render();
+  }
+  function pick(i) {
+    if (nodes.length === 1) return;
+    if (sel.includes(i)) sel = sel.filter(x => x !== i);
+    else sel.push(i);
+    if (sel.length < 2) { render(); return; }
+    const a = nodes[sel[0]], b = nodes[sel[1]];
+    const sorted = [...nodes].sort((x, y) => x.p - y.p);
+    const rarest = [sorted[0], sorted[1]];
+    const isRarest = rarest.includes(a) && rarest.includes(b);
+    if (!isRarest) optimal = false;
+    [...a.leaves, ...b.leaves].forEach(l => depths[l]++);
+    const merged = {name: a.name + b.name, p: +(a.p + b.p).toFixed(2), leaves: [...a.leaves, ...b.leaves]};
+    nodes = nodes.filter((_, x) => !sel.includes(x));
+    nodes.push(merged);
+    sel = [];
+    if (nodes.length > 1) {
+      fb.innerHTML = isRarest
+        ? '<span class="g-good">Merged ' + a.name + ' + ' + b.name + ' = ' + merged.p.toFixed(2) + '.</span> The two rarest are now deepest siblings. Treat the merged node as one symbol and repeat.'
+        : '<span class="g-bad">Merged ' + a.name + ' + ' + b.name + ' = ' + merged.p.toFixed(2) + ', but they were not the two rarest</span> (' +
+          rarest.map(n => n.name + ' ' + n.p.toFixed(2)).join(' and ') +
+          ' were). The merge still works; watch what it costs at the end.';
+    } else {
+      const avg = Object.keys(PROB).reduce((s, k) => s + PROB[k] * depths[k], 0);
+      const verdict = Math.abs(avg - 2.33) < 0.005;
+      if (verdict && optimal) pts += 3;
+      else if (verdict) pts += 2;
+      fb.innerHTML = '<span class="' + (verdict ? 'g-good' : 'g-bad') + '">Tree complete. Average length ' +
+        avg.toFixed(2) + ' bits/symbol</span> (fixed code 3, entropy 2.278, Huffman optimum 2.33 with lengths A=1, B=3, C=3, D=3, E=4, F=4). ' +
+        (verdict
+          ? 'Merging rarest-first is safe: in some optimal tree the two rarest are deepest siblings, so this choice never needs undoing.'
+          : 'A non-rarest merge pushed a frequent symbol deeper. Reset and merge rarest-first.');
+      depthsEl.textContent = 'Lengths: ' + Object.entries(depths).map(([k, v]) => k + '=' + v).join(', ');
+    }
+    render();
+  }
+  panel.addEventListener('click', e => {
+    const node = e.target.closest('[data-node]');
+    if (node) { pick(Number(node.dataset.node)); return; }
+    const tr = e.target.closest('[data-g12-transfer]');
+    if (tr) {
+      tr.classList.add('sel');
+      if (tr.dataset.g12Transfer === '1' && !tr.dataset.done) { pts += 2; tr.dataset.done = '1'; render(); }
+      return;
+    }
+    const act = e.target.closest('[data-g12]');
+    if (act && act.dataset.g12 === 'reset') reset();
+  });
+  reset();
+})();
+
+// Day 19 game: be the scheduler.
+(function () {
+  const panel = document.getElementById('game19Panel');
+  const balEl = document.getElementById('g19Bal');
+  const lockEl = document.getElementById('g19Lock');
+  const localEl = document.getElementById('g19Local');
+  const fb = document.getElementById('g19Fb');
+  const scoreEl = document.getElementById('g19Score');
+  let bal = 100, pts = 0, lockMode = false, sem = 1;
+  let lostAward = false, lockAward = false;
+  let m = {A: {stage: 0, read: null}, B: {stage: 0, read: null}};
+  const steps = () => lockMode ? ['P (enter)', 'read', 'write −30', 'V (exit)'] : ['read', 'write −30'];
+  function render() {
+    balEl.textContent = bal;
+    lockEl.textContent = lockMode ? 'Semaphore: ' + sem : '';
+    for (const who of ['A', 'B']) {
+      document.getElementById('g19Lane' + who).innerHTML = steps().map((s, i) => {
+        const st = m[who].stage;
+        let cls = 'viz-chip';
+        if (i < st) cls += ' done';
+        else if (i === st) cls += ' on';
+        if (lockMode && i === 0 && i === st && sem === 0) cls = 'viz-chip wait';
+        return '<span class="' + cls + '">' + s + '</span>';
+      }).join('');
+    }
+    localEl.textContent = ['A', 'B'].map(who =>
+      m[who].read === null ? who + ' has read nothing' : who + ' read ' + m[who].read).join(' · ');
+    document.getElementById('g19BtnA').disabled = m.A.stage >= steps().length;
+    document.getElementById('g19BtnB').disabled = m.B.stage >= steps().length;
+    scoreEl.textContent = 'Score ' + pts;
+  }
+  function reset(lock) {
+    lockMode = lock; bal = 100; sem = 1;
+    m = {A: {stage: 0, read: null}, B: {stage: 0, read: null}};
+    fb.textContent = lock
+      ? 'Semaphore starts at 1. P before reading, V after writing. Try to break it now.'
+      : 'No lock. Interleave the steps so a withdrawal disappears.';
+    render();
+  }
+  function step(who) {
+    const s = m[who], list = steps();
+    if (s.stage >= list.length) return;
+    const cur = list[s.stage];
+    if (cur.startsWith('P')) {
+      if (sem === 0) {
+        fb.innerHTML = '<span class="g-bad">' + who + ' waits.</span> Semaphore is 0; the other machine is inside. ' +
+          who + ' has read nothing, so no stale value exists.';
+        render();
+        return;
+      }
+      sem = 0; s.stage++;
+      fb.textContent = who + ' performs P: semaphore 1 → 0. ' + who + ' is inside the critical section.';
+    } else if (cur === 'read') {
+      s.read = bal; s.stage++;
+      const other = who === 'A' ? 'B' : 'A';
+      fb.textContent = who + ' reads ' + bal + '.' +
+        (m[other].read === bal ? ' Both machines now hold the same value.' : '');
+    } else if (cur.startsWith('write')) {
+      const stale = s.read !== bal;
+      bal = s.read - 30; s.stage++;
+      fb.innerHTML = stale
+        ? '<span class="g-bad">' + who + ' writes ' + s.read + ' − 30 = ' + bal + ', overwriting the other withdrawal.</span>'
+        : who + ' writes ' + s.read + ' − 30 = ' + bal + '.';
+    } else if (cur.startsWith('V')) {
+      sem = 1; s.stage++;
+      fb.textContent = who + ' performs V: semaphore back to 1, waiter woken.';
+    }
+    const fin = ['A', 'B'].every(x => m[x].stage >= steps().length);
+    if (fin) {
+      if (bal === 70) {
+        if (!lostAward) { pts += 3; lostAward = true; }
+        fb.innerHTML = '<span class="g-bad">Lost update.</span> Both customers took 30, balance says 70. ' +
+          'Neither program was wrong alone; read–subtract–write was assumed indivisible and is not. ' +
+          'Now reset with the semaphore and try the same interleaving.';
+      } else if (bal === 40) {
+        if (lockMode && !lockAward) { pts += 2; lockAward = true; }
+        fb.innerHTML = '<span class="g-good">Balance 40.</span> ' + (lockMode
+          ? 'The semaphore forced the second machine to read the updated balance. ' +
+            'Invariant: semaphore + machines inside = 1 at any stable moment, so two inside is impossible.'
+          : 'You serialised them by hand. A scheduler owes you no such favour — try the interleaving that breaks it.');
+      }
+    }
+    render();
+  }
+  panel.addEventListener('click', e => {
+    const tr = e.target.closest('[data-g19-transfer]');
+    if (tr) {
+      tr.classList.add('sel');
+      if (tr.dataset.g19Transfer === '1' && !tr.dataset.done) { pts += 2; tr.dataset.done = '1'; render(); }
+      return;
+    }
+    const act = e.target.closest('[data-g19]');
+    if (!act) return;
+    if (act.dataset.g19 === 'stepA') step('A');
+    else if (act.dataset.g19 === 'stepB') step('B');
+    else if (act.dataset.g19 === 'resetNo') reset(false);
+    else if (act.dataset.g19 === 'resetSem') reset(true);
+  });
+  reset(false);
+})();
+
 // Day 18 visualization v2: persistent diagram, 7 beats, crew slider,
 // recorded prediction gates. Syncs to the shared sticky player only while
 // Day 18 is loaded and the panel is open; manual interaction pauses sync;
@@ -1083,7 +1926,7 @@ document.getElementById('speed').addEventListener('click', e => {
         ROW_ABC = [0,1,2,3,4].map(n=>optimumAlloc(n).t);
   const BEATS = [
    {t:0,   title:"The manager's problem",
-    text:"Four identical crews, three projects. Each column shows what a project returns for 0 to 4 crews; the amber bar is where its crews currently sit. B is the odd one: almost nothing until three crews, then a jump to 9. Drag the crew count and watch the columns, but the totals are masked until you have predicted them."},
+    text:"Four identical crews, three projects. Each column shows what a project returns for 0 to 4 crews; the amber bar is where its crews currently sit. B is the odd one: almost nothing until three crews, then a jump to 9. Drag the crew count and watch the columns, but the totals aren't shown until you've predicted them."},
    {t:75,  title:"Greedy, predicted first", predict:"greedy",
     text:"The obvious way to allocate is greedily: each crew to whichever project gains most from it, one crew at a time. Before the diagram shows you, commit to a number."},
    {t:149, title:"Working backwards", predict:"optimum",
@@ -1156,10 +1999,10 @@ document.getElementById('speed').addEventListener('click', e => {
     });
     const fmt = a => `${a.A}-${a.B}-${a.C}`;
     $("v2Reactive").innerHTML = !unlocked()
-      ? `With <b>${state.crews} crew${state.crews===1?"":"s"}</b>, greedy will get <b>?</b> and the best split is worth <b>?</b>. Predict both to unmask.`
+      ? `With <b>${state.crews} crew${state.crews===1?"":"s"}</b>, greedy will get <b>?</b> and the best split is worth <b>?</b>. Totals aren't shown until you've predicted both.`
       : `With <b>${state.crews} crew${state.crews===1?"":"s"}</b>, greedy splits ${fmt(g)} for <b>${gt}</b>; ` +
         `the table splits ${fmt(o.x)} for <b>${o.t}</b>` +
-        (gt===o.t ? ` — greedy ties the optimum here.` : ` — greedy leaves <b>${o.t-gt}</b> on the table.`);
+        (gt===o.t ? ` — greedy ties the optimum here.` + (state.crews===3 ? ` The optimum split is not unique at 3 crews: 2-0-1 and 0-3-0 both give 9.` : ``) : ` — greedy leaves <b>${o.t-gt}</b> on the table.`);
     $("v2CrewCount").textContent = state.crews;
     const beat = BEATS[state.beat];
     $("v2BeatLabel").textContent = `Beat ${state.beat+1} of ${BEATS.length} · ${beat.title} · ≈${Math.floor(beat.t/60)}:${String(beat.t%60).padStart(2,"0")} in the audio` + (state.sync?" · synced":" · manual");
