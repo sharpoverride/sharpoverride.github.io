@@ -135,6 +135,55 @@
     *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
     html { scroll-behavior:auto; }
   }
+
+  .watch { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .watch:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+    background: color-mix(in srgb, var(--hue) 7%, transparent); transform: translateY(-1px); }
+  .vizpanel { display:grid; grid-template-rows: 0fr; opacity:0; visibility:hidden;
+    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .3s ease, visibility 0s linear .45s; }
+  .vizpanel.open { grid-template-rows: 1fr; opacity:1; visibility:visible;
+    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease .05s, visibility 0s; }
+  .vizpanel-inner { overflow:hidden; min-height:0; }
+  .vizpanel-inner > :first-child { margin-top:1.2rem; border-top:1px solid var(--line); padding-top:1.05rem; }
+  .viz-note { color:var(--muted); font-size:.92rem; line-height:1.55; margin:0 0 .4rem; max-width:42rem; }
+  .viz-controls { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin:.7rem 0; font-family: system-ui, sans-serif; }
+  .viz-btn { background:transparent; color:var(--ink); border:1px solid var(--line); font-size:.88rem; padding:.44rem .95rem; }
+  .viz-btn:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
+    background: color-mix(in srgb, var(--hue) 7%, transparent); }
+  .viz-progress { color:var(--muted); font-size:.85rem; font-family: system-ui, sans-serif; }
+  .viz-stage { --amber:#b97a12; --green:#2e6b34; --red:#b3261e;
+    min-height:15rem; border:1px dashed var(--line); border-radius:14px; padding:1rem;
+    background: color-mix(in srgb, var(--bg) 65%, var(--card)); overflow-x:auto; }
+  .viz-stamp { display:inline-block; padding:.14rem .65rem; border-radius:999px; font-size:.83rem;
+    border:1px solid var(--line); color:var(--muted); font-family: system-ui, sans-serif; }
+  .viz-beat { font-size:1.02rem; line-height:1.6; margin:.8rem .1rem 0; max-width:42rem; }
+  .viz-stage table { border-collapse:collapse; margin:.7rem auto; font-size:1rem; }
+  .viz-stage th, .viz-stage td { border:1px solid var(--line); padding:.45rem .65rem; text-align:center; min-width:3.2rem; }
+  .viz-stage td.hl { background:#fdeec9; outline:2px solid var(--amber); font-weight:700; color:#4a3205; }
+  .viz-stage td.good { background:#e2f0e2; color:var(--green); font-weight:700; }
+  .viz-stage td.dim { opacity:.35; }
+  .viz-boards { display:flex; gap:.65rem; justify-content:center; flex-wrap:wrap; margin-top:.7rem; }
+  .viz-board { border:1px solid var(--line); border-radius:12px; padding:.65rem .9rem; min-width:8rem;
+    text-align:center; background:var(--card); }
+  .viz-board b { font-size:1.15rem; }
+  .viz-tokens { font-size:1.25rem; letter-spacing:2px; min-height:1.4em; color: color-mix(in srgb, var(--hue) 85%, var(--ink)); }
+  .viz-ret { color:var(--muted); font-size:.92rem; }
+  .viz-register { text-align:center; font-size:1.18rem; margin:.8rem 0; }
+  .viz-register b { border:2px solid var(--ink); border-radius:10px; padding:.2rem 1rem; background:var(--card); }
+  .viz-cands { max-width:26rem; margin:.7rem auto; }
+  .viz-cands div { padding:.32rem .8rem; border:1px solid var(--line); border-radius:8px; margin:.32rem 0;
+    background:var(--card); text-align:center; }
+  .viz-cands .win { background:#e2f0e2; color:var(--green); font-weight:700; }
+  .viz-cands .lose { opacity:.45; }
+  .viz-formula { text-align:center; font-size:1.28rem; margin:1.1rem 0; }
+  .viz-cycle { text-align:center; font-size:1.08rem; line-height:1.9; margin-top:.7rem; }
+  .viz-smallnote { color:var(--muted); font-size:.92rem; text-align:center; }
+  @media (max-width: 640px) {
+    .viz-stage { padding:.75rem .5rem; }
+    .viz-stage th, .viz-stage td { padding:.32rem .38rem; min-width:2.5rem; font-size:.92rem; }
+    .viz-board { min-width:6.2rem; padding:.5rem .55rem; }
+    .viz-formula { font-size:1.05rem; }
+  }
 </style>
 </head>
 <body>
@@ -736,7 +785,7 @@
         <div class="actions">
           <button class="play" type="button">▶&nbsp; Listen</button>
           <button class="read" type="button" aria-expanded="false">Read the story</button>
-          <button class="copy" type="button" aria-live="polite">Copy text</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button>
 
           <a class="dl" href="day-18-dynamic-programming.mp3" download>MP3</a>
         </div>
@@ -761,6 +810,19 @@
 <p>He published On the Theory of Dynamic Programming in nineteen fifty-two, with a book following in nineteen fifty-seven. The name has a story attached: that he chose dynamic programming to shield the work from a Secretary of Defense who disliked the word research. The dates do not quite cooperate, since the term was in print in nineteen fifty-two and Charles Wilson became Secretary of Defense in nineteen fifty-three. Programming meant planning, in the usage of the time.</p>
 <p>The same table shape turns up wherever a state can be kept small: aligning two strings cell by cell, keeping the best-scoring path into each hidden state of a speech recogniser, valuing a position in a game or a control problem. In each case the work is the same as it was with the crews. Decide what the state is. Compute what being in each state is worth, from the end backwards. Then walk forwards, following the recorded decisions.</p>
 <p>Question to carry through the day. In a system you know, where are different histories being merged into one state, and what discarded detail about those histories could one day matter?</p>
+        </div></div>
+        <div class="vizpanel" id="viz18Panel"><div class="vizpanel-inner">
+          <p class="viz-note">The table fills backwards as the narration reaches it. Scene
+          timestamps are approximate. Stepping manually pauses audio sync.</p>
+          <div class="viz-controls">
+            <button class="viz-btn" id="viz18Prev" type="button">← Prev</button>
+            <button class="viz-btn" id="viz18Play" type="button">▶ Play scenes</button>
+            <button class="viz-btn" id="viz18Next" type="button">Next →</button>
+            <button class="viz-btn" id="viz18Sync" type="button">Sync to audio</button>
+            <span class="viz-progress" id="viz18Prog"></span>
+          </div>
+          <div class="viz-stage" id="viz18Stage"></div>
+          <p class="viz-beat" id="viz18Beat"></p>
         </div></div>
       </div>
     </article>
@@ -881,6 +943,108 @@ document.getElementById('speed').addEventListener('click', e => {
   audio.playbackRate = speeds[speedIdx];
   e.target.textContent = speeds[speedIdx] + '×';
 });
+
+// Day 18 visualization: scenes sync to the shared player when Day 18 is loaded.
+(function () {
+  const RET = {A:[0,3,5,6,7], B:[0,1,2,9,10], C:[0,4,5,6,6]};
+  const boards = (alloc, hl) => '<div class="viz-boards">' + ['A','B','C'].map(p =>
+    '<div class="viz-board"' + (hl === p ? ' style="outline:2px solid var(--amber)"' : '') +
+    '><b>Project ' + p + '</b><div class="viz-tokens">' + '●'.repeat(alloc[p]) + '○'.repeat(4 - alloc[p]) +
+    '</div><div class="viz-ret">' + alloc[p] + ' crews → returns ' + RET[p][alloc[p]] + '</div></div>').join('') + '</div>';
+  const retTable = hl => {
+    let h = '<table><tr><th>crews</th>' + [0,1,2,3,4].map(n => '<th>' + n + '</th>').join('') + '</tr>';
+    for (const p of ['A','B','C']) h += '<tr><th>' + p + ' returns</th>' +
+      RET[p].map((v, i) => '<td class="' + (hl && hl[0] === p && hl[1] === i ? 'hl' : '') + '">' + v + '</td>').join('') + '</tr>';
+    return h + '</table>';
+  };
+  const dpTable = rows => {
+    let h = '<table><tr><th>crews left</th>' + [0,1,2,3,4].map(n => '<th>' + n + '</th>').join('') + '</tr>';
+    for (const r of rows) h += '<tr><th>' + r.label + '</th>' +
+      r.cells.map(c => '<td class="' + (c.cls || '') + '">' + c.v + '</td>').join('') + '</tr>';
+    return h + '</table>';
+  };
+  const CROW = [0,4,5,6,6], BCROW = [0,4,5,9,13];
+  const cells = (arr, cls) => arr.map(v => ({v: v, cls: cls || ''}));
+  const blank = () => cells(['·','·','·','·','·'], 'dim');
+  const cands = (list, win) => '<div class="viz-cands">' + list.map((s, i) =>
+    '<div class="' + (i === win ? 'win' : 'lose') + '">' + s + '</div>').join('') + '</div>';
+  const S18 = [
+    {t:0, title:'Bellman at RAND, 1949', beat:'Decide, the situation changes, decide again. Shrink the problem until you can watch it.',
+     html: boards({A:0,B:0,C:0}) + '<p class="viz-register">4 crews · 3 projects</p>'},
+    {t:47, title:'The returns', beat:'A and C pay early then flatten. B is nearly useless until three crews — then it jumps to 9.',
+     html: retTable(['B',3]) + '<p class="viz-smallnote">B at 3 crews: 2 → 9, the unlock.</p>'},
+    {t:76, title:'Greedy, crew by crew', beat:'Crew 1 to C (gain 4). Crew 2 to A (gain 3). Crew 3 to A (gain 2; C’s second would gain only 1). Crew 4 gains 1 anywhere.',
+     html: boards({A:3,B:0,C:1}, 'A') + '<p class="viz-register">greedy total = <b>10</b> · split 3-0-1</p>'},
+    {t:119, title:'Greedy is wrong', beat:'No single crew looks like the one that unlocks B. Enumeration of all 15 splits finds 13 — but 10 stages × 20 choices is 20¹⁰ ≈ 10.24 trillion plans.',
+     html: boards({A:0,B:3,C:1}, 'B') + '<p class="viz-register">optimum = <b>13</b> · split 0-3-1 · 15 splits here, 10.24 trillion at scale</p>'},
+    {t:149, title:'The state', beat:'State = (project, crews remaining). Histories arriving at B with 3 left face the same future, so they merge into one number.',
+     html: '<div class="viz-cycle">history 1 ↘<br>history 2 → <b>[ B · 3 crews left ]</b> → best total from here<br>history 3 ↗</div>'},
+    {t:204, title:'Working backwards: C row', beat:'C is last, so C takes whatever remains. Best from C: 0, 4, 5, 6, 6.',
+     html: dpTable([{label:'A+B+C', cells:blank()}, {label:'B+C', cells:blank()}, {label:'C', cells:cells(CROW, 'hl')}])},
+    {t:227, title:'B with 3 crews left', beat:'Try every amount for B, add the best C can do with the rest. Only giving B all three reaches the jump.',
+     html: cands(['B 0, leave 3 for C: 0 + 6 = 6','B 1, leave 2 for C: 1 + 5 = 6','B 2, leave 1 for C: 2 + 4 = 6','B 3, leave 0 for C: 9 + 0 = 9'], 3)},
+    {t:275, title:'The B+C row', beat:'Same for every number left. Four crews between B and C are worth 13: B takes 3, C takes 1.',
+     html: dpTable([{label:'A+B+C', cells:blank()}, {label:'B+C', cells:BCROW.map((v, i) => ({v: v, cls: i === 4 ? 'good' : 'hl'}))}, {label:'C', cells:cells(CROW)}])},
+    {t:306, title:'A with 4 crews', beat:'Every amount A could take, plus the table’s best for the remainder. Giving A nothing wins.',
+     html: cands(['A 0, leave 4: 0 + 13 = 13','A 1, leave 3: 3 + 9 = 12','A 2, leave 2: 5 + 5 = 10','A 3, leave 1: 6 + 4 = 10','A 4, leave 0: 7 + 0 = 7'], 0)},
+    {t:333, title:'Reconstruction', beat:'Follow the recorded decisions forwards: A 0 → B 3 → C 1. Total 0 + 9 + 4 = 13. Greedy got 10.',
+     html: boards({A:0,B:3,C:1}, 'B') + '<p class="viz-register">13 ✓ &nbsp;vs&nbsp; greedy 10 ✗</p>'},
+    {t:383, title:'Why the table can be trusted', beat:'Every split was tried at each row, using the best remainder, not an estimate. The tail of an optimal plan is optimal for its state — the principle of optimality.',
+     html: dpTable([{label:'A+B+C', cells:[{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:13,cls:'good'}]}, {label:'B+C', cells:cells(BCROW)}, {label:'C', cells:cells(CROW)}])},
+    {t:454, title:'The equation, and the cost', beat:'V(s) is the B row with the numbers taken out. Cost is states × actions: 1,010 × 20 = 20,200 evaluations, not 10.24 trillion plans. On this toy the table tried 20 options vs 15 splits — the saving appears at scale.',
+     html: '<div class="viz-formula">V(s) = max over a of [ reward(a) + V(next state) ]</div><p class="viz-register">1,010 states × 20 actions = <b>20,200</b></p>'},
+    {t:500, title:'Where it breaks', beat:'If B’s jump needs A funded too, “3 left at B” is two situations, not one. The state grows a flag, the table doubles — and ten variables of 100 values make 100¹⁰ = 10²⁰ states.',
+     html: '<div class="viz-cycle">[ B · 3 left ] splits into<br><b>[ B · 3 · A funded ]</b> and <b>[ B · 3 · A not funded ]</b><br>table × 2 … 100¹⁰ = 10²⁰ states</div>'},
+    {t:602, title:'Same table shape', beat:'Aligning strings, best path into each hidden state, valuing a position: decide the state, value it backwards, walk forwards.',
+     html: boards({A:0,B:3,C:1}) + '<p class="viz-register">value the state, not the history</p>'}
+  ];
+  const card = document.querySelector('.card[data-day="18"]');
+  const panel = document.getElementById('viz18Panel');
+  const stage = document.getElementById('viz18Stage');
+  const beat = document.getElementById('viz18Beat');
+  const prog = document.getElementById('viz18Prog');
+  const playBtn = document.getElementById('viz18Play');
+  const watchBtn = card.querySelector('.watch');
+  let idx = 0, timer = null, sync = true;
+  const day18Index = cards.indexOf(card);
+  function show(n) {
+    idx = Math.max(0, Math.min(S18.length - 1, n));
+    const s = S18[idx];
+    stage.innerHTML = '<span class="viz-stamp">' + s.title + ' · ≈' +
+      Math.floor(s.t / 60) + ':' + String(s.t % 60).padStart(2, '0') + '</span>' + s.html;
+    beat.textContent = s.beat;
+    prog.textContent = 'Scene ' + (idx + 1) + ' / ' + S18.length + (sync ? ' · synced' : ' · manual');
+  }
+  function stopAuto() { if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Play scenes'; } }
+  watchBtn.addEventListener('click', () => {
+    const open = !panel.classList.contains('open');
+    panel.classList.toggle('open', open);
+    watchBtn.setAttribute('aria-expanded', open);
+    watchBtn.textContent = open ? 'Hide visualization' : 'Watch it move';
+    if (!open) stopAuto();
+  });
+  document.getElementById('viz18Prev').addEventListener('click', () => { stopAuto(); sync = false; show(idx - 1); });
+  document.getElementById('viz18Next').addEventListener('click', () => { stopAuto(); sync = false; show(idx + 1); });
+  playBtn.addEventListener('click', () => {
+    if (timer) { stopAuto(); return; }
+    sync = false; show(idx);
+    playBtn.textContent = '⏸ Pause scenes';
+    timer = setInterval(() => { if (idx >= S18.length - 1) { stopAuto(); return; } show(idx + 1); }, 3500);
+  });
+  document.getElementById('viz18Sync').addEventListener('click', () => {
+    stopAuto(); sync = true;
+    if (current !== day18Index) load(day18Index);
+    else if (audio.paused) audio.play();
+    show(idx);
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (!sync || current !== day18Index || !panel.classList.contains('open')) return;
+    let n = 0;
+    S18.forEach((s, k) => { if (audio.currentTime >= s.t) n = k; });
+    if (n !== idx) show(n);
+  });
+  show(0);
+})();
 </script>
 </body>
 </html>
