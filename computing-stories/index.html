@@ -184,6 +184,71 @@
     .viz-board { min-width:6.2rem; padding:.5rem .55rem; }
     .viz-formula { font-size:1.05rem; }
   }
+
+  .vizpanel { --amber:#b97a12; --green:#2e6b34; --red:#b3261e; }
+  @media (prefers-color-scheme: dark) { .vizpanel { --amber:#e0aa4e; --green:#7fc98a; --red:#ff9d94; } }
+  .v2-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:.65rem; }
+  .v2-col { border:1.5px solid var(--line); border-radius:12px; padding:.65rem .5rem;
+    text-align:center; background:var(--card);
+    transition:border-color .4s, box-shadow .4s, opacity .4s; }
+  .v2-col.active { border-color:var(--amber);
+    box-shadow:0 0 0 2px color-mix(in srgb, var(--amber) 35%, transparent); }
+  .v2-col.chosen { border-color:var(--green);
+    box-shadow:0 0 0 2px color-mix(in srgb, var(--green) 30%, transparent); }
+  .v2-col.hazard { border-color:var(--red); }
+  .v2-col h3 { margin:0 0 2px; font-size:1.05rem; }
+  .v2-shape { color:var(--muted); font-size:.82rem; min-height:2.4em; line-height:1.35; }
+  .v2-bars { display:flex; align-items:flex-end; justify-content:center; gap:4px;
+    height:86px; margin:8px 0 2px; }
+  .v2-barwrap { display:flex; flex-direction:column; align-items:center; gap:2px;
+    font-family:system-ui, sans-serif; font-size:.68rem; color:var(--muted); }
+  .v2-bar { width:20px; border-radius:4px 4px 0 0;
+    background:color-mix(in srgb, var(--accent) 45%, transparent);
+    transition:height .5s, background .4s; }
+  .v2-bar.at { background:var(--amber); }
+  .v2-bar.at.good { background:var(--green); }
+  .v2-bar.at.bad { background:var(--red); }
+  .v2-tokens { min-height:1.6em; font-size:1.05rem; letter-spacing:2px;
+    color:color-mix(in srgb, var(--hue) 85%, var(--ink)); }
+  .v2-alloc { font-family:system-ui, sans-serif; font-size:.85rem; color:var(--muted); }
+  .v2-alloc b { color:var(--ink); font-size:1rem; }
+  .v2-pool { text-align:center; color:var(--muted);
+    font-family:system-ui, sans-serif; font-size:.9rem; margin-top:8px; }
+  .v2-flag { display:none; color:var(--red); font-size:.8rem; margin-top:6px; line-height:1.4; }
+  .v2-col.hazard .v2-flag { display:block; }
+  .viz-stage table.v2-table { font-family:system-ui, sans-serif; font-size:.92rem; }
+  .viz-stage table.v2-table td { transition:background .4s, color .4s; }
+  .viz-stage table.v2-table td.v2-hidden { color:transparent;
+    background:repeating-linear-gradient(45deg, transparent, transparent 5px,
+      color-mix(in srgb, var(--line) 55%, transparent) 5px,
+      color-mix(in srgb, var(--line) 55%, transparent) 6px); }
+  .viz-stage table.v2-table td.v2-hl { background:color-mix(in srgb, var(--amber) 28%, transparent);
+    font-weight:700; }
+  .viz-stage table.v2-table td.v2-hl.good { background:color-mix(in srgb, var(--green) 26%, transparent); }
+  .v2-reactive { font-size:1.05rem; text-align:center; margin:12px 4px 2px; min-height:3em; line-height:1.55; }
+  .v2-reactive b { color:var(--accent); }
+  .v2-sliderrow input[type=range] { flex:1; min-width:140px; accent-color:var(--accent); }
+  .v2-sliderrow label { font-family:system-ui, sans-serif; font-size:.92rem; }
+  .v2-beatlabel { display:block; text-align:center; margin-top:.8rem; }
+  .v2-beattext { min-height:5.2em; }
+  .v2-predict { border:1.5px dashed var(--amber); border-radius:12px;
+    padding:12px; margin:10px 0; display:none; }
+  .v2-predict.show { display:block; }
+  .v2-predict p { margin:.2em 0 .6em; line-height:1.55; }
+  .v2-predict input[type=number] { width:76px; font-size:1rem; padding:7px;
+    border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); }
+  .viz-btn.v2-primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700; }
+  .viz-btn.v2-primary:hover { background:color-mix(in srgb, var(--accent) 88%, #fff); }
+  .viz-btn:disabled { opacity:.45; cursor:default; }
+  .v2-feedback { display:none; border-left:4px solid var(--green);
+    padding:6px 12px; margin:10px 0; line-height:1.55; }
+  .v2-feedback.show { display:block; }
+  @media (max-width: 640px) {
+    .v2-bar { width:15px; }
+    .v2-bars { height:72px; }
+    .v2-shape { display:none; }
+    .viz-stage table.v2-table th, .viz-stage table.v2-table td { padding:.32rem .38rem; }
+  }
 </style>
 </head>
 <body>
@@ -812,17 +877,47 @@
 <p>Question to carry through the day. In a system you know, where are different histories being merged into one state, and what discarded detail about those histories could one day matter?</p>
         </div></div>
         <div class="vizpanel" id="viz18Panel"><div class="vizpanel-inner">
-          <p class="viz-note">The table fills backwards as the narration reaches it. Scene
-          timestamps are approximate. Stepping manually pauses audio sync.</p>
-          <div class="viz-controls">
-            <button class="viz-btn" id="viz18Prev" type="button">← Prev</button>
-            <button class="viz-btn" id="viz18Play" type="button">▶ Play scenes</button>
-            <button class="viz-btn" id="viz18Next" type="button">Next →</button>
-            <button class="viz-btn" id="viz18Sync" type="button">Sync to audio</button>
-            <span class="viz-progress" id="viz18Prog"></span>
+          <p class="viz-note">One diagram the whole way through. Drag the crew
+          count, make your predictions before the reveals, and the numbers in
+          the sentence below the diagram follow you. Beat timestamps are
+          approximate; touching anything pauses audio sync, and sync pauses
+          at a prediction until you answer or skip.</p>
+          <div class="viz-stage v2-stage">
+            <div class="v2-cols" id="v2Cols"></div>
+            <div class="v2-pool" id="v2Pool"></div>
+            <table class="v2-table" aria-label="Backwards table">
+              <thead><tr><th>crews left</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+              <tbody>
+                <tr id="v2RowC"><th>best from C</th></tr>
+                <tr id="v2RowBC"><th>best from B, C</th></tr>
+                <tr id="v2RowABC"><th>best from A, B, C</th></tr>
+              </tbody>
+            </table>
+            <p class="v2-reactive" id="v2Reactive"></p>
+            <div class="viz-controls v2-sliderrow">
+              <label for="v2Crews">Total crews: <b id="v2CrewCount">4</b></label>
+              <input type="range" id="v2Crews" min="0" max="4" step="1" value="4" aria-label="Total crews, 0 to 4">
+            </div>
+            <p class="viz-smallnote">The slider stops at 4 because those are the returns the story gives:
+            A 0, 3, 5, 6, 7 · B 0, 1, 2, 9, 10 · C 0, 4, 5, 6, 6.
+            Totals stay masked until you have made both predictions.</p>
           </div>
-          <div class="viz-stage" id="viz18Stage"></div>
-          <p class="viz-beat" id="viz18Beat"></p>
+          <p class="viz-progress v2-beatlabel" id="v2BeatLabel"></p>
+          <p class="viz-beat v2-beattext" id="v2BeatText"></p>
+          <div class="v2-predict" id="v2PredictBox">
+            <p id="v2PredictQ"></p>
+            <div class="viz-controls">
+              <input type="number" id="v2PredictInput" min="0" max="30" aria-label="Your predicted total">
+              <button class="viz-btn v2-primary" type="button" id="v2PredictBtn">Record prediction</button>
+              <button class="viz-btn" type="button" id="v2SkipBtn">Skip prediction</button>
+            </div>
+          </div>
+          <div class="v2-feedback" id="v2Feedback" aria-live="polite"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="v2PrevBtn">← Prev</button>
+            <button class="viz-btn" type="button" id="v2SyncBtn">Sync to audio</button>
+            <button class="viz-btn v2-primary" type="button" id="v2NextBtn">Next →</button>
+          </div>
         </div></div>
       </div>
     </article>
@@ -944,106 +1039,212 @@ document.getElementById('speed').addEventListener('click', e => {
   e.target.textContent = speeds[speedIdx] + '×';
 });
 
-// Day 18 visualization: scenes sync to the shared player when Day 18 is loaded.
+// Day 18 visualization v2: persistent diagram, 7 beats, crew slider,
+// recorded prediction gates. Syncs to the shared sticky player only while
+// Day 18 is loaded and the panel is open; manual interaction pauses sync;
+// sync pauses the audio at an unanswered prediction.
 (function () {
-  const RET = {A:[0,3,5,6,7], B:[0,1,2,9,10], C:[0,4,5,6,6]};
-  const boards = (alloc, hl) => '<div class="viz-boards">' + ['A','B','C'].map(p =>
-    '<div class="viz-board"' + (hl === p ? ' style="outline:2px solid var(--amber)"' : '') +
-    '><b>Project ' + p + '</b><div class="viz-tokens">' + '●'.repeat(alloc[p]) + '○'.repeat(4 - alloc[p]) +
-    '</div><div class="viz-ret">' + alloc[p] + ' crews → returns ' + RET[p][alloc[p]] + '</div></div>').join('') + '</div>';
-  const retTable = hl => {
-    let h = '<table><tr><th>crews</th>' + [0,1,2,3,4].map(n => '<th>' + n + '</th>').join('') + '</tr>';
-    for (const p of ['A','B','C']) h += '<tr><th>' + p + ' returns</th>' +
-      RET[p].map((v, i) => '<td class="' + (hl && hl[0] === p && hl[1] === i ? 'hl' : '') + '">' + v + '</td>').join('') + '</tr>';
-    return h + '</table>';
-  };
-  const dpTable = rows => {
-    let h = '<table><tr><th>crews left</th>' + [0,1,2,3,4].map(n => '<th>' + n + '</th>').join('') + '</tr>';
-    for (const r of rows) h += '<tr><th>' + r.label + '</th>' +
-      r.cells.map(c => '<td class="' + (c.cls || '') + '">' + c.v + '</td>').join('') + '</tr>';
-    return h + '</table>';
-  };
-  const CROW = [0,4,5,6,6], BCROW = [0,4,5,9,13];
-  const cells = (arr, cls) => arr.map(v => ({v: v, cls: cls || ''}));
-  const blank = () => cells(['·','·','·','·','·'], 'dim');
-  const cands = (list, win) => '<div class="viz-cands">' + list.map((s, i) =>
-    '<div class="' + (i === win ? 'win' : 'lose') + '">' + s + '</div>').join('') + '</div>';
-  const S18 = [
-    {t:0, title:'Bellman at RAND, 1949', beat:'Decide, the situation changes, decide again. Shrink the problem until you can watch it.',
-     html: boards({A:0,B:0,C:0}) + '<p class="viz-register">4 crews · 3 projects</p>'},
-    {t:47, title:'The returns', beat:'A and C pay early then flatten. B is nearly useless until three crews — then it jumps to 9.',
-     html: retTable(['B',3]) + '<p class="viz-smallnote">B at 3 crews: 2 → 9, the unlock.</p>'},
-    {t:76, title:'Greedy, crew by crew', beat:'Crew 1 to C (gain 4). Crew 2 to A (gain 3). Crew 3 to A (gain 2; C’s second would gain only 1). Crew 4 gains 1 anywhere.',
-     html: boards({A:3,B:0,C:1}, 'A') + '<p class="viz-register">greedy total = <b>10</b> · split 3-0-1</p>'},
-    {t:119, title:'Greedy is wrong', beat:'No single crew looks like the one that unlocks B. Enumeration of all 15 splits finds 13 — but 10 stages × 20 choices is 20¹⁰ ≈ 10.24 trillion plans.',
-     html: boards({A:0,B:3,C:1}, 'B') + '<p class="viz-register">optimum = <b>13</b> · split 0-3-1 · 15 splits here, 10.24 trillion at scale</p>'},
-    {t:149, title:'The state', beat:'State = (project, crews remaining). Histories arriving at B with 3 left face the same future, so they merge into one number.',
-     html: '<div class="viz-cycle">history 1 ↘<br>history 2 → <b>[ B · 3 crews left ]</b> → best total from here<br>history 3 ↗</div>'},
-    {t:204, title:'Working backwards: C row', beat:'C is last, so C takes whatever remains. Best from C: 0, 4, 5, 6, 6.',
-     html: dpTable([{label:'A+B+C', cells:blank()}, {label:'B+C', cells:blank()}, {label:'C', cells:cells(CROW, 'hl')}])},
-    {t:227, title:'B with 3 crews left', beat:'Try every amount for B, add the best C can do with the rest. Only giving B all three reaches the jump.',
-     html: cands(['B 0, leave 3 for C: 0 + 6 = 6','B 1, leave 2 for C: 1 + 5 = 6','B 2, leave 1 for C: 2 + 4 = 6','B 3, leave 0 for C: 9 + 0 = 9'], 3)},
-    {t:275, title:'The B+C row', beat:'Same for every number left. Four crews between B and C are worth 13: B takes 3, C takes 1.',
-     html: dpTable([{label:'A+B+C', cells:blank()}, {label:'B+C', cells:BCROW.map((v, i) => ({v: v, cls: i === 4 ? 'good' : 'hl'}))}, {label:'C', cells:cells(CROW)}])},
-    {t:306, title:'A with 4 crews', beat:'Every amount A could take, plus the table’s best for the remainder. Giving A nothing wins.',
-     html: cands(['A 0, leave 4: 0 + 13 = 13','A 1, leave 3: 3 + 9 = 12','A 2, leave 2: 5 + 5 = 10','A 3, leave 1: 6 + 4 = 10','A 4, leave 0: 7 + 0 = 7'], 0)},
-    {t:333, title:'Reconstruction', beat:'Follow the recorded decisions forwards: A 0 → B 3 → C 1. Total 0 + 9 + 4 = 13. Greedy got 10.',
-     html: boards({A:0,B:3,C:1}, 'B') + '<p class="viz-register">13 ✓ &nbsp;vs&nbsp; greedy 10 ✗</p>'},
-    {t:383, title:'Why the table can be trusted', beat:'Every split was tried at each row, using the best remainder, not an estimate. The tail of an optimal plan is optimal for its state — the principle of optimality.',
-     html: dpTable([{label:'A+B+C', cells:[{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:'·',cls:'dim'},{v:13,cls:'good'}]}, {label:'B+C', cells:cells(BCROW)}, {label:'C', cells:cells(CROW)}])},
-    {t:454, title:'The equation, and the cost', beat:'V(s) is the B row with the numbers taken out. Cost is states × actions: 1,010 × 20 = 20,200 evaluations, not 10.24 trillion plans. On this toy the table tried 20 options vs 15 splits — the saving appears at scale.',
-     html: '<div class="viz-formula">V(s) = max over a of [ reward(a) + V(next state) ]</div><p class="viz-register">1,010 states × 20 actions = <b>20,200</b></p>'},
-    {t:500, title:'Where it breaks', beat:'If B’s jump needs A funded too, “3 left at B” is two situations, not one. The state grows a flag, the table doubles — and ten variables of 100 values make 100¹⁰ = 10²⁰ states.',
-     html: '<div class="viz-cycle">[ B · 3 left ] splits into<br><b>[ B · 3 · A funded ]</b> and <b>[ B · 3 · A not funded ]</b><br>table × 2 … 100¹⁰ = 10²⁰ states</div>'},
-    {t:602, title:'Same table shape', beat:'Aligning strings, best path into each hidden state, valuing a position: decide the state, value it backwards, walk forwards.',
-     html: boards({A:0,B:3,C:1}) + '<p class="viz-register">value the state, not the history</p>'}
-  ];
   const card = document.querySelector('.card[data-day="18"]');
   const panel = document.getElementById('viz18Panel');
-  const stage = document.getElementById('viz18Stage');
-  const beat = document.getElementById('viz18Beat');
-  const prog = document.getElementById('viz18Prog');
-  const playBtn = document.getElementById('viz18Play');
   const watchBtn = card.querySelector('.watch');
-  let idx = 0, timer = null, sync = true;
-  const day18Index = cards.indexOf(card);
-  function show(n) {
-    idx = Math.max(0, Math.min(S18.length - 1, n));
-    const s = S18[idx];
-    stage.innerHTML = '<span class="viz-stamp">' + s.title + ' · ≈' +
-      Math.floor(s.t / 60) + ':' + String(s.t % 60).padStart(2, '0') + '</span>' + s.html;
-    beat.textContent = s.beat;
-    prog.textContent = 'Scene ' + (idx + 1) + ' / ' + S18.length + (sync ? ' · synced' : ' · manual');
+  const dayIndex = cards.indexOf(card);
+  const R = {A:[0,3,5,6,7], B:[0,1,2,9,10], C:[0,4,5,6,6]};
+  const KEYS = ["A","B","C"];
+  const SHAPE = {A:"gives early, then flattens",
+                 B:"nearly useless until 3 crews, then jumps to 9",
+                 C:"gives early, then flattens"};
+  function greedyAlloc(n){
+    const x = {A:0,B:0,C:0};
+    for(let i=0;i<n;i++){
+      let pick=null, best=-Infinity;
+      for(const k of KEYS){ // A,B,C order breaks the final tie the story's way: 3-0-1
+        const gain = R[k][x[k]+1]-R[k][x[k]];
+        if(gain>best){best=gain;pick=k;}
+      }
+      x[pick]++;
+    }
+    return x;
   }
-  function stopAuto() { if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Play scenes'; } }
+  function total(x){return KEYS.reduce((s,k)=>s+R[k][x[k]],0);}
+  function optimumAlloc(n){
+    let best=null;
+    for(let a=0;a<=n;a++)for(let b=0;b<=n-a;b++){
+      const c=n-a-b, x={A:a,B:b,C:c}, t=total(x);
+      if(!best||t>best.t)best={t,x};
+    }
+    return best;
+  }
+  function bcRow(){
+    const row=[];
+    for(let s=0;s<=4;s++){let m=0;for(let b=0;b<=s;b++)m=Math.max(m,R.B[b]+R.C[s-b]);row.push(m);}
+    return row;
+  }
+  const ROW_C = R.C.slice(), ROW_BC = bcRow(),
+        ROW_ABC = [0,1,2,3,4].map(n=>optimumAlloc(n).t);
+  const BEATS = [
+   {t:0,   title:"The manager's problem",
+    text:"Four identical crews, three projects. Each column shows what a project returns for 0 to 4 crews; the amber bar is where its crews currently sit. B is the odd one: almost nothing until three crews, then a jump to 9. Drag the crew count and watch the columns, but the totals are masked until you have predicted them."},
+   {t:75,  title:"Greedy, predicted first", predict:"greedy",
+    text:"The obvious way to allocate is greedily: each crew to whichever project gains most from it, one crew at a time. Before the diagram shows you, commit to a number."},
+   {t:149, title:"Working backwards", predict:"optimum",
+    text:"Bellman's move: stop asking for the best complete plan, and ask what a situation is worth. A situation here is which project you are about to decide, and how many crews remain. The table under the columns fills from the end: C first, because with C last there is nothing to decide. But first, your second prediction."},
+   {t:227, title:"The B row",
+    text:"One step earlier, at B, every split is tried against the C row already computed. With three crews left at B: 0+6, 1+5, 2+4, then 9+0. The B, C row records the best total for each number of crews left, and how it was achieved. Notice the last cell: four crews shared between B and C are already worth more than greedy managed with all three projects."},
+   {t:289, title:"A has its turn, then reconstruction",
+    text:"At A with four crews, each amount A might take is added to the B, C row beneath it: 0+13, 3+9, 5+5, 6+4, 7+0. The best gives A nothing. Then walk forwards following the recorded decisions: A takes 0, B takes 3, C takes 1. The tokens in the columns are that allocation now."},
+   {t:454, title:"The equation, and the slider unlocked",
+    text:"Written generally: the best total from a state is the maximum, over actions, of the reward plus the best total of the state the action leads to. That is only the B row with the numbers taken out. Now drag the crew count freely. Greedy and the optimum agree up to three crews, in total if not in split, and only come apart at four, where the threshold finally fits. On this small problem the table tries 20 options against 15 complete splits; the saving appears as states and stages grow: ten stages, 101 amounts, twenty actions is 1,010 states and 20,200 evaluations in place of 10.24 trillion plans."},
+   {t:500, title:"Where it breaks, and a question to carry",
+    text:"Suppose B's jump at three crews only happens if A also got a crew, because they share a power supply A has to switch on. Then arriving at B with three crews left is two different situations, and merging them into one number is an error. The state must grow a flag, and the table doubles. That is the boundary: the state must contain everything about the past that can affect the future, and as little else as possible. Question to carry: in a system you know, where are different histories being merged into one state, and what discarded detail could one day matter?"}
+  ];
+  const state = {beat:0, crews:4, sync:false,
+    pred:{greedy:null, optimum:null}, skipped:{greedy:false, optimum:false},
+    revealed:{greedy:false, optimum:false}};
+  const $ = id => document.getElementById(id);
+  const colsEl = $("v2Cols");
+  for(const k of KEYS){
+    const col = document.createElement("div");
+    col.className = "v2-col"; col.id = "v2Col"+k;
+    let bars = "";
+    for(let i=0;i<=4;i++)
+      bars += `<div class="v2-barwrap"><span>${R[k][i]}</span><div class="v2-bar" id="v2Bar${k}${i}" style="height:${4+R[k][i]*7}px"></div><span>${i}</span></div>`;
+    col.innerHTML = `<h3>Project ${k}</h3><div class="v2-shape">${SHAPE[k]}</div>
+      <div class="v2-bars">${bars}</div>
+      <div class="v2-tokens" id="v2Tok${k}"></div>
+      <div class="v2-alloc" id="v2Alloc${k}"></div>
+      <div class="v2-flag">⚠ jump needs A funded too — state incomplete</div>`;
+    colsEl.appendChild(col);
+  }
+  for(const [rowId,row] of [["v2RowC",ROW_C],["v2RowBC",ROW_BC],["v2RowABC",ROW_ABC]]){
+    const tr = $(rowId);
+    row.forEach((v,s)=>{const td=document.createElement("td");td.textContent=v;td.id=rowId+"_"+s;tr.appendChild(td);});
+  }
+  function unlocked(){return state.revealed.greedy && state.revealed.optimum;}
+  function currentAlloc(){
+    if(state.beat>=4) return {x:optimumAlloc(state.crews).x, kind:"optimum"};
+    if(state.beat>=1 && state.revealed.greedy) return {x:greedyAlloc(state.crews), kind:"greedy"};
+    return {x:{A:0,B:0,C:0}, kind:"none"};
+  }
+  function render(){
+    const {x,kind} = currentAlloc();
+    const g = greedyAlloc(state.crews), gt = total(g);
+    const o = optimumAlloc(state.crews);
+    for(const k of KEYS){
+      const col = $("v2Col"+k);
+      col.className = "v2-col"
+        + (state.beat===3 && k==="B" ? " active" : "")
+        + (state.beat>=4 && x[k]>0 ? " chosen" : "")
+        + (state.beat===6 && k==="B" ? " hazard" : "");
+      $("v2Tok"+k).textContent = "●".repeat(x[k]);
+      $("v2Alloc"+k).innerHTML = kind==="none" ? "no crews yet"
+        : `<b>${x[k]}</b> crew${x[k]===1?"":"s"} → returns <b>${R[k][x[k]]}</b>`;
+      for(let i=0;i<=4;i++){
+        const bar = $("v2Bar"+k+i);
+        bar.className = "v2-bar" + (kind!=="none" && i===x[k] ? " at" + (kind==="optimum"?" good":(gt<o.t?" bad":"")) : "");
+      }
+    }
+    const placed = KEYS.reduce((s,k)=>s+x[k],0);
+    $("v2Pool").textContent = kind==="none"
+      ? `${state.crews} crew${state.crews===1?"":"s"} in the pool, none placed yet`
+      : `${kind==="greedy"?"Greedy":"Optimum"} split ${x.A}-${x.B}-${x.C} · ${placed} of ${state.crews} crews placed`;
+    const showC = state.beat>=2 && state.revealed.optimum, showBC = state.beat>=3, showABC = state.beat>=4;
+    [["v2RowC",showC],["v2RowBC",showBC],["v2RowABC",showABC]].forEach(([rowId,show])=>{
+      for(let s=0;s<=4;s++){
+        const td = $(rowId+"_"+s);
+        td.className = !show ? "v2-hidden" : (s===state.crews ? "v2-hl"+(rowId==="v2RowABC"?" good":"") : "");
+      }
+    });
+    const fmt = a => `${a.A}-${a.B}-${a.C}`;
+    $("v2Reactive").innerHTML = !unlocked()
+      ? `With <b>${state.crews} crew${state.crews===1?"":"s"}</b>, greedy will get <b>?</b> and the best split is worth <b>?</b>. Predict both to unmask.`
+      : `With <b>${state.crews} crew${state.crews===1?"":"s"}</b>, greedy splits ${fmt(g)} for <b>${gt}</b>; ` +
+        `the table splits ${fmt(o.x)} for <b>${o.t}</b>` +
+        (gt===o.t ? ` — greedy ties the optimum here.` : ` — greedy leaves <b>${o.t-gt}</b> on the table.`);
+    $("v2CrewCount").textContent = state.crews;
+    const beat = BEATS[state.beat];
+    $("v2BeatLabel").textContent = `Beat ${state.beat+1} of ${BEATS.length} · ${beat.title} · ≈${Math.floor(beat.t/60)}:${String(beat.t%60).padStart(2,"0")} in the audio` + (state.sync?" · synced":" · manual");
+    $("v2BeatText").textContent = beat.text;
+    const need = beat.predict && !state.revealed[beat.predict];
+    $("v2PredictBox").className = "v2-predict" + (need?" show":"");
+    if(need){
+      $("v2PredictQ").textContent = beat.predict==="greedy"
+        ? "What total will greedy get with 4 crews? Record it before the reveal."
+        : "What is the best total anyone can get with 4 crews? Record it before the table fills.";
+      $("v2PredictInput").value = "";
+    }
+    $("v2PrevBtn").disabled = state.beat===0;
+    $("v2NextBtn").disabled = state.beat===BEATS.length-1 || !!need;
+    $("v2SyncBtn").textContent = state.sync ? "Sync on — touch anything to pause" : "Sync to audio";
+  }
+  function feedback(html){const f=$("v2Feedback");f.innerHTML=html;f.className="v2-feedback show";}
+  function pauseSync(){state.sync=false;}
+  function recordPrediction(skip){
+    const beat = BEATS[state.beat], kind = beat.predict;
+    if(!kind) return;
+    pauseSync();
+    const val = skip ? null : Number($("v2PredictInput").value);
+    if(!skip && ($("v2PredictInput").value==="" || Number.isNaN(val))){$("v2PredictInput").focus();return;}
+    state.pred[kind] = val; state.skipped[kind] = skip; state.revealed[kind] = true;
+    if(kind==="greedy"){
+      feedback(skip
+        ? "Skipped. Greedy gets <b>10</b>, split 3-0-1. No single crew ever looks like the one that unlocks B, because the unlocking is a property of three crews together."
+        : `You predicted <b>${val}</b>. Greedy gets <b>10</b>, split 3-0-1` +
+          (val===10 ? " — exactly right, and it is still the wrong allocation, as the table is about to show."
+                    : val>10 ? " — greedy cannot reach that, because no single crew looks worth giving to B."
+                             : " — greedy does a little better than that, and still misses the split that matters."));
+    } else {
+      feedback("Prediction recorded" + (skip?" (skipped)":`: <b>${val}</b>`) +
+        ". Hold it against the table as it fills; the verdict comes when A has had its turn.");
+    }
+    render();
+  }
   watchBtn.addEventListener('click', () => {
     const open = !panel.classList.contains('open');
     panel.classList.toggle('open', open);
     watchBtn.setAttribute('aria-expanded', open);
     watchBtn.textContent = open ? 'Hide visualization' : 'Watch it move';
-    if (!open) stopAuto();
+    if (!open) pauseSync();
+    render();
   });
-  document.getElementById('viz18Prev').addEventListener('click', () => { stopAuto(); sync = false; show(idx - 1); });
-  document.getElementById('viz18Next').addEventListener('click', () => { stopAuto(); sync = false; show(idx + 1); });
-  playBtn.addEventListener('click', () => {
-    if (timer) { stopAuto(); return; }
-    sync = false; show(idx);
-    playBtn.textContent = '⏸ Pause scenes';
-    timer = setInterval(() => { if (idx >= S18.length - 1) { stopAuto(); return; } show(idx + 1); }, 3500);
+  $("v2PredictBtn").addEventListener("click",()=>recordPrediction(false));
+  $("v2SkipBtn").addEventListener("click",()=>recordPrediction(true));
+  $("v2NextBtn").addEventListener("click",()=>{
+    pauseSync();
+    if(state.beat<BEATS.length-1) state.beat++;
+    if(state.beat===4 && state.revealed.optimum){
+      const p = state.pred.optimum;
+      feedback(state.skipped.optimum
+        ? "You skipped the optimum prediction. It is <b>13</b>, split 0-3-1 — three more than greedy's 10."
+        : `You predicted the optimum would be <b>${p}</b>. It is <b>13</b>, split 0-3-1` +
+          (p===13 ? " — right, including that A gets nothing." :
+           p<13 ? " — the B threshold was worth more than it looked." :
+                  " — no split reaches that; 13 is the ceiling the table proves."));
+    }
+    render();
   });
-  document.getElementById('viz18Sync').addEventListener('click', () => {
-    stopAuto(); sync = true;
-    if (current !== day18Index) load(day18Index);
-    else if (audio.paused) audio.play();
-    show(idx);
+  $("v2PrevBtn").addEventListener("click",()=>{pauseSync();if(state.beat>0)state.beat--;render();});
+  $("v2Crews").addEventListener("input",e=>{pauseSync();state.crews=Number(e.target.value);render();});
+  $("v2SyncBtn").addEventListener("click",()=>{
+    state.sync = true;
+    if (current !== dayIndex) load(dayIndex);
+    else if (audio.paused) { const p = audio.play(); if (p && p.catch) p.catch(() => {}); }
+    render();
   });
-  audio.addEventListener('timeupdate', () => {
-    if (!sync || current !== day18Index || !panel.classList.contains('open')) return;
-    let n = 0;
-    S18.forEach((s, k) => { if (audio.currentTime >= s.t) n = k; });
-    if (n !== idx) show(n);
+  audio.addEventListener("timeupdate",()=>{
+    if(!state.sync || current !== dayIndex || !panel.classList.contains('open')) return;
+    const t = audio.currentTime;
+    let target = 0;
+    BEATS.forEach((b,i)=>{if(t>=b.t)target=i;});
+    if(target!==state.beat){
+      const beat = BEATS[target];
+      if(beat.predict && !state.revealed[beat.predict]){
+        state.beat = target; state.sync = false; audio.pause();
+        feedback("Audio paused for your prediction. Record it, then press Sync to audio to resume.");
+      } else state.beat = target;
+      render();
+    }
   });
-  show(0);
+  render();
 })();
 </script>
 </body>
