@@ -4,129 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computing Stories — one idea a day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,700;0,800;1,700&family=IBM+Plex+Sans:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <meta name="description" content="One computer science idea a day, told through the people behind it. Listen or read, in order.">
 <style>
-  :root { color-scheme: light dark; --bg:#faf6ef; --ink:#221d16; --muted:#6f6455; --card:#fffdf8; --line:#e4dac8; --accent:#b3543f;
-    --shadow-card: 0 1px 2px rgb(60 45 25 / .05), 0 8px 24px rgb(60 45 25 / .06);
-    --shadow-card-hover: 0 2px 4px rgb(60 45 25 / .06), 0 18px 42px rgb(60 45 25 / .12);
-    --shadow-player: 0 18px 50px rgb(43 32 18 / .22), 0 4px 14px rgb(43 32 18 / .12); }
-  @media (prefers-color-scheme: dark) { :root { --bg:#171410; --ink:#f0e8da; --muted:#a89a85; --card:#201b15; --line:#38302a; --accent:#e08a6d;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 10px 28px rgb(0 0 0 / .32);
-    --shadow-card-hover: 0 2px 6px rgb(0 0 0 / .4), 0 20px 46px rgb(0 0 0 / .45);
-    --shadow-player: 0 18px 50px rgb(0 0 0 / .55), 0 4px 14px rgb(0 0 0 / .4); } }
+  :root { color-scheme: light dark;
+    --bg:#edf2ec; --ink:#12291d; --muted:#46584c; --card:#fbfdfb; --line:#c3d0c4; --accent:#7d5a10; --gold:#a67c1f; --deep:#14532d;
+    --serif:'Newsreader', Georgia, 'Times New Roman', serif;
+    --display:'Spectral', Georgia, serif;
+    --sans:'IBM Plex Sans', system-ui, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0c1711; --ink:#e8f0e6; --muted:#a9bda9; --card:#14231a; --line:#2c4032; --accent:#d4af5f; --gold:#c9a24b; --deep:#1d6a4a; } }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { margin:0; background:
-      radial-gradient(60rem 28rem at 85% -8rem, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
-      var(--bg);
-    color:var(--ink); font-family: Georgia, 'Times New Roman', serif; padding-bottom: 8.5rem; -webkit-font-smoothing: antialiased; }
-  body::before { content:""; display:block; height:3px;
-    background: linear-gradient(90deg, transparent, var(--accent) 18%, #c98a4b 50%, var(--accent) 82%, transparent); opacity:.75; }
-  header { position:relative; max-width: 62rem; margin: 0 auto; padding: 4.2rem 1.25rem 2.2rem; }
-  header::after { content:""; position:absolute; left:1.25rem; right:1.25rem; bottom:0; height:1px;
-    background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent); }
-  .kicker { display:flex; align-items:center; gap:.8rem; font-family: system-ui, sans-serif; text-transform: uppercase;
-    letter-spacing:.22em; font-size:.76rem; color:var(--accent); font-weight:700; margin:0; }
-  .kicker::after { content:""; height:1px; width:3.2rem; background: color-mix(in srgb, var(--accent) 55%, transparent); }
-  h1 { font-size: clamp(2.6rem, 6.5vw, 4.3rem); line-height:1.02; letter-spacing:-.015em; margin:.55rem 0 .9rem; font-weight:600; }
-  .lede { font-size:1.2rem; line-height:1.65; color:var(--muted); max-width: 42rem; margin:0; }
-  .stats { font-family: system-ui, sans-serif; font-size:.85rem; letter-spacing:.02em; color:var(--muted);
-    margin-top:1.6rem; display:flex; gap:.55rem; flex-wrap:wrap; }
-  .stats span { padding:.38rem .8rem; border:1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius:999px;
-    background: color-mix(in srgb, var(--card) 72%, transparent); box-shadow: 0 1px 2px rgb(60 45 25 / .04); }
-  main { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; display:grid; gap:1.15rem; }
-  .card { display:grid; grid-template-columns: 10.5rem 1fr; gap:1.5rem; background:var(--card);
-    border:1px solid color-mix(in srgb, var(--line) 78%, transparent); border-radius:20px; padding:1.35rem;
-    box-shadow: var(--shadow-card);
-    transition: transform .35s cubic-bezier(.22,.8,.3,1), box-shadow .35s ease, border-color .35s ease; }
-  .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--hue) 42%, var(--line));
-    box-shadow: var(--shadow-card-hover), 0 12px 34px color-mix(in srgb, var(--hue) 16%, transparent); }
-  .card.active { border-color: color-mix(in srgb, var(--hue) 65%, var(--line));
-    box-shadow: var(--shadow-card-hover), 0 0 0 1px color-mix(in srgb, var(--hue) 35%, transparent),
-      0 14px 38px color-mix(in srgb, var(--hue) 20%, transparent); }
-  .art { position:relative; border-radius:15px; min-height:10.5rem; display:grid; place-items:center; color:#fff; overflow:hidden;
-    background: linear-gradient(150deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #1c1712));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), inset 0 -18px 34px rgb(0 0 0 / .18), 0 8px 20px color-mix(in srgb, var(--hue) 28%, transparent); }
-  .art::after { content:""; position:absolute; inset:0;
-    background: radial-gradient(120% 90% at 18% 8%, rgb(255 255 255 / .20), transparent 55%); pointer-events:none; }
-  .art svg { width:62%; height:auto; opacity:.95; transition: transform .45s cubic-bezier(.22,.8,.3,1); }
-  .card:hover .art svg { transform: scale(1.045); }
-  .art .num { position:absolute; right:.75rem; bottom:.4rem; font-family: system-ui, sans-serif; font-weight:800; font-size:1.5rem; opacity:.55; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--serif);
+    font-size:1.06rem; padding-bottom:8.5rem; -webkit-font-smoothing:antialiased; }
+  ::selection { background: color-mix(in srgb, var(--accent) 28%, transparent); }
+  header, main, footer { max-width:64rem; margin:0 auto; padding-left:1.25rem; padding-right:1.25rem; }
+  header { padding-top:3.4rem; }
+  .masthead-rule { border-top:3px solid var(--ink); border-bottom:1px solid var(--gold); height:5px; }
+  .dateline { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+    font-family:var(--sans); font-size:.8rem; font-weight:600; letter-spacing:.04em;
+    color:var(--muted); padding:.7rem 0 0; margin:0; }
+  h1 { font-family:var(--display); font-weight:800; font-size:clamp(3rem,8.5vw,5.6rem);
+    line-height:.98; letter-spacing:-.02em; margin:1.1rem 0 1rem; text-wrap:balance; }
+  .lede { font-size:1.32rem; line-height:1.55; max-width:40rem; margin:0; text-wrap:pretty; }
+  .lede em { color:var(--accent); }
+  .latest { display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; margin-top:2rem;
+    padding:1.1rem 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .latest .lab { font-family:var(--sans); font-size:.78rem; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--accent); }
+  .latest a { font-family:var(--display); font-weight:700; font-size:1.45rem; color:var(--ink);
+    text-decoration:none; border-bottom:2px solid var(--gold); }
+  .latest a:hover { color:var(--accent); }
+  .latest .when { font-family:var(--sans); font-size:.85rem; color:var(--muted); }
+  nav.contents { margin-top:2.2rem; }
+  nav.contents h2 { font-family:var(--sans); font-size:.8rem; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--muted); margin:0 0 .6rem; }
+  nav.contents ol { list-style:none; margin:0; padding:0; columns:2; column-gap:3rem; }
+  nav.contents li { break-inside:avoid; }
+  nav.contents a { display:flex; align-items:baseline; gap:.7rem; padding:.42rem 0;
+    color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--line); }
+  nav.contents a:hover .toc-title { color:var(--accent); }
+  .toc-day { font-family:var(--sans); font-size:.78rem; font-weight:700; color:var(--accent);
+    min-width:3.4rem; font-variant-numeric:tabular-nums; }
+  .toc-title { flex:1; font-size:1.02rem; line-height:1.3; }
+  .toc-dur { font-family:var(--sans); font-size:.8rem; color:var(--muted);
+    font-variant-numeric:tabular-nums; }
+  main { padding-top:1rem; padding-bottom:3rem; }
+  .card { display:grid; grid-template-columns:11rem 1fr; gap:2rem; padding:2.4rem 0;
+    border-top:1px solid var(--line); scroll-margin-top:1.5rem; }
+  .card.active .art { outline:3px solid color-mix(in srgb, var(--hue) 70%, var(--ink)); outline-offset:3px; }
+  .art { position:relative; align-self:start; aspect-ratio:1; border-radius:6px; display:grid;
+    place-items:center; color:#fff; overflow:hidden;
+    background: color-mix(in srgb, var(--hue) 72%, #0d1f16); }
+  .art svg { width:64%; height:auto; transition:transform .45s cubic-bezier(.16,1,.3,1); }
+  .card:hover .art svg { transform:scale(1.05); }
+  .art .num { position:absolute; right:.7rem; bottom:.35rem; font-family:var(--display);
+    font-weight:800; font-size:1.7rem; color:#fff; }
   .body { display:flex; flex-direction:column; min-width:0; }
-  .meta { font-family: system-ui, sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:.74rem; color:var(--muted); margin:.2rem 0 .4rem; }
-  h2 { font-size:1.58rem; margin:0 0 .32rem; line-height:1.18; letter-spacing:-.01em; }
-  .people { font-style:italic; color: color-mix(in srgb, var(--hue) 78%, var(--ink)); margin:0 0 .6rem; }
-  .hook { line-height:1.62; color:var(--muted); margin:0 0 1.1rem; max-width:38rem; }
-  .actions { display:flex; gap:.6rem; flex-wrap:wrap; align-items:center; font-family: system-ui, sans-serif; margin-top:auto; }
-  button, .dl { font: inherit; font-size:.92rem; border-radius:999px; padding:.52rem 1.08rem; cursor:pointer; text-decoration:none;
-    transition: transform .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
-  button:active, .dl:active { transform: translateY(1px) scale(.985); }
-  button:focus-visible, .dl:focus-visible, #seek:focus-visible { outline:2px solid color-mix(in srgb, var(--hue, var(--accent)) 75%, transparent); outline-offset:2px; }
-  .play { background:var(--hue); color:#fff; border:1px solid var(--hue); font-weight:700;
-    box-shadow: 0 5px 16px color-mix(in srgb, var(--hue) 34%, transparent); }
-  .play:hover { transform: translateY(-1px); box-shadow: 0 8px 22px color-mix(in srgb, var(--hue) 42%, transparent);
-    background: color-mix(in srgb, var(--hue) 88%, #fff); }
-  .read, .copy { background:transparent; color:var(--ink); border:1px solid var(--line); }
-  .read:hover, .copy:hover { border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
-    background: color-mix(in srgb, var(--hue) 7%, transparent); transform: translateY(-1px); }
-  .dl { margin-left:auto; color:var(--muted); border:1px solid color-mix(in srgb, var(--line) 85%, transparent);
-    background: color-mix(in srgb, var(--bg) 55%, transparent); font-weight:600; letter-spacing:.02em; }
-  .dl::before { content:"↓"; margin-right:.45rem; font-weight:700; color: color-mix(in srgb, var(--hue) 80%, var(--muted)); }
+  .meta { font-family:var(--sans); font-size:.8rem; font-weight:600; letter-spacing:.05em;
+    text-transform:uppercase; color:var(--muted); margin:.15rem 0 .45rem;
+    font-variant-numeric:tabular-nums; }
+  .card h2 { font-family:var(--display); font-weight:700; font-size:clamp(1.7rem,3.4vw,2.15rem);
+    line-height:1.12; letter-spacing:-.01em; margin:0 0 .4rem; text-wrap:balance; }
+  .people { font-style:italic; font-size:1.08rem;
+    color: color-mix(in srgb, var(--hue) 62%, var(--ink)); margin:0 0 .65rem; }
+  .hook { line-height:1.62; color:var(--muted); margin:0 0 1.25rem; max-width:38rem;
+    text-wrap:pretty; }
+  .actions { display:flex; gap:.55rem .9rem; flex-wrap:wrap; align-items:center;
+    font-family:var(--sans); margin-top:auto; }
+  button, .dl { font:inherit; font-size:.92rem; cursor:pointer; text-decoration:none;
+    transition:background-color .18s ease, color .18s ease, border-color .18s ease; }
+  button:focus-visible, .dl:focus-visible, #seek:focus-visible, a:focus-visible {
+    outline:2px solid var(--accent); outline-offset:2px; }
+  .play { background: color-mix(in srgb, var(--hue) 72%, #0d1f16); color:#fff; border:none;
+    border-radius:999px; padding:.62rem 1.3rem; font-weight:700; }
+  .play:hover { background: color-mix(in srgb, var(--hue) 60%, #0d1f16); }
+  .read, .copy, .watch, .playit { background:none; border:none; color:var(--ink);
+    padding:.55rem .15rem; font-weight:600; border-bottom:2px solid var(--line); border-radius:0; }
+  .read:hover, .copy:hover, .watch:hover, .playit:hover {
+    border-bottom-color: color-mix(in srgb, var(--hue) 75%, var(--ink)); }
+  .dl { margin-left:auto; color:var(--muted); font-weight:600; padding:.55rem .15rem;
+    border-bottom:2px solid transparent; }
   .actions .video { margin-left:auto; }
   .actions .video + .dl { margin-left:0; }
-  .dl.video::before { content:"▶"; font-size:.78em; }
-  .dl:hover { color:var(--ink); border-color: color-mix(in srgb, var(--hue) 50%, var(--line));
-    background: color-mix(in srgb, var(--hue) 8%, transparent); transform: translateY(-1px); }
-  .transcript { display:grid; grid-template-rows: 0fr; opacity:0; visibility:hidden;
-    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .3s ease, visibility 0s linear .45s; }
-  .transcript.open { grid-template-rows: 1fr; opacity:1; visibility:visible;
-    transition: grid-template-rows .45s cubic-bezier(.22,.8,.3,1), opacity .35s ease .05s, visibility 0s; }
+  .dl:hover { color:var(--ink); border-bottom-color:var(--line); }
+  .transcript { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden;
+    transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1), opacity .3s ease, visibility 0s linear .45s; }
+  .transcript.open { grid-template-rows:1fr; opacity:1; visibility:visible;
+    transition:grid-template-rows .45s cubic-bezier(.16,1,.3,1), opacity .35s ease .05s, visibility 0s; }
   .transcript-inner { overflow:hidden; min-height:0; }
-  .transcript-inner > :first-child { margin-top:1.2rem; border-top:1px solid var(--line); padding-top:1.05rem; }
-  .transcript p { line-height:1.78; font-size:1.04rem; max-width:42rem; margin:0 0 1rem; }
-  footer { max-width:62rem; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:.95rem; line-height:1.65; }
-  #player { --now-hue: var(--accent); position:fixed; left:1rem; right:1rem; bottom:calc(1rem + env(safe-area-inset-bottom));
-    max-width:62rem; margin:0 auto; border-radius:22px; border:1px solid color-mix(in srgb, var(--line) 72%, transparent);
-    background: color-mix(in srgb, var(--card) 78%, transparent);
-    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
-    box-shadow: var(--shadow-player), inset 0 1px 0 rgb(255 255 255 / .35);
-    padding:.85rem 1.1rem; z-index:10; animation: player-in .45s cubic-bezier(.22,.8,.3,1); }
-  @keyframes player-in { from { opacity:0; transform: translateY(14px); } to { opacity:1; transform:none; } }
-  #player .inner { display:flex; align-items:center; gap:.9rem; font-family: system-ui, sans-serif; }
-  #thumb { flex:none; width:3rem; height:3rem; border-radius:13px; display:grid; place-items:center; color:#fff;
-    font-weight:800; font-size:.95rem; letter-spacing:.04em;
-    background: linear-gradient(150deg, var(--now-hue), color-mix(in srgb, var(--now-hue) 55%, #1c1712));
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 6px 16px color-mix(in srgb, var(--now-hue) 38%, transparent);
-    transition: background .35s ease; }
-  #toggle { width:3rem; height:3rem; border-radius:50%; border:none; background:var(--now-hue); color:#fff; font-size:1.02rem;
-    cursor:pointer; flex:none; box-shadow: 0 7px 20px color-mix(in srgb, var(--now-hue) 45%, transparent);
-    transition: transform .18s ease, box-shadow .18s ease, background .35s ease; }
-  #toggle:hover { transform: scale(1.06); box-shadow: 0 9px 26px color-mix(in srgb, var(--now-hue) 52%, transparent); }
-  #toggle:active { transform: scale(.96); }
-  .nav { background:none; border:none; color:var(--muted); font-size:1.05rem; cursor:pointer; width:2.3rem; height:2.3rem;
-    border-radius:50%; display:grid; place-items:center; flex:none;
-    transition: background-color .18s ease, color .18s ease, transform .18s ease; }
-  .nav:hover { background: color-mix(in srgb, var(--now-hue) 12%, transparent); color:var(--ink); transform: scale(1.07); }
+  .transcript-inner > :first-child { margin-top:1.4rem; border-top:1px solid var(--line); padding-top:1.1rem; }
+  .transcript p { line-height:1.78; font-size:1.08rem; max-width:40rem; margin:0 0 1rem;
+    text-wrap:pretty; }
+  footer { padding-bottom:2.5rem; color:var(--muted); line-height:1.65; }
+  footer .masthead-rule { margin-bottom:1.2rem; }
+  #player { --now-hue:var(--accent); position:fixed; left:1rem; right:1rem;
+    bottom:calc(1rem + env(safe-area-inset-bottom)); max-width:64rem; margin:0 auto;
+    border-radius:18px; border:1px solid var(--line); background:var(--card);
+    box-shadow:0 18px 50px rgb(10 31 20 / .28); padding:.85rem 1.1rem; z-index:10;
+    animation:player-in .45s cubic-bezier(.16,1,.3,1); }
+  @keyframes player-in { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  #player .inner { display:flex; align-items:center; gap:.9rem; font-family:var(--sans); }
+  #thumb { flex:none; width:3rem; height:3rem; border-radius:8px; display:grid; place-items:center;
+    color:#fff; font-family:var(--display); font-weight:800; font-size:1rem;
+    background: color-mix(in srgb, var(--now-hue) 72%, #0d1f16); }
+  #toggle { width:3rem; height:3rem; border-radius:50%; border:none; flex:none; cursor:pointer;
+    background: color-mix(in srgb, var(--now-hue) 72%, #0d1f16); color:#fff; font-size:1rem; }
+  .nav { background:none; border:none; color:var(--muted); font-size:1rem; cursor:pointer;
+    width:2.4rem; height:2.4rem; border-radius:50%; display:grid; place-items:center; flex:none; }
+  .nav:hover { background: color-mix(in srgb, var(--now-hue) 14%, transparent); color:var(--ink); }
   #now { min-width:0; flex:1; }
-  #nowTitle { font-weight:700; font-size:.95rem; letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:.3rem; }
-  #seek { --progress:0%; -webkit-appearance:none; appearance:none; width:100%; height:5px; border-radius:999px; cursor:pointer; margin:0;
-    background: linear-gradient(90deg, var(--now-hue) var(--progress), color-mix(in srgb, var(--line) 85%, transparent) var(--progress)); }
-  #seek::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%; background:#fff;
-    border:2px solid var(--now-hue); box-shadow: 0 2px 8px rgb(0 0 0 / .25); transition: transform .15s ease; }
-  #seek::-webkit-slider-thumb:hover { transform: scale(1.2); }
-  #seek::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid var(--now-hue);
-    box-shadow: 0 2px 8px rgb(0 0 0 / .25); }
-  #times { font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between; margin-top:.28rem; font-variant-numeric: tabular-nums; }
-  #speed { background: color-mix(in srgb, var(--card) 60%, transparent); border:1px solid var(--line); color:var(--ink);
-    font-weight:600; min-width:3.4rem; }
-  #speed:hover { border-color: color-mix(in srgb, var(--now-hue) 55%, var(--line));
-    background: color-mix(in srgb, var(--now-hue) 10%, transparent); transform: translateY(-1px); }
-  @media (max-width: 640px) {
-    header { padding-top:3rem; }
-    .card { grid-template-columns: 1fr; padding:1.1rem; gap:1.1rem; }
-    .art { min-height:8.5rem; }
-    .art svg { width:34%; }
-    #player { left:.6rem; right:.6rem; bottom:calc(.6rem + env(safe-area-inset-bottom)); padding:.7rem .8rem; border-radius:19px; }
+  #nowTitle { font-weight:700; font-size:.95rem; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; margin-bottom:.3rem; }
+  #seek { --progress:0%; -webkit-appearance:none; appearance:none; width:100%; height:5px;
+    border-radius:999px; cursor:pointer; margin:0;
+    background:linear-gradient(90deg, color-mix(in srgb, var(--now-hue) 72%, #0d1f16) var(--progress), var(--line) var(--progress)); }
+  #seek::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%;
+    background:#fff; border:2px solid color-mix(in srgb, var(--now-hue) 72%, #0d1f16);
+    box-shadow:0 2px 8px rgb(0 0 0 / .25); }
+  #seek::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:#fff;
+    border:2px solid color-mix(in srgb, var(--now-hue) 72%, #0d1f16); }
+  #times { font-size:.78rem; color:var(--muted); display:flex; justify-content:space-between;
+    margin-top:.28rem; font-variant-numeric:tabular-nums; }
+  #speed { background:none; border:1px solid var(--line); border-radius:999px; color:var(--ink);
+    font-weight:600; min-width:3.4rem; padding:.45rem .7rem; }
+  #speed:hover { border-color:var(--muted); }
+  @media (max-width:640px) {
+    header { padding-top:2.2rem; }
+    nav.contents ol { columns:1; }
+    .card { grid-template-columns:1fr; gap:1.2rem; padding:2rem 0; }
+    .art { aspect-ratio:16/8; }
+    .art svg { width:30%; }
+    .dl { margin-left:0; }
+    .actions .video { margin-left:0; }
+    #player { left:.6rem; right:.6rem; bottom:calc(.6rem + env(safe-area-inset-bottom));
+      padding:.7rem .8rem; border-radius:16px; }
     #player .inner { gap:.55rem; }
     #thumb { display:none; }
     .nav { width:2rem; height:2rem; }
@@ -332,14 +346,19 @@
 </head>
 <body>
 <header>
-  <p class="kicker">One idea a day</p>
+  <div class="masthead-rule" aria-hidden="true"></div>
+  <p class="dateline"><span>One idea a day</span><span>20 stories · ≈ 139 minutes of audio</span><span>English readings · video for Days 1–16</span></p>
   <h1>Computing Stories</h1>
-  <p class="lede">Computer science, told through the people behind it: where each idea came from, what problem forced it into existence, and where it quietly runs today. Listen in order, or read along.</p>
-  <div class="stats"><span>20 stories</span><span>≈ 139 minutes of audio</span><span>English readings</span><span>Video for Days 1–16</span><span>New story every day</span></div>
+  <p class="lede">Computer science, told through <em>the people behind it</em>: where each idea came from, what problem forced it into existence, and where it runs today. Listen in order, or read along.</p>
+  <div class="latest"><span class="lab">Latest</span><a href="#day-20">Day 20 — Consistent hashing</a><span class="when">29 Dec 2026 · 5:46</span></div>
+  <nav class="contents" aria-label="Contents">
+    <h2>Contents</h2>
+    <ol><li><a href="#day-1"><span class="toc-day">Day 1</span><span class="toc-title">The CAP theorem</span><span class="toc-dur">6:11</span></a></li><li><a href="#day-2"><span class="toc-day">Day 2</span><span class="toc-title">Sorting and Timsort</span><span class="toc-dur">5:18</span></a></li><li><a href="#day-3"><span class="toc-day">Day 3</span><span class="toc-title">TCP vs UDP</span><span class="toc-dur">6:26</span></a></li><li><a href="#day-4"><span class="toc-day">Day 4</span><span class="toc-title">B-trees</span><span class="toc-dur">5:45</span></a></li><li><a href="#day-5"><span class="toc-day">Day 5</span><span class="toc-title">Public-key cryptography</span><span class="toc-dur">6:46</span></a></li><li><a href="#day-6"><span class="toc-day">Day 6</span><span class="toc-title">Virtual memory</span><span class="toc-dur">6:26</span></a></li><li><a href="#day-7"><span class="toc-day">Day 7</span><span class="toc-title">The halting problem</span><span class="toc-dur">6:46</span></a></li><li><a href="#day-8"><span class="toc-day">Day 8</span><span class="toc-title">Hash tables</span><span class="toc-dur">7:14</span></a></li><li><a href="#day-9"><span class="toc-day">Day 9</span><span class="toc-title">Dijkstra, A* and contraction hierarchies</span><span class="toc-dur">7:01</span></a></li><li><a href="#day-10"><span class="toc-day">Day 10</span><span class="toc-title">Garbage collection</span><span class="toc-dur">6:43</span></a></li><li><a href="#day-11"><span class="toc-day">Day 11</span><span class="toc-title">Error-correcting codes</span><span class="toc-dur">7:42</span></a></li><li><a href="#day-12"><span class="toc-day">Day 12</span><span class="toc-title">Huffman coding</span><span class="toc-dur">9:00</span></a></li><li><a href="#day-13"><span class="toc-day">Day 13</span><span class="toc-title">Bloom filters</span><span class="toc-dur">6:05</span></a></li><li><a href="#day-14"><span class="toc-day">Day 14</span><span class="toc-title">Consensus and Raft</span><span class="toc-dur">7:39</span></a></li><li><a href="#day-15"><span class="toc-day">Day 15</span><span class="toc-title">Compilers and optimisation</span><span class="toc-dur">6:52</span></a></li><li><a href="#day-16"><span class="toc-day">Day 16</span><span class="toc-title">Caching and locality</span><span class="toc-dur">6:49</span></a></li><li><a href="#day-17"><span class="toc-day">Day 17</span><span class="toc-title">Backpropagation</span><span class="toc-dur">6:34</span></a></li><li><a href="#day-18"><span class="toc-day">Day 18</span><span class="toc-title">Dynamic programming</span><span class="toc-dur">10:43</span></a></li><li><a href="#day-19"><span class="toc-day">Day 19</span><span class="toc-title">Concurrency and the lost update</span><span class="toc-dur">6:54</span></a></li><li><a href="#day-20"><span class="toc-day">Day 20</span><span class="toc-title">Consistent hashing</span><span class="toc-dur">5:46</span></a></li></ol>
+  </nav>
 </header>
 <main>
 
-    <article class="card" data-day="1" data-title="The CAP theorem" data-src="day-01-cap-theorem.mp3" style="--hue:#b3543f">
+    <article class="card" id="day-1" data-day="1" data-title="The CAP theorem" data-src="day-01-cap-theorem.mp3" style="--hue:#14532d">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="26" r="13"/><circle cx="28" cy="68" r="13"/><circle cx="72" cy="68" r="13"/><path d="M41 36 L33 57 M59 36 L67 57 M41 68 H59" stroke-dasharray="4 5"/></svg>
         <span class="num">01</span>
@@ -376,7 +395,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="2" data-title="Sorting and Timsort" data-src="day-02-sorting-and-timsort.mp3" style="--hue:#3f6fb5">
+    <article class="card" id="day-2" data-day="2" data-title="Sorting and Timsort" data-src="day-02-sorting-and-timsort.mp3" style="--hue:#8a6414">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 78 V58 M38 78 V40 M54 78 V50 M70 78 V26 M86 78 V34"/><path d="M14 84 H94"/></svg>
         <span class="num">02</span>
@@ -411,7 +430,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="3" data-title="TCP vs UDP" data-src="day-03-tcp-vs-udp.mp3" style="--hue:#3f8a6d">
+    <article class="card" id="day-3" data-day="3" data-title="TCP vs UDP" data-src="day-03-tcp-vs-udp.mp3" style="--hue:#1d6a4a">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="30" width="30" height="18" rx="3"/><rect x="56" y="30" width="30" height="18" rx="3"/><rect x="36" y="58" width="30" height="18" rx="3"/><path d="M46 39 H56 M66 48 L58 58" stroke-dasharray="4 5"/></svg>
         <span class="num">03</span>
@@ -448,7 +467,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="4" data-title="B-trees" data-src="day-04-b-trees.mp3" style="--hue:#7a5fb0">
+    <article class="card" id="day-4" data-day="4" data-title="B-trees" data-src="day-04-b-trees.mp3" style="--hue:#6b7c2a">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="16" width="24" height="16" rx="3"/><rect x="14" y="52" width="20" height="16" rx="3"/><rect x="40" y="52" width="20" height="16" rx="3"/><rect x="66" y="52" width="20" height="16" rx="3"/><path d="M44 32 L26 52 M50 32 V52 M56 32 L74 52"/></svg>
         <span class="num">04</span>
@@ -482,7 +501,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="5" data-title="Public-key cryptography" data-src="day-05-public-key-cryptography.mp3" style="--hue:#b08a3f">
+    <article class="card" id="day-5" data-day="5" data-title="Public-key cryptography" data-src="day-05-public-key-cryptography.mp3" style="--hue:#0f766e">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="36" cy="50" r="17"/><path d="M49 50 H90 M76 50 V66 M90 50 V60"/></svg>
         <span class="num">05</span>
@@ -518,7 +537,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="6" data-title="Virtual memory" data-src="day-06-virtual-memory.mp3" style="--hue:#3f7f8a">
+    <article class="card" id="day-6" data-day="6" data-title="Virtual memory" data-src="day-06-virtual-memory.mp3" style="--hue:#9a6b1f">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="22" width="28" height="22" rx="3"/><rect x="54" y="22" width="28" height="22" rx="3"/><rect x="18" y="54" width="28" height="22" rx="3"/><rect x="54" y="54" width="28" height="22" rx="3" stroke-dasharray="4 5"/></svg>
         <span class="num">06</span>
@@ -552,7 +571,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="7" data-title="The halting problem" data-src="day-07-the-halting-problem.mp3" style="--hue:#555f6e">
+    <article class="card" id="day-7" data-day="7" data-title="The halting problem" data-src="day-07-the-halting-problem.mp3" style="--hue:#2f6b33">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="40" width="80" height="20" rx="3"/><path d="M26 40 V60 M42 40 V60 M58 40 V60 M74 40 V60"/><path d="M50 28 L42 40 H58 Z"/></svg>
         <span class="num">07</span>
@@ -586,7 +605,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="8" data-title="Hash tables" data-src="day-08-hash-tables.mp3" style="--hue:#a04f7d">
+    <article class="card" id="day-8" data-day="8" data-title="Hash tables" data-src="day-08-hash-tables.mp3" style="--hue:#556b2f">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 V80 M50 20 V80 M76 20 V80"/><circle cx="24" cy="36" r="6"/><circle cx="24" cy="56" r="6"/><circle cx="50" cy="46" r="6"/><circle cx="76" cy="30" r="6"/><circle cx="76" cy="64" r="6"/></svg>
         <span class="num">08</span>
@@ -618,7 +637,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="9" data-title="Dijkstra, A* and contraction hierarchies" data-src="day-09-dijkstra.mp3" style="--hue:#4f7d3a">
+    <article class="card" id="day-9" data-day="9" data-title="Dijkstra, A* and contraction hierarchies" data-src="day-09-dijkstra.mp3" style="--hue:#166534">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="74" r="6"/><circle cx="40" cy="40" r="6"/><circle cx="62" cy="62" r="6"/><circle cx="84" cy="26" r="6"/><path d="M22 69 L36 45 M45 44 L57 57 M66 57 L80 31"/><path d="M18 74 L62 62 L84 26" stroke-dasharray="3 6" opacity=".55"/></svg>
         <span class="num">09</span>
@@ -650,7 +669,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="10" data-title="Garbage collection" data-src="day-10-garbage-collection.mp3" style="--hue:#8a6d3f">
+    <article class="card" id="day-10" data-day="10" data-title="Garbage collection" data-src="day-10-garbage-collection.mp3" style="--hue:#7d5a10">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="30" r="9"/><circle cx="66" cy="26" r="9"/><circle cx="48" cy="56" r="9"/><circle cx="80" cy="70" r="9" stroke-dasharray="4 5"/><path d="M38 34 L58 30 M36 38 L43 48 M55 51 L60 34"/></svg>
         <span class="num">10</span>
@@ -688,7 +707,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="11" data-title="Error-correcting codes" data-src="day-11-error-correcting-codes.mp3" style="--hue:#3f5fb5">
+    <article class="card" id="day-11" data-day="11" data-title="Error-correcting codes" data-src="day-11-error-correcting-codes.mp3" style="--hue:#1a5c57">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 22 H74 V70 H26 Z M26 38 H74 M26 54 H74 M42 22 V70 M58 22 V70"/><path d="M46 42 L54 50 M54 42 L46 50"/></svg>
         <span class="num">11</span>
@@ -719,7 +738,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="12" data-title="Huffman coding" data-src="day-12-huffman-coding.mp3" style="--hue:#3f7d5a">
+    <article class="card" id="day-12" data-day="12" data-title="Huffman coding" data-src="day-12-huffman-coding.mp3" style="--hue:#5c6b1f">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="18" r="6"/><circle cx="32" cy="42" r="6"/><circle cx="68" cy="42" r="6"/><circle cx="20" cy="68" r="6"/><circle cx="44" cy="68" r="6"/><circle cx="68" cy="68" r="6"/><path d="M46 22 L36 37 M54 22 L64 37 M29 47 L23 62 M35 47 L41 62 M68 48 V62"/></svg>
         <span class="num">12</span>
@@ -775,7 +794,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="13" data-title="Bloom filters" data-src="day-13-bloom-filters.mp3" style="--hue:#2f7d6b">
+    <article class="card" id="day-13" data-day="13" data-title="Bloom filters" data-src="day-13-bloom-filters.mp3" style="--hue:#1b5e3b">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 34 H84 M16 50 H84 M16 66 H84"/><circle cx="28" cy="34" r="5"/><circle cx="52" cy="50" r="5"/><circle cx="72" cy="66" r="5"/><path d="M28 20 V34 M52 20 V50 M72 20 V66" stroke-dasharray="4 5"/></svg>
         <span class="num">13</span>
@@ -809,7 +828,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="14" data-title="Consensus and Raft" data-src="day-14-consensus-and-raft.mp3" style="--hue:#7d3f5a">
+    <article class="card" id="day-14" data-day="14" data-title="Consensus and Raft" data-src="day-14-consensus-and-raft.mp3" style="--hue:#8c5a18">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="24" r="10"/><circle cx="24" cy="58" r="10"/><circle cx="76" cy="58" r="10"/><circle cx="38" cy="82" r="8"/><circle cx="64" cy="82" r="8"/><path d="M44 32 L30 50 M56 32 L70 50 M34 62 L36 74 M66 62 L64 74"/></svg>
         <span class="num">14</span>
@@ -872,7 +891,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="15" data-title="Compilers and optimisation" data-src="day-15-compilers-and-optimisation.mp3" style="--hue:#8a5a2b">
+    <article class="card" id="day-15" data-day="15" data-title="Compilers and optimisation" data-src="day-15-compilers-and-optimisation.mp3" style="--hue:#276749">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="20" width="26" height="16" rx="3"/><rect x="56" y="20" width="26" height="16" rx="3"/><rect x="37" y="52" width="26" height="16" rx="3"/><path d="M44 28 H56 M62 36 L56 52 M38 36 L44 52"/></svg>
         <span class="num">15</span>
@@ -902,7 +921,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="16" data-title="Caching and locality" data-src="day-16-caching-and-locality.mp3" style="--hue:#3f6d8a">
+    <article class="card" id="day-16" data-day="16" data-title="Caching and locality" data-src="day-16-caching-and-locality.mp3" style="--hue:#6a7a2f">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="16" width="40" height="18" rx="3"/><rect x="22" y="44" width="56" height="18" rx="3"/><rect x="14" y="72" width="72" height="14" rx="3"/><path d="M50 34 V44 M50 62 V72"/></svg>
         <span class="num">16</span>
@@ -934,7 +953,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="17" data-title="Backpropagation" data-src="day-17-backpropagation.mp3" style="--hue:#6d4f9e">
+    <article class="card" id="day-17" data-day="17" data-title="Backpropagation" data-src="day-17-backpropagation.mp3" style="--hue:#0e5a45">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="30" r="6"/><circle cx="20" cy="70" r="6"/><circle cx="50" cy="20" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="50" cy="80" r="6"/><circle cx="82" cy="50" r="6"/><path d="M25 27 L44 22 M25 34 L44 46 M25 66 L44 54 M25 73 L44 78 M56 24 L76 45 M56 50 H76 M56 76 L76 55"/><path d="M78 84 H34 M42 76 L34 84 L42 92" stroke-dasharray="4 5"/></svg>
         <span class="num">17</span>
@@ -996,7 +1015,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="18" data-title="Dynamic programming" data-src="day-18-dynamic-programming.mp3" style="--hue:#2f6d5a">
+    <article class="card" id="day-18" data-day="18" data-title="Dynamic programming" data-src="day-18-dynamic-programming.mp3" style="--hue:#93702a">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22 H86 M14 42 H86 M14 62 H86 M14 82 H86 M32 22 V82 M50 22 V82 M68 22 V82"/><circle cx="23" cy="32" r="4"/><circle cx="41" cy="52" r="4"/><circle cx="59" cy="72" r="4"/><path d="M27 36 L37 48 M45 56 L55 68"/></svg>
         <span class="num">18</span>
@@ -1101,7 +1120,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="19" data-title="Concurrency and the lost update" data-src="day-19-concurrency-and-the-lost-update.mp3" style="--hue:#8c4a2f">
+    <article class="card" id="day-19" data-day="19" data-title="Concurrency and the lost update" data-src="day-19-concurrency-and-the-lost-update.mp3" style="--hue:#2d5a27">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 30 H86 M14 70 H86"/><circle cx="50" cy="50" r="10"/><path d="M50 30 V40 M50 60 V70"/><circle cx="26" cy="30" r="5"/><circle cx="74" cy="70" r="5"/></svg>
         <span class="num">19</span>
@@ -1192,7 +1211,7 @@
         </div></div>
       </div>
     </article>
-    <article class="card" data-day="20" data-title="Consistent hashing" data-src="day-20-consistent-hashing.mp3" style="--hue:#3f7d8a">
+    <article class="card" id="day-20" data-day="20" data-title="Consistent hashing" data-src="day-20-consistent-hashing.mp3" style="--hue:#7a621e">
       <div class="art" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="16" r="6"/><circle cx="84" cy="50" r="6"/><circle cx="50" cy="84" r="6"/><circle cx="16" cy="50" r="6"/><circle cx="68" cy="30" r="4"/></svg>
         <span class="num">20</span>
@@ -1275,6 +1294,7 @@
     </article>
 </main>
 <footer>
+  <div class="masthead-rule" aria-hidden="true"></div>
   <p>Scenes and dialogue are dramatised; the people, dates and technical claims are as documented. Each story ends with a question to carry through the day.</p>
 </footer>
 
