@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eu-electrician — cursuri de electrician</title>
+<meta name="description" content="Cursuri de electrician în română: întrebări reale, scheme, predicții, mini-jocuri, audio și video.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6F8;--surface:#fff;--surface2:#FFF3D6;--ink:#10131A;--ink2:#2B3038;--muted:#565D66;--line:#D8D2BE;--amber:#FFB300;--amberink:#7A4D00;--ok:#14703C;--bad:#B3271E;--scope:#0D1526;--grid:#1B2742;--trace:#FFC21C;--scopelab:#B9C6DE;--safetybg:#FFF0C2;--night:#0B1020;--blue:#1450C8;--teal:#007A6E;--orange:#E85D04;--magenta:#C2185B;--green:#1B7A43}
+@media(prefers-color-scheme:dark){:root{--bg:#0B1020;--surface:#151B2E;--surface2:#1C2440;--ink:#F4F1E4;--ink2:#D8DCE8;--muted:#A6AEC2;--line:#2C3654;--amberink:#FFC21C;--ok:#4FBF80;--bad:#EF6A5B;--safetybg:#2A2413}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 "IBM Plex Sans",-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+::selection{background:var(--amber);color:#10131A}
+.topbar{position:sticky;top:0;z-index:40;background:var(--night);color:#FFF6DE;padding:12px 20px 10px}
+.toprow{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.brand{font:700 19px "Archivo",sans-serif;letter-spacing:-.01em;text-decoration:none}
+.brand b{color:var(--amber)}
+.topmeta{font:500 12px "IBM Plex Mono",monospace;color:#C9D2E8;text-transform:uppercase;letter-spacing:.08em}
+.seg{max-width:1180px;margin:10px auto 0;display:flex;gap:4px}.seg i{flex:1;height:4px;background:#2C3654;border-radius:2px}.seg i.done{background:var(--amber)}.seg i.now{background:#fff}
+.wrap{max-width:1180px;margin:auto;padding:0 20px 90px}
+.view{max-width:820px;margin:auto}.view[hidden]{display:none}
+#harta{max-width:1180px}
+.eyebrow{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+h1{font:800 clamp(52px,11vw,104px)/.98 "Archivo",sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font:800 clamp(34px,6vw,56px)/1.04 "Archivo",sans-serif;letter-spacing:-.025em;margin:10px 0 14px;text-wrap:balance}
+h3{font:700 24px/1.2 "Archivo",sans-serif;margin:0 0 8px}
+.lede{font-size:21px;line-height:1.55;color:var(--ink2);max-width:38em}
+.hero{margin:0 -20px;padding:64px 20px 18px;background:var(--night);color:#FFF6DE;overflow:hidden}
+.hero .inner{max-width:1180px;margin:auto}
+.hero .lede{color:#D8DCE8;font-size:22px;margin:26px 0 0}
+.hero h1 .hl{color:var(--amber)}
+.birdscene{width:100%;display:block;margin-top:36px}
+.herofoot{display:flex;flex-wrap:wrap;gap:12px 28px;padding:22px 0 30px;font:500 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:#C9D2E8}
+.herofoot b{color:var(--amber);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:16px 22px;background:var(--amber);color:#10131A;text-decoration:none;font:700 19px "Archivo",sans-serif;border-radius:6px;margin:30px 0 0;max-width:640px}
+.btn span:last-child{font-size:26px}
+.btn:hover{background:#FFC21C}
+.safety{background:var(--safetybg);padding:22px 24px;margin:44px 0;border-block:8px solid transparent;border-image:repeating-linear-gradient(45deg,var(--amber) 0 10px,#10131A 10px 20px) 8;font-size:18px}
+.safety strong{color:var(--bad)}
+.section{margin-top:80px}
+.section h2{font-size:clamp(36px,6vw,60px)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;margin:34px 0;padding:0;list-style:none}
+.thumb a{display:block;text-decoration:none;border-radius:10px;overflow:hidden;background:var(--surface);border:1px solid var(--line);height:100%}
+.thumb .field{position:relative;min-height:190px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.thumb .field .bignum{position:absolute;top:6px;right:16px;font:800 96px/1 "Archivo",sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4)}
+.thumb .field .q{font:800 27px/1.15 "Archivo",sans-serif;letter-spacing:-.015em;max-width:12em;text-wrap:balance}
+.thumb .field .play{position:absolute;left:22px;top:20px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.thumb .field .play svg{margin-left:3px}
+.thumb .meta{padding:18px 22px 20px}
+.thumb .t{font:700 20px/1.3 "Archivo",sans-serif}
+.thumb .m{font:500 12px "IBM Plex Mono",monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.thumb.done .field:after{content:"✓ terminat";position:absolute;top:20px;right:20px;background:var(--amber);color:#10131A;font:700 13px "Archivo",sans-serif;padding:5px 12px;border-radius:99px}
+.f1{background:var(--blue)}.f2{background:var(--orange)}.f3{background:var(--teal)}.f4{background:var(--magenta)}.f5{background:#243B8F}.f6{background:var(--green)}
+.modules{display:grid;gap:0;margin:24px 0;border-top:3px solid var(--ink)}
+.mod{display:grid;grid-template-columns:60px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.mod .code{font:700 17px "IBM Plex Mono",monospace;color:var(--amberink)}
+.mod p{margin:4px 0;color:var(--ink2)}
+.status{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.status.open{color:var(--ok)}
+.titlecard{margin:28px -20px 0;padding:52px 20px 44px;color:#fff;border-radius:0}
+.titlecard .inner{max-width:820px;margin:auto}
+.titlecard h2{color:#fff;font-size:clamp(40px,8vw,68px)}
+.titlecard .hookq{font:600 clamp(21px,3.4vw,27px)/1.4 "Archivo",sans-serif;max-width:26em;margin:24px 0 0}
+.watch{border-left:5px solid var(--amber);padding-left:20px;color:var(--ink2);margin:36px 0;font-size:19px}
+.miscon{background:var(--surface2);border-radius:10px;padding:24px;margin:38px 0;color:var(--ink2)}
+.people{margin:38px 0;color:var(--ink2);font-size:19px}
+.lab{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--amberink);margin-bottom:10px}
+.scope{background:var(--scope);border-radius:10px;overflow:hidden;margin:40px 0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px}
+.scope svg{width:100%;display:block}
+.scope figcaption{font:400 12px "IBM Plex Mono",monospace;color:var(--scopelab);padding:12px 16px;border-top:1px solid var(--grid)}
+.flow{animation:dash 1.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-32}}
+.formula{background:var(--night);color:#FFF6DE;border-radius:10px;padding:26px;margin:40px 0;font-variant-numeric:tabular-nums}
+.formula div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #2C3654}
+.formula div:last-child{border:0}.formula b{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#A6AEC2;padding-top:4px}
+.formula span{font:600 18px "IBM Plex Mono",monospace;text-align:right;color:var(--amber)}
+audio,video{width:100%;margin:12px 0}video{background:#000;border-radius:10px}
+.media{margin:40px 0}.media .lab{color:var(--muted)}
+.game{background:var(--scope);color:#F4F1E4;border-radius:12px;padding:30px;margin:44px 0}
+.game h3{color:#fff;font-size:30px}.game .lab{color:var(--trace)}
+.game .q{font:700 22px/1.4 "Archivo",sans-serif}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{min-height:60px;text-align:left;padding:14px 18px;border:2px solid #46536E;background:transparent;color:#E4E9F5;border-radius:8px;font:600 17px "IBM Plex Sans",sans-serif;cursor:pointer}
+.opts button:hover{border-color:var(--trace)}
+.opts button.right{background:var(--amber);border-color:var(--amber);color:#10131A;font-weight:700}
+.opts button.wrong{border-color:#8A5A00;color:#FFC21C}
+.opts button:disabled{opacity:.62;cursor:default}.opts button.right,.opts button.wrong{opacity:1}
+.feedback{color:#C6CDD4}.score{font:500 13px "IBM Plex Mono",monospace;color:var(--scopelab)}
+.nextbtn{min-height:56px;padding:13px 24px;border:0;background:var(--amber);color:#10131A;font:700 16px "Archivo",sans-serif;border-radius:8px;cursor:pointer;margin-top:16px}
+.transfer{font-size:21px;line-height:1.55;margin:42px 0}
+.endnav{margin-top:60px;border-top:3px solid var(--ink);padding-top:26px}
+.endnav .btn{max-width:none}
+.backlink{display:inline-block;margin-top:10px;color:var(--muted)}
+footer{border-top:1px solid var(--line);margin-top:80px;padding-top:24px;color:var(--muted);font-size:14px}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero h1,.hero .lede,.hero .btn{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
+.hero .lede{animation-delay:.12s}.hero .btn{animation-delay:.24s}
+@media(max-width:640px){.formula div{display:block}.formula span{display:block;text-align:left;margin-top:2px}.topmeta{display:none}.hero{padding-top:44px}.thumbs{grid-template-columns:1fr}.titlecard{padding:40px 20px 36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="topbar"><div class="toprow"><a class="brand" href="#harta">eu<b>·</b>electrician</a>
+<span class="topmeta" id="topmeta">6 module · modulul 1 deschis</span></div>
+<div class="seg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="wrap">
+<main class="view" id="harta">
+<div class="hero"><div class="inner">
+<h1>De ce nu cade <span class="hl">pasărea</span> de pe fir?</h1>
+<p class="lede">Pentru că tensiunea e o diferență, nu o substanță. Cursul de electrician începe cu întrebări reale, scheme pe care le poți citi, predicții înregistrate înainte de rezultat și limita fiecărui model spusă pe față.</p>
+<a class="btn" id="cta" href="#l1"><span>Începe lecția 1 — Tensiune, curent, rezistență</span><span>→</span></a>
+<svg class="birdscene" viewBox="0 0 1180 300" role="img" aria-label="Pasăre pe un fir de înaltă tensiune, curentul trece pe lângă ea">
+<path d="M0 150 Q590 210 1180 120" stroke="#FFB300" stroke-width="5" fill="none"/>
+<path d="M0 150 Q590 210 1180 120" stroke="#FFE9B0" stroke-width="5" fill="none" stroke-dasharray="4 26" class="flow"/>
+<path d="M0 215 Q590 270 1180 190" stroke="#46536E" stroke-width="3" fill="none"/>
+<g transform="translate(520,96)">
+<path d="M30 62 L22 86 M52 62 L50 84" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="42" cy="38" rx="46" ry="30" fill="#FFF6DE"/>
+<path d="M6 30 Q-52 6 -78 34 Q-34 44 2 52 Z" fill="#FFB300"/>
+<circle cx="82" cy="16" r="20" fill="#FFF6DE"/>
+<path d="M100 12 L128 20 L100 28 Z" fill="#FFB300"/>
+<circle cx="88" cy="12" r="4" fill="#10131A"/>
+<path d="M18 26 Q48 4 74 24 Q46 40 20 44 Z" fill="#1450C8"/>
+</g>
+<text x="700" y="92" fill="#FFF6DE" font-family="Archivo,sans-serif" font-weight="800" font-size="34">230 V pe fir.</text>
+<text x="700" y="132" fill="#FFB300" font-family="Archivo,sans-serif" font-weight="800" font-size="34">≈ 0 V între picioare.</text>
+</svg>
+<div class="herofoot"><span><b>6</b> lecții deschise</span><span><b>4</b> mini-jocuri</span><span><b>1</b> video</span><span>audio EN · text RO</span><span>simulare · fără rețea</span></div>
+</div></div>
+<div class="safety"><strong>Siguranță, înainte de orice:</strong> material de antrenament. Exercițiile sunt simulări sau modele fără tensiune. Lucrările reale aparțin persoanelor calificate și, unde e cazul, autorizate, după izolare și verificare, conform reglementărilor locale. Nu lucra sub tensiune, nu crea defecte, nu ocoli protecțiile.</div>
+<section class="section"><h2>Mărimi, circuite și energie</h2>
+<p class="lede">Șase lecții, fiecare cu o întrebare, o schemă, un exemplu dus până la capăt și o predicție de transfer.</p>
+<ol class="thumbs"><li class="thumb"><a href="#l1">
+<div class="field f1"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">1</span><span class="q">În papuci pe mochetă poți aduna pe corp câteva mii de volți, iar scânteia de la clanță e doar neplăcută. Priza are 230 V și poate fi letală. Cum poate tensiunea mai mare să fie cea inofensivă?</span></div>
+<div class="meta"><div class="t">Tensiune, curent și rezistență</div><div class="m">Lecția 1 · 18 min · text RO · audio EN</div></div></a></li><li class="thumb"><a href="#l2">
+<div class="field f2"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">2</span><span class="q">Un bec incandescent stins, deconectat, măsoară zeci de ohmi. Aprins la 230 V, același filament se comportă ca sute de ohmi. Același fir, două răspunsuri — care e cel adevărat?</span></div>
+<div class="meta"><div class="t">Legea lui Ohm: o singură mărime se schimbă</div><div class="m">Lecția 2 · 18 min · text RO · audio EN · joc · video</div></div></a></li><li class="thumb"><a href="#l3">
+<div class="field f3"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">3</span><span class="q">Într-o ghirlandă veche, un bec ars stinge toate becurile. În casă, un bec ars nu stinge restul casei. Aceeași tensiune, comportament opus — de ce?</span></div>
+<div class="meta"><div class="t">Serie și paralel: aceleași piese, alt circuit</div><div class="m">Lecția 3 · 20 min · text RO · audio EN · joc</div></div></a></li><li class="thumb"><a href="#l4">
+<div class="field f4"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">4</span><span class="q">Un aparat de 2 000 W folosit 10 minute pe zi consumă cam 10 kWh pe lună. Unul de 100 W lăsat mereu pornit consumă cam 72 kWh. Cum consumă aparatul de douăzeci de ori mai puternic de șapte ori mai puțin?</span></div>
+<div class="meta"><div class="t">Putere și energie: kW nu este kWh</div><div class="m">Lecția 4 · 16 min · text RO · audio EN · joc</div></div></a></li><li class="thumb"><a href="#l5">
+<div class="field f5"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">5</span><span class="q">Tensiunea prizei nu stă aproape niciodată la 230 V: urcă spre 325 V, trece prin zero de o sută de ori pe secundă și se inversează. Dacă valoarea de moment nu e 230, ce fel de număr e 230?</span></div>
+<div class="meta"><div class="t">Curent alternativ: valoare eficace și perioadă</div><div class="m">Lecția 5 · 18 min · text RO · audio EN</div></div></a></li><li class="thumb"><a href="#l6">
+<div class="field f6"><span class="play"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#10131A"/></svg></span><span class="bignum">6</span><span class="q">Câteva zeci de miliamperi prin corp pot fi periculoși. Automatele din tablou sunt calibrate la 16, 25 sau 32 de amperi. Ce protejează, de fapt, un asemenea dispozitiv — pe cine sau pe ce?</span></div>
+<div class="meta"><div class="t">Siguranțe, MCB și RCD: roluri diferite</div><div class="m">Lecția 6 · 22 min · text RO · audio EN · joc</div></div></a></li></ol></section>
+<section class="section"><h2>Șase module, în ordine</h2>
+<div class="modules"><div class="mod"><div class="code">M1</div><div><h3>Mărimi, circuite și energie</h3><p>Tensiune, curent, rezistență · Legea lui Ohm · Serie și paralel · Putere și energie · Curent alternativ · Protecții: siguranțe, MCB, RCD</p>
+<span class="status open">disponibil acum — 6 lecții</span></div></div><div class="mod"><div class="code">M2</div><div><h3>Schema, aparatul și defectul</h3><p>Simboluri și borne · Multimetrul · Continuitate și conexiuni · Plăcuțe și documentație · Diagnoză din simptome</p>
+<span class="status">în pregătire</span></div></div><div class="mod"><div class="code">M3</div><div><h3>Conductorul și sarcina</h3><p>Secțiune și rezistență · Cădere de tensiune · Încălzire și montaj · Repartizarea sarcinilor · Coordonare sarcină–conductor–protecție</p>
+<span class="status">în pregătire</span></div></div><div class="mod"><div class="code">M4</div><div><h3>Protecția: ce sesizează fiecare aparat</h3><p>Efectele curentului · PE, N, echipotențial · Bucla de defect · Curbe și selectivitate · Studii de caz</p>
+<span class="status">în pregătire</span></div></div><div class="mod"><div class="code">M5</div><div><h3>De la plan la tablou, fără tensiune</h3><p>Planuri și simboluri · Circuite de iluminat și prize · Trasee și doze · Organizarea tabloului · Etichetare</p>
+<span class="status">în pregătire</span></div></div><div class="mod"><div class="code">M6</div><div><h3>Verificare, diagnoză și predare</h3><p>Inspecție vizuală · Interpretarea măsurătorilor · Diagnoză din jurnal · Predare și raport · Proiect final</p>
+<span class="status">în pregătire</span></div></div></div></section>
+<footer>eu-electrician · material de antrenament, nu autorizație de lucru · text în română, audio în engleză · valori nominale de predare 230/400 V, 50 Hz</footer>
+</main>
+<article class="view" id="l1" hidden>
+<div class="titlecard f1"><div class="inner"><div class="eyebrow">Lecția 1 / 6 · modulul 1 · 18 min · SIMULARE · 12 V c.c. · FĂRĂ REȚEA</div>
+<h2>Tensiune, curent și rezistență</h2><p class="hookq">În papuci pe mochetă poți aduna pe corp câteva mii de volți, iar scânteia de la clanță e doar neplăcută. Priza are 230 V și poate fi letală. Cum poate tensiunea mai mare să fie cea inofensivă?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>Privește schema: voltmetrul stă între două puncte, ampermetrul stă în drum. Dacă schimbi sursa de la 12 V la 6 V, care dintre cele trei mărimi rămâne a piesei?</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 1"><path d="M40 50 H280 V150 H40 Z" stroke="#7E8894" stroke-width="2" fill="none"/><path d="M40 50 H280 V150 H40 Z" stroke="#FFB300" stroke-width="2" fill="none" stroke-dasharray="6 10" class="flow"/>
+      <rect x="130" y="40" width="60" height="20" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="140" y="34" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">240 Ω</text>
+      <path d="M28 92 H52 M34 108 H46" stroke="#E9ECEF" stroke-width="3"/><text x="14" y="84" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">12 V</text>
+      <circle cx="230" cy="150" r="16" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="225" y="155" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">A</text>
+      <text x="196" y="182" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">50 mA</text><text x="120" y="182" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">U între puncte · I prin ramură</text></svg><figcaption>FIG. 1.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Tensiunea e ce curge prin fir și ce consumă becul.” Nu: tensiunea e o diferență între două puncte, ca diferența de înălțime. Ce curge e curentul; rezistența se opune. Pasărea de pe fir are ambele picioare aproape la același potențial, deci prin ea aproape nu curge nimic — nu are picioare de cauciuc.</p></div>
+<p>Imaginează un model de antrenament pe masă: o sursă de 12 V, un rezistor de 240 Ω și fire scurte. Curentul prin rezistor este 50 mA. Tentația este să spui: „rezistorul ăsta are 50 mA”, ca și cum curentul ar fi scris pe el, alături de valoare. Nu este. 50 mA este ce se întâmplă în acest circuit, cu această sursă.</p><p>Cele trei mărimi au locuri diferite. Tensiunea se măsoară între două puncte: 12 V între capetele rezistorului. Curentul trece printr-o ramură: 50 mA prin rezistor. Rezistența este a componentei: 240 Ω. Verificarea e scurtă: 12 / 0,050 = 240, deci cele trei valori aparțin aceluiași model.</p><p>Acum înjumătățește sursa, la 6 V, același rezistor. Dacă 50 mA ar fi fost o proprietate a piesei, ar rămâne 50 mA. În model curge 25 mA. Curentul s-a schimbat pentru că circuitul s-a schimbat.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>DATE</b><span>U = 12 V · R = 240 Ω</span></div><div><b>REZULTAT</b><span>I = 50 mA = 0,050 A</span></div><div><b>VERIFICARE</b><span>12 / 0,050 = 240 Ω</span></div><div><b>LA 6 V</b><span>I = 25 mA</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>Galvani a văzut picioare de broască tresărind între două metale și a vorbit de electricitate animală. Volta a spus că broasca e doar detectorul și, în 1800, a construit pila voltaică: prima sursă de curent stabil. Abia atunci s-a putut măsura ce curge, ce împinge și ce se opune.</p></div>
+
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: același rezistor, sursă de 24 V. Cât curge prin el, și ce se întâmplă cu puterea disipată față de cazul de 12 V?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-1.mp3"></audio></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: rezistor ideal, temperatură constantă, sursă ideală. Un bec real își schimbă rezistența între rece și cald. Măsurarea rezistenței se face numai fără tensiune, de persoane calificate, cu aparat potrivit — simulatorul nu e o permisiune.</div>
+<div class="endnav"><div class="eyebrow">Următoarea · 02 / 06</div><a class="btn" data-done="1" href="#l2"><span>Următoarea: lecția 2</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article><article class="view" id="l2" hidden>
+<div class="titlecard f2"><div class="inner"><div class="eyebrow">Lecția 2 / 6 · modulul 1 · 18 min · SIMULARE · 12 V c.c. · FĂRĂ REȚEA</div>
+<h2>Legea lui Ohm: o singură mărime se schimbă</h2><p class="hookq">Un bec incandescent stins, deconectat, măsoară zeci de ohmi. Aprins la 230 V, același filament se comportă ca sute de ohmi. Același fir, două răspunsuri — care e cel adevărat?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>În jocul de mai jos dublezi rezistența. Predicția greșită vine din formulă ținută minte pe dos — înregistreaz-o înainte de rezultat.</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 2"><path d="M40 60 H280 V150 H40 Z" stroke="#7E8894" stroke-width="2" fill="none"/><path d="M40 60 H280 V150 H40 Z" stroke="#FFB300" stroke-width="2" fill="none" stroke-dasharray="6 10" class="flow"/>
+      <rect x="120" y="50" width="70" height="20" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="126" y="42" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">R = 1,2 kΩ</text>
+      <circle cx="155" cy="105" r="17" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="150" y="110" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">V</text>
+      <path d="M140 60 V88 M170 60 V88" stroke="#7E8894" stroke-width="2" fill="none"/>
+      <circle cx="240" cy="150" r="16" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="235" y="155" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">A</text>
+      <text x="30" y="182" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">I = U / R</text><text x="180" y="182" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">10 mA → 5 mA la R dublu</text></svg><figcaption>FIG. 2.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Rezistența e un număr fix, iar legea lui Ohm e o lege a naturii.” Rezistența depinde de temperatură: filamentul rece are de peste zece ori mai puțin decât cel incandescent. Legea descrie conductoare metalice la temperatură constantă — o relație experimentală, cu condiții.</p></div>
+<p>Ținem sursa fixă la 12 V și schimbăm o singură piesă. Cu R = 1,2 kΩ, adică 1 200 Ω, curentul este I = U/R = 12 / 1 200 = 0,010 A, adică 10 mA.</p><p>Greșeala frecventă: „mai multă rezistență trage mai mult curent”, din I = U × R ținut minte greșit. La tensiune fixă, rezistența și curentul variază invers. Dublezi rezistența la 2 400 Ω și curentul devine 12 / 2 400 = 0,005 A, adică 5 mA. Jumătate.</p><p>Abia acum numele: relația I = U/R este legea lui Ohm. Nu e o formulă de memorat în trei variante; e o singură propoziție: curentul e tensiunea împărțită la ce i se opune.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>DATE</b><span>U = 12 V · R = 1 200 Ω</span></div><div><b>CALCUL</b><span>I = 12 / 1 200 = 0,010 A</span></div><div><b>VERIFICARE</b><span>R = 2 400 Ω ⇒ I = 0,005 A</span></div><div><b>LIMITĂ</b><span>componentă ohmică, temperatură constantă</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>Georg Simon Ohm, profesor de gimnaziu la Köln, a măsurat cu fire tot mai lungi și mai subțiri, cu mijloace proprii. Cartea din 1827 a fost primită rece; recunoașterea a venit cu medalia Copley în 1841.</p></div>
+<section class="game" data-steps='[[&quot;Curentul devine…&quot;, [[&quot;se dublează&quot;, false], [&quot;rămâne la fel&quot;, false], [&quot;se înjumătățește&quot;, true]], &quot;La U fix, I = U/R: R dublu, I jumătate. 10 mA devine 5 mA.&quot;], [&quot;Acum alege rezistorul pentru exact 5 mA la 12 V:&quot;, [[&quot;600 Ω&quot;, false], [&quot;1,2 kΩ&quot;, false], [&quot;2,4 kΩ&quot;, true], [&quot;4,8 kΩ&quot;, false]], &quot;R = U/I = 12 / 0,005 = 2 400 Ω.&quot;]]'><div class="lab">Joc · predicție întâi · simulare</div>
+<h3>Alege rezistorul</h3><p>Predicție întâi: dublezi rezistența la tensiune fixă. Ce face curentul?</p><div class="stage"></div>
+<p class="score" aria-live="polite"></p><p class="feedback">Model ideal: sursă fixă, rezistor ohmic. În realitate verifici și puterea disipată.</p></section>
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: vrei 20 mA de la aceeași sursă de 12 V. Ce rezistență alegi și ce putere disipă ea?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-2.mp3"></audio><video controls preload="metadata" src="video/lesson-2-ohms-law.mp4"></video></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: valabil pentru componentă ohmică la temperatură constantă și sursă ideală. Un LED, o diodă sau un motor nu se descriu doar prin legea lui Ohm. Un curent calculat nu spune nimic despre puterea admisă a piesei reale.</div>
+<div class="endnav"><div class="eyebrow">Următoarea · 03 / 06</div><a class="btn" data-done="2" href="#l3"><span>Următoarea: lecția 3</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article><article class="view" id="l3" hidden>
+<div class="titlecard f3"><div class="inner"><div class="eyebrow">Lecția 3 / 6 · modulul 1 · 20 min · SIMULARE · 12 V c.c. · FĂRĂ REȚEA</div>
+<h2>Serie și paralel: aceleași piese, alt circuit</h2><p class="hookq">Într-o ghirlandă veche, un bec ars stinge toate becurile. În casă, un bec ars nu stinge restul casei. Aceeași tensiune, comportament opus — de ce?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>Schema arată aceleași două rezistoare în două topologii. Strălucirea din desen e curentul: ghicește raportul înainte să citești numerele.</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 3"><text x="24" y="30" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">SERIE · 120 Ω · 0,10 A</text>
+      <path d="M30 55 H290 V85 H30 Z" stroke="#7E8894" stroke-width="2" fill="none"/><rect x="90" y="45" width="50" height="20" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><rect x="180" y="45" width="50" height="20" fill="#101418" stroke="#E9ECEF" stroke-width="2"/>
+      <text x="100" y="59" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">60 Ω</text><text x="190" y="59" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">60 Ω</text>
+      <text x="24" y="122" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">PARALEL · 30 Ω · 0,40 A</text>
+      <path d="M30 140 H290 M30 175 H290 M60 140 V175 M260 140 V175" stroke="#7E8894" stroke-width="2" fill="none"/>
+      <rect x="120" y="132" width="50" height="16" fill="#101418" stroke="#FFB300" stroke-width="2"/><rect x="120" y="167" width="50" height="16" fill="#101418" stroke="#FFB300" stroke-width="2"/>
+      <text x="128" y="145" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">60 Ω</text><text x="128" y="180" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">60 Ω</text></svg><figcaption>FIG. 3.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Curentul alege calea cea mai ușoară și o ignoră pe cealaltă.” În paralel curentul se divide pe toate căile, invers proporțional cu rezistența. Calea grea duce mai puțin, nu zero.</p></div>
+<p>Aceleași două rezistoare de 60 Ω, aceeași sursă de 12 V. În serie, curentul trece prin amândouă: rezistența totală e 60 + 60 = 120 Ω, curentul 12 / 120 = 0,10 A, fiecare rezistor primește 6 V, puterea totală 1,20 W.</p><p>În paralel, fiecare rezistor stă direct pe sursă, la 12 V. Rezistența echivalentă scade la 30 Ω, curentul total urcă la 12 / 30 = 0,40 A, câte 0,20 A pe ramură, puterea totală 4,80 W.</p><p>Intuiția greșită spune că adăugând o ramură adaugi rezistență. Adaugi o cale. Mai multe căi, mai puțină opoziție totală, mai mult curent de la o sursă ideală.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>SERIE</b><span>120 Ω · 0,10 A · 1,20 W</span></div><div><b>PARALEL</b><span>30 Ω · 0,40 A · 4,80 W</span></div><div><b>PE RAMURĂ</b><span>0,20 A + 0,20 A</span></div><div><b>LIMITĂ</b><span>fire și sursă ideale</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>Lămpile cu arc ale iluminatului public stăteau în serie. Edison a legat becurile clienților în paralel în rețeaua din Manhattan, deschisă la 4 septembrie 1882, ca fiecare să-și stingă lampa fără să stingă vecinii.</p></div>
+<section class="game" data-steps='[[&quot;Curentul total în paralel va fi…&quot;, [[&quot;0,05 A&quot;, false], [&quot;0,10 A&quot;, false], [&quot;0,20 A&quot;, false], [&quot;0,40 A&quot;, true]], &quot;Paralel: 30 Ω echivalent, 12/30 = 0,40 A. De patru ori seria.&quot;], [&quot;Vrei curent total 0,10 A. Ce topologie alegi?&quot;, [[&quot;serie&quot;, true], [&quot;paralel&quot;, false]], &quot;Serie: 120 Ω, 12/120 = 0,10 A.&quot;]]'><div class="lab">Joc · predicție întâi · simulare</div>
+<h3>Serie sau paralel?</h3><p>Două rezistoare de 60 Ω pe 12 V. Predicție întâi pentru paralel.</p><div class="stage"></div>
+<p class="score" aria-live="polite"></p><p class="feedback">Ramuri egale, fire ideale. O ramură întreruptă în paralel lasă cealaltă la 12 V.</p></section>
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: adaugi al treilea rezistor de 60 Ω în paralel. Care e curentul total și ce se întâmplă dacă o ramură se întrerupe?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-3.mp3"></audio></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: firele și sursa sunt ideale. Ramurile egale împart curentul egal numai pentru că rezistențele sunt egale; ramuri neegale împart neegale. Nu crea niciodată un scurtcircuit real „ca să vezi ce se întâmplă”.</div>
+<div class="endnav"><div class="eyebrow">Următoarea · 04 / 06</div><a class="btn" data-done="3" href="#l4"><span>Următoarea: lecția 4</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article><article class="view" id="l4" hidden>
+<div class="titlecard f4"><div class="inner"><div class="eyebrow">Lecția 4 / 6 · modulul 1 · 16 min · SIMULARE · PLĂCUȚĂ DE APARAT · FĂRĂ REȚEA</div>
+<h2>Putere și energie: kW nu este kWh</h2><p class="hookq">Un aparat de 2 000 W folosit 10 minute pe zi consumă cam 10 kWh pe lună. Unul de 100 W lăsat mereu pornit consumă cam 72 kWh. Cum consumă aparatul de douăzeci de ori mai puternic de șapte ori mai puțin?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>Contorul din schemă numără kWh, nu kW. În joc, bugetul se câștigă sau se pierde pe durată, nu pe etichetă.</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 4"><rect x="70" y="35" width="180" height="80" fill="#101418" stroke="#E9ECEF" stroke-width="2"/>
+      <text x="92" y="62" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">CONTOR · kWh</text><text x="105" y="98" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="26">001,50</text>
+      <text x="40" y="150" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">2 kW × 0,75 h</text><text x="170" y="150" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">= 1,50 kWh</text>
+      <text x="40" y="178" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">0,5 kW × 3 h = tot 1,50 kWh</text></svg><figcaption>FIG. 4.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Pe factură plătesc puterea aparatelor.” Plătești energia: putere înmulțită cu timp. Eticheta nu știe cât timp merge aparatul, deci consumul nu se citește de pe niciun aparat singur.</p></div>
+<p>Un aparat cu plăcuța de 2 000 W funcționează 45 de minute. Puterea e o viteză: 2 000 W înseamnă 2 kW în fiecare moment. Energia e viteză ori timp: 45 de minute sunt 0,75 ore, deci E = 2 × 0,75 = 1,50 kWh, adică 5,40 MJ.</p><p>La un tarif ipotetic de 1,50 lei/kWh, doar energia costă 1,50 × 1,50 = 2,25 lei. Greșeala clasică e să citești plăcuța ca energie: „consumă 2 kWh pentru că scrie 2 kW”. Nu scrie cât timp a mers.</p><p>De aceea un aparat mic lăsat mult poate consuma cât unul mare folosit scurt: 500 W timp de 3 ore dau tot 1,50 kWh.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>PLĂCUȚĂ</b><span>P = 2 000 W = 2 kW</span></div><div><b>TIMP</b><span>45 min = 0,75 h</span></div><div><b>ENERGIE</b><span>E = 1,50 kWh = 5,40 MJ</span></div><div><b>COST ENERGIE</b><span>2,25 lei la 1,50 lei/kWh</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>James Watt și-a vândut motoarele comparându-le cu caii de tracțiune; de acolo vine calul-putere. Unitatea de putere îi poartă numele: 1 W = 1 joule pe secundă. Energia e altă mărime, cu altă unitate.</p></div>
+<section class="game" data-steps='[[&quot;Energia consumată este…&quot;, [[&quot;0,045 kWh&quot;, false], [&quot;1,50 kWh&quot;, true], [&quot;30,0 kWh&quot;, false]], &quot;2 kW × 0,75 h = 1,50 kWh.&quot;], [&quot;Care combinație dă tot 1,50 kWh?&quot;, [[&quot;100 W timp de 10 h&quot;, false], [&quot;500 W timp de 3 h&quot;, true], [&quot;2 000 W timp de 2 h&quot;, false]], &quot;0,5 kW × 3 h = 1,50 kWh. Putere mică, timp lung.&quot;]]'><div class="lab">Joc · predicție întâi · simulare</div>
+<h3>Buget de energie</h3><p>Plăcuță 2 000 W, 45 de minute. Predicție întâi.</p><div class="stage"></div>
+<p class="score" aria-live="polite"></p><p class="feedback">Putere constantă presupusă. Aparatele reale ciclează; tariful real are componente fixe.</p></section>
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: un boiler de 1 500 W merge 20 de minute. Câtă energie și cât costă, la același tarif ipotetic?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-4.mp3"></audio></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: putere constantă. Aparatele reale ciclează, modulează sau își schimbă regimul; tariful real are și alte componente. Pentru curent alternativ, plăcuța singură nu dă curentul fără modelul potrivit.</div>
+<div class="endnav"><div class="eyebrow">Următoarea · 05 / 06</div><a class="btn" data-done="4" href="#l5"><span>Următoarea: lecția 5</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article><article class="view" id="l5" hidden>
+<div class="titlecard f5"><div class="inner"><div class="eyebrow">Lecția 5 / 6 · modulul 1 · 18 min · SIMULARE · FORMĂ DE UNDĂ · FĂRĂ REȚEA</div>
+<h2>Curent alternativ: valoare eficace și perioadă</h2><p class="hookq">Tensiunea prizei nu stă aproape niciodată la 230 V: urcă spre 325 V, trece prin zero de o sută de ori pe secundă și se inversează. Dacă valoarea de moment nu e 230, ce fel de număr e 230?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>Unda din schemă are liniile de 230 V eficace și vârful marcat. Caută unde ar sta o baterie de 230 V pe același desen.</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 5"><path d="M20 100 H300" stroke="#7E8894" stroke-width="2" fill="none"/><path d="M20 100 C60 20,100 20,140 100 C180 180,220 180,260 100 C275 70,290 60,300 68" stroke="#FFB300" stroke-width="2.5" fill="none"/>
+      <path d="M20 58 H300 M20 142 H300" stroke="#AEB9C6" stroke-width="1" stroke-dasharray="5 5"/>
+      <text x="226" y="50" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">+230 V eficace</text><text x="226" y="160" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">−230 V eficace</text>
+      <text x="86" y="34" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">vârf ≈ 325 V</text><text x="128" y="192" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">o perioadă = 20 ms · 50 Hz</text></svg><figcaption>FIG. 5.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Priza are constant 230 V, ca o baterie, iar vârful e un detaliu.” Media pe un ciclu e zero. 230 V e valoarea eficace: tensiunea continuă care ar încălzi la fel. Izolația însă vede vârful de circa 325 V.</p></div>
+<p>Rețeaua nominală din România: 230 V, 50 Hz. 230 V este valoarea eficace, cea care produce același efect de încălzire ca 230 V continuu pe o rezistență. Nu e o tensiune constantă și nu e vârful.</p><p>Perioada e inversul frecvenței: T = 1/50 s = 20 ms. În 100 ms încap exact 5 perioade. Pentru o sinusoidă ideală, vârful e valoarea eficace ori √2: 230 × 1,414 ≈ 325 V, pozitiv și negativ, de 50 de ori pe secundă.</p><p>De aceea izolația și componentele văd vârful, iar încălzirea vede valoarea eficace. Două întrebări diferite, două numere diferite, aceeași undă.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>NOMINAL</b><span>230 V eficace · 50 Hz</span></div><div><b>PERIOADĂ</b><span>T = 20 ms</span></div><div><b>VÂRF</b><span>≈ 325 V (sinusoidă)</span></div><div><b>ÎN 100 ms</b><span>5 perioade</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>Edison a apărat curentul continuu; Westinghouse a cumpărat brevetele lui Tesla și a construit rețele în alternativ, cu transformatoare pentru transport. Târgul de la Chicago din 1893 a fost iluminat în alternativ, iar Niagara a urmat la mijlocul anilor 1890.</p></div>
+
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: o sursă sinusoidală de 12 V eficace, 50 Hz. Care e vârful și câte perioade încap în 60 ms?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-5.mp3"></audio></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: √2 leagă vârful de valoarea eficace numai pentru sinusoidă. Undele deformate au altă relație. Fără măsurători la priză: măsurătorile reale cer persoană calificată, aparat potrivit și procedură.</div>
+<div class="endnav"><div class="eyebrow">Următoarea · 06 / 06</div><a class="btn" data-done="5" href="#l6"><span>Următoarea: lecția 6</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article><article class="view" id="l6" hidden>
+<div class="titlecard f6"><div class="inner"><div class="eyebrow">Lecția 6 / 6 · modulul 1 · 22 min · SIMULARE · SCHEMĂ MONOFILARĂ · FĂRĂ REȚEA</div>
+<h2>Siguranțe, MCB și RCD: roluri diferite</h2><p class="hookq">Câteva zeci de miliamperi prin corp pot fi periculoși. Automatele din tablou sunt calibrate la 16, 25 sau 32 de amperi. Ce protejează, de fapt, un asemenea dispozitiv — pe cine sau pe ce?</p></div></div>
+<div class="watch"><div class="lab">Privește ce se întâmplă</div><p>În schemă, curentul pleacă pe fază și se întoarce pe neutru. Jocul te pune să spui cine sesizează fiecare eveniment înainte de răspuns.</p></div>
+<figure class="scope"><svg viewBox="0 0 320 200" role="img" aria-label="Schemă lecția 6"><path d="M20 70 H300" stroke="#6F4A2F" stroke-width="3"/><path d="M20 130 H300" stroke="#2456C4" stroke-width="3"/>
+      <text x="22" y="58" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">L</text><text x="22" y="152" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">N</text>
+      <rect x="70" y="45" width="52" height="110" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="80" y="92" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">MCB</text><text x="80" y="110" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">6 A</text>
+      <rect x="160" y="45" width="52" height="110" fill="#101418" stroke="#FFB300" stroke-width="2"/><text x="170" y="92" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">RCD</text><text x="164" y="110" fill="#FFB300" font-family="IBM Plex Mono,monospace" font-size="12">30 mA</text>
+      <circle cx="262" cy="100" r="18" fill="#101418" stroke="#E9ECEF" stroke-width="2"/><text x="250" y="140" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">priză</text>
+      <text x="40" y="188" fill="#AEB9C6" font-family="IBM Plex Mono,monospace" font-size="12">pleacă 0,80 A · se întorc 0,75 A · rezidual 50 mA</text></svg><figcaption>FIG. 6.1 · SCHEMĂ DE SIMULARE · FĂRĂ REȚEA</figcaption></figure>
+<div class="miscon"><div class="lab">Concepția greșită</div><p>„Am automate moderne, deci sunt protejat de electrocutare.” MCB-ul protejează instalația de supracurent. Diferențialul de 30 mA adaugă protecție suplimentară comparând plecarea cu întoarcerea — dar nu acoperă contactul simultan fază–neutru și nu e permisiune de lucru sub tensiune.</p></div>
+<p>Trei evenimente, aparate diferite. O siguranță sau un MCB (întreruptor automat) răspunde la supracurent, după caracteristica lui timp–curent. Un RCD (diferențial) răspunde la curent rezidual: diferența dintre ce pleacă și ce se întoarce. Nu e protecție la suprasarcină și nu vede orice scenariu de electrocutare.</p><p>Exercițiu: MCB cu In = 6 A, sarcină normală 2 A, deci sub nominal. Curba din exercițiu dă zona magnetică 3In–5In, adică 18–30 A. Un calcul de defect furnizat dă 120 A, peste zonă: modelul prezice declanșare magnetică, timpul exact cere documentația reală.</p><p>Eveniment separat: pleacă 0,80 A, se întorc 0,75 A. Diferența e 0,05 A, adică 50 mA rezidual, peste pragul nominal de 30 mA al RCD-ului din exercițiu. Asta nu înseamnă că prin om curentul e limitat la 30 mA. Înseamnă că aparatul primește semnal de declanșare.</p>
+<div class="formula" aria-label="Eticheta de circuit"><div><b>MCB EXERCIȚIU</b><span>In = 6 A · magnetic 18–30 A</span></div><div><b>DEFECT DAT</b><span>120 A ⇒ peste zonă</span></div><div><b>REZIDUAL</b><span>0,80 − 0,75 = 50 mA</span></div><div><b>RCD EXERCIȚIU</b><span>IΔn = 30 mA</span></div></div>
+<div class="people"><div class="lab">Oamenii din spate</div><p>Siguranța fuzibilă se sacrifică, ca în rețelele lui Edison din anii 1880. Hugo Stotz a dezvoltat în anii 1920 automatul care se recârmează. Diferențialele s-au răspândit abia în anii 1960–1970.</p></div>
+<section class="game" data-steps='[[&quot;Rezidual de 50 mA, sarcină normală. Cine primește semnal?&quot;, [[&quot;MCB&quot;, false], [&quot;RCD&quot;, true], [&quot;niciunul&quot;, false]], &quot;RCD compară plecarea cu întoarcerea: 50 mA peste pragul de 30 mA din exercițiu.&quot;], [&quot;Supracurent de 120 A pe MCB de 6 A, fără rezidual. Cine?&quot;, [[&quot;MCB&quot;, true], [&quot;RCD&quot;, false], [&quot;niciunul&quot;, false]], &quot;120 A e peste zona magnetică 18–30 A din exercițiu; RCD nu vede suprasarcina echilibrată.&quot;], [&quot;Sarcină normală de 2 A, plecare egală cu întoarcerea. Cine?&quot;, [[&quot;MCB&quot;, false], [&quot;RCD&quot;, false], [&quot;niciunul&quot;, true]], &quot;Nici supracurent, nici rezidual: niciun semnal. Așa trebuie.&quot;]]'><div class="lab">Joc · predicție întâi · simulare</div>
+<h3>Cine sesizează evenimentul?</h3><p>Trei evenimente simulate. Pentru fiecare: MCB, RCD sau niciunul?</p><div class="stage"></div>
+<p class="score" aria-live="polite"></p><p class="feedback">Simulare cu praguri date. Declanșarea reală depinde de curbe, timp și instalație; RCD-ul nu limitează curentul prin om la 30 mA.</p></section>
+<p class="transfer"><span class="lab">Aplică · predicție de transfer</span><br><strong>Predicție de transfer: pleacă 5,00 A, se întorc 5,00 A, dar sarcina e de două ori peste nominalul MCB-ului. Care aparat primește semnal și care nu?</strong></p>
+<div class="media"><div class="lab">Ascultă · audio în engleză</div>
+<audio controls preload="none" src="audio/lesson-6.mp3"></audio></div>
+<div class="safety"><strong>Limită de siguranță.</strong> Limita modelului: pragurile nominale nu dovedesc timp de declanșare, selectivitate, capacitate de rupere sau deconectare automată eficientă. O evaluare reală cere curbe, buclă de defect, priză de pământ și cerințele producătorului și ale normativelor locale. Nu testa protecția atingând conductoare sau creând defecte.</div>
+<div class="endnav"><div class="eyebrow">Sfârșitul modulului 1</div><a class="btn" data-done="6" href="#harta"><span>Modul încheiat · înapoi la hartă</span><span>→</span></a>
+<a class="backlink" href="#harta">← înapoi la hartă</a></div></article>
+</div><script>
+var views=document.querySelectorAll('.view'),segs=document.querySelectorAll('.seg i');
+function doneSet(){try{return JSON.parse(localStorage.getItem('ee-done')||'[]')}catch(e){return[]}}
+function paint(){
+ var done=doneSet(),cur=(location.hash.match(/^#l(\d)$/)||[])[1];
+ segs.forEach(function(s,i){s.className=done.indexOf(i+1)>=0?'done':(String(i+1)===cur?'now':'')});
+ document.querySelectorAll('.thumb').forEach(function(li,i){li.classList.toggle('done',done.indexOf(i+1)>=0)});
+ var cta=document.getElementById('cta');
+ if(cta&&done.length&&done.length<6){var nxt=[1,2,3,4,5,6].filter(function(n){return done.indexOf(n)<0})[0];cta.href='#l'+nxt;cta.querySelector('span').textContent='Continuă cu lecția '+nxt;}
+}
+function route(){
+ var h=location.hash||'#harta',found=false;
+ views.forEach(function(v){var on='#'+v.id===h;v.hidden=!on;if(on)found=true});
+ if(!found){document.getElementById('harta').hidden=false}
+ window.scrollTo(0,0);paint();
+ var m=h.match(/^#l(\d)$/);
+ document.getElementById('topmeta').textContent=m?('Lecția '+m[1]+' / 6 · simulare · fără rețea'):'6 module · modulul 1 deschis';
+}
+window.addEventListener('hashchange',route);
+document.querySelectorAll('[data-done]').forEach(function(a){a.addEventListener('click',function(){var d=doneSet(),n=+a.dataset.done;if(d.indexOf(n)<0)d.push(n);try{localStorage.setItem('ee-done',JSON.stringify(d))}catch(e){}paint()})});
+document.querySelectorAll('.game').forEach(function(g){
+ var steps=JSON.parse(g.dataset.steps),stage=g.querySelector('.stage'),scoreEl=g.querySelector('.score'),i=0,score=0;
+ function render(){
+  if(i>=steps.length){stage.innerHTML='<p class="q">Gata. Scor: '+score+' / '+steps.length+'</p><p class="feedback">Predicția înregistrată înainte de rezultat valorează mai mult decât scorul.</p>';scoreEl.textContent='';return}
+  var s=steps[i];stage.innerHTML='<p class="q">'+s[0]+'</p><div class="opts"></div><p class="feedback" aria-live="polite"></p>';
+  var opts=stage.querySelector('.opts'),fb=stage.querySelector('.feedback');
+  s[1].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];
+   b.onclick=function(){opts.querySelectorAll('button').forEach(function(x){x.disabled=true});b.classList.add(o[1]?'right':'wrong');if(o[1])score++;
+    fb.textContent=(o[1]?'Corect. ':'Nu — iată de ce. Ai ales „'+o[0]+'”. ')+s[2];
+    var nx=document.createElement('button');nx.type='button';nx.className='nextbtn';nx.textContent=i+1<steps.length?'Continuă':'Vezi scorul';
+    nx.onclick=function(){i++;render()};stage.appendChild(nx);nx.focus()};
+   opts.appendChild(b)});
+  scoreEl.textContent='PASUL '+(i+1)+' / '+steps.length+' · SCOR '+score;
+ }
+ render();
+});
+route();
+</script></body></html>
