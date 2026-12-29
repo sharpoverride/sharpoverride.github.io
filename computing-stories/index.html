@@ -317,6 +317,17 @@
     .v2o-node { min-width:3.6rem; padding:.45rem .5rem; }
     .v2o-bar { width:20px; }
   }
+  .v20-ring { display:flex; width:100%; max-width:38rem; margin:.4rem auto;
+    border:2px solid var(--line); border-radius:10px; overflow:hidden;
+    font-family:system-ui, sans-serif; font-size:.8rem; }
+  .v20-seg { padding:.55rem .15rem; text-align:center; min-width:0;
+    overflow:hidden; white-space:nowrap; transition:width .35s;
+    border-right:1px solid var(--line); background:var(--card); }
+  .v20-seg:last-child { border-right:none; }
+  .v20-seg.amber { background:#fdeec9; color:#4a3205; font-weight:700; }
+  .v20-seg.green { background:#e2f0e2; color:#1e4622; font-weight:700; }
+  .v20-seg.red { background:#fbe3e0; color:#6e1610; font-weight:700; }
+  .v20-seg.grey { opacity:.5; }
 </style>
 </head>
 <body>
@@ -324,7 +335,7 @@
   <p class="kicker">One idea a day</p>
   <h1>Computing Stories</h1>
   <p class="lede">Computer science, told through the people behind it: where each idea came from, what problem forced it into existence, and where it quietly runs today. Listen in order, or read along.</p>
-  <div class="stats"><span>19 stories</span><span>≈ 133 minutes of audio</span><span>English readings</span><span>Video for Days 1–16</span><span>New story every day</span></div>
+  <div class="stats"><span>20 stories</span><span>≈ 139 minutes of audio</span><span>English readings</span><span>Video for Days 1–16</span><span>New story every day</span></div>
 </header>
 <main>
 
@@ -1181,6 +1192,87 @@
         </div></div>
       </div>
     </article>
+    <article class="card" data-day="20" data-title="Consistent hashing" data-src="day-20-consistent-hashing.mp3" style="--hue:#3f7d8a">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="34"/><circle cx="50" cy="16" r="6"/><circle cx="84" cy="50" r="6"/><circle cx="50" cy="84" r="6"/><circle cx="16" cy="50" r="6"/><circle cx="68" cy="30" r="4"/></svg>
+        <span class="num">20</span>
+      </div>
+      <div class="body">
+        <p class="meta">Day 20 · 29 Dec 2026 · 5:46</p>
+        <h2>Consistent hashing</h2>
+        <p class="people">David Karger · Tom Leighton · Daniel Lewin</p>
+        <p class="hook">Add a fifth cache machine and the remainder rule moves 80 per cent of the pages. Hash the machines onto the same ring as the pages, and only one arc changes hands.</p>
+        <div class="actions">
+          <button class="play" type="button">▶&nbsp; Listen</button>
+          <button class="read" type="button" aria-expanded="false">Read the story</button>
+          <button class="copy" type="button" aria-live="polite">Copy text</button><button class="watch" type="button" aria-expanded="false">Watch it move</button><button class="playit" type="button" aria-expanded="false">Play it</button>
+
+          <a class="dl" href="day-20-consistent-hashing.mp3" download>MP3</a>
+        </div>
+        <div class="transcript"><div class="transcript-inner">
+<p>In nineteen ninety-seven, David Karger and five colleagues at M I T were looking at a problem created by the early web. Popular pages were being requested again and again, so copies were kept in caches, machines that store a copy close to the reader. Spread the copies over several machines and no single one takes every request. But machines were added and machines failed, and each change raised a question. Which machine holds which page now?</p>
+<p>The obvious rule is one you have already met, in Day eight. Hash the page&#x27;s name to a number, divide by the number of machines, and take the remainder. With four machines, a page whose hash ends in remainder two lives on machine two. The rule is quick, it spreads pages evenly, and every client can work it out for itself, with no directory to consult.</p>
+<p>Now add a fifth machine. The remainder is now taken on division by five instead of four, and that changes the answer for most pages, not just the ones the new machine should take. Count it exactly. Of every twenty hash values, only four keep the same remainder when the divisor changes from four to five, so eighty per cent of the pages move. Every moved page must be fetched again from the origin, all at once. That is the load the caches existed to prevent. The divisor is in every page&#x27;s address, so changing the fleet rewrites every address.</p>
+<p>Karger, Eric Lehman, Tom Leighton, Rina Panigrahy, Matthew Levine and Daniel Lewin published their answer at the nineteen ninety-seven Symposium on Theory of Computing, under the title Consistent Hashing and Random Trees. The move they made was to hash the machines as well as the pages, into the same space. Shrink that space to the numbers nought to ninety-nine and bend it into a ring, so ninety-nine is followed by nought. Suppose four machines hash to positions ten, forty, seventy and ninety-five. Call them A, B, C and D. A page hashing to twenty-five belongs to the first machine met walking clockwise from twenty-five, which is B at forty. A page at sixty belongs to C at seventy. A page at ninety-seven walks past ninety-nine, wraps to nought, and belongs to A at ten. Each machine owns the arc ending at its own position. A owns ninety-six to ten, a span of fifteen. B owns eleven to forty, a span of thirty. C owns forty-one to seventy, also thirty. D owns seventy-one to ninety-five, a span of twenty-five. Looking a page up is a binary search over the sorted positions for the next one at or after its hash, wrapping round at the end.</p>
+<p>Now add the fifth machine, and say it hashes to fifty-five. It sits inside C&#x27;s arc, so it takes over forty-one to fifty-five, a span of fifteen, and C keeps fifty-six to seventy. Nothing else changes. A, B and D keep every page they had, because their arcs are untouched, and no page moves between two old machines. Pages move only to the new machine, and only the ones in the arc it claimed. If pages are spread evenly over the ring, about fifteen per cent move, against eighty per cent under the remainder rule. Removal is the mirror image. In the original four, take B away and its arc passes whole to C, the next machine clockwise. Only B&#x27;s pages move. That is the property the name refers to. The assignment is consistent in the sense that adding a machine can only take pages away from existing machines, never shuffle pages among them.</p>
+<p>There is a catch visible in the numbers above. The arcs came out fifteen, thirty, thirty and twenty-five, so B and C carry twice A&#x27;s share. Random positions on a ring clump and leave gaps. With one position per machine, the busiest machine can hold several times the average. In a simulation with ten machines, the busiest held on average about twenty-nine per cent of the ring, against a fair share of ten per cent. The repair used in practice is to give each machine many positions instead of one. Hash B hash one, B hash two, and so on up to B hash one hundred, so B owns a hundred small arcs scattered round the ring and its total share averages out. In the same simulation with one hundred positions per machine, the busiest held about eleven point six per cent. Close to fair, though never exactly fair. These extra positions are called virtual nodes. Amazon&#x27;s Dynamo, described in two thousand and seven, built its partitioning on this ring with virtual nodes. Cassandra and memcached clients use the same arrangement. Leighton and Lewin founded Akamai in nineteen ninety-eight to run caches at scale, where the problem had come from.</p>
+<p>The boundary is worth stating. The ring balances the number of keys, assuming hashes spread evenly and keys are requested about equally often. It does nothing about one page being requested a million times more than the rest. That page still lives on one arc, and its machine still takes the load, unless the system also replicates hot keys or caps how much load a machine may accept and spills the excess to the next machine clockwise. The ring decides where things live. It does not decide how popular they are.</p>
+<p>Question to carry through the day. Where in a system you know does an address have the current size of the fleet baked into it, and what happens to every address the day the fleet grows by one?</p>
+        </div></div>
+        <div class="vizpanel" id="viz20Panel"><div class="vizpanel-inner">
+          <p class="viz-note">One diagram the whole way through: the ring unrolled, 0 to 99. Drag where the new machine lands, make your predictions before the reveals, and the sentence below the diagram follows you. Beat timestamps are approximate; touching anything pauses audio sync, and sync pauses at a prediction until you answer or skip.</p>
+          <div class="viz-stage v2-stage">
+            <div class="v2o-diagram" id="v20Diagram"></div>
+            <p class="v2-reactive" id="v20Reactive"></p>
+            <div class="viz-controls v2-sliderrow">
+              <label for="v20Pos">New machine E lands at: <b id="v20PosCount">55</b></label>
+              <input type="range" id="v20Pos" min="0" max="99" step="1" value="55" aria-label="Position of new machine E on the ring, 0 to 99">
+            </div>
+            <p class="viz-smallnote">The ring is the story's 0–99 ring: A at 10, B at 40,
+            C at 70, D at 95. How much E takes stays masked until you have
+            recorded the second prediction.</p>
+          </div>
+          <p class="viz-progress v2-beatlabel" id="v20BeatLabel"></p>
+          <p class="viz-beat v2-beattext" id="v20BeatText"></p>
+          <div class="v2-predict" id="v20PredictBox">
+            <p id="v20PredictQ"></p>
+            <div class="viz-controls">
+              <input type="number" step="any" id="v20PredictInput" aria-label="Your prediction">
+              <button class="viz-btn v2-primary" type="button" id="v20PredictBtn">Record prediction</button>
+              <button class="viz-btn" type="button" id="v20SkipBtn">Skip prediction</button>
+            </div>
+          </div>
+          <div class="v2-feedback" id="v20Feedback" aria-live="polite"></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" id="v20Prev">← Prev</button>
+            <button class="viz-btn" type="button" id="v20Sync">Sync to audio</button>
+            <button class="viz-btn v2-primary" type="button" id="v20Next">Next →</button>
+          </div>
+        </div></div>
+        <div class="vizpanel" id="game20Panel"><div class="vizpanel-inner">
+          <p class="viz-note">Place the new machine. The ring runs 0–99 with
+          A at 10, B at 40, C at 70, D at 95, so the arcs are A 15, B 30,
+          C 30, D 25. <b>Goal: get the busiest arc down to 25 or less,
+          moving as few pages as you can.</b> Choose where E lands:</p>
+          <div class="viz-stage"><div class="g-nodes" id="g20Nodes"></div>
+          <p class="viz-smallnote" id="g20Arcs"></p></div>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g20="25">E at 25</button>
+            <button class="viz-btn" type="button" data-g20="55">E at 55</button>
+            <button class="viz-btn" type="button" data-g20="85">E at 85</button>
+            <button class="viz-btn" type="button" data-g20="reset">Reset</button>
+            <span class="g-score" id="g20Score">Score 0</span>
+          </div>
+          <div class="g-feedback" id="g20Fb" aria-live="polite">Predict first: is the goal reachable with one new machine? Try a placement and see what it costs.</div>
+          <div class="g-q"><p><b>Transfer:</b> one page is requested a million times more than the rest. What does the ring do about that?</p>
+          <div class="viz-controls">
+            <button class="viz-btn" type="button" data-g20-transfer="0">It spreads that page over every machine</button>
+            <button class="viz-btn" type="button" data-g20-transfer="1">Nothing — the page still lives on one arc; replicate it or cap load and spill</button>
+          </div></div>
+          <p class="g-note"><b>Where the model breaks:</b> the ring balances key counts, assuming hashes spread evenly and keys are about equally popular. It decides where things live, not how popular they are — and with one position per machine the arcs themselves come out uneven, which is why real systems give each machine many virtual nodes.</p>
+        </div></div>
+      </div>
+    </article>
 </main>
 <footer>
   <p>Scenes and dialogue are dramatised; the people, dates and technical claims are as documented. Each story ends with a question to carry through the day.</p>
@@ -1574,6 +1666,70 @@ document.getElementById('speed').addEventListener('click', e => {
         : 'Account 100, two withdrawals of 30 queued. Sequentially the balance would end at 40.';
     }
   });
+
+  // Day 20: consistent hashing. Ring 0-99 unrolled; A10 B40 C70 D95,
+  // arcs 15/30/30/25. Draggable: where new machine E lands (default 55,
+  // taking a span of 15 from C). Timestamps from voice-script word
+  // position against the 346s audio (934 words: remainder rule word 81
+  // -> 30s, fifth machine 147 -> 54s, Karger 247 -> 92s, E at 55
+  // 451 -> 167s, catch 605 -> 224s, boundary 805 -> 298s).
+  makeV2(20, {
+    init: {pos: 55},
+    beats: [
+      {t: 'Caches that will not sit still', sec: 0, text: 'MIT, 1997: popular pages are copied into cache machines so no single machine takes every request. But machines are added and machines fail, and each change asks which machine holds which page now.'},
+      {t: 'The remainder rule', sec: 30, text: 'The obvious rule: hash the page, divide by the number of machines, take the remainder. Quick, even, and every client can work it out alone. Predict what adding a fifth machine does to it.'},
+      {t: 'Eighty per cent move', sec: 54, text: 'Division by five instead of four changes the remainder for most pages: of every 20 hash values only 4 keep the same remainder, so 80 per cent move and must be fetched again at once. The divisor sits in every address.'},
+      {t: 'Hash the machines too', sec: 92, text: 'Karger and colleagues hash machines and pages into the same space. Here it is 0 to 99 bent into a ring: A at 10, B at 40, C at 70, D at 95. A page belongs to the first machine clockwise from its hash, so each machine owns the arc ending at its position: A 15, B 30, C 30, D 25.'},
+      {t: 'A fifth machine lands', sec: 167, text: 'E lands at 55, inside C’s arc. Predict what share of pages move. Then drag E around the ring and watch whose arc it claims.'},
+      {t: 'Only one arc changes hands', sec: 224, text: 'At 55, E takes 41–55, a span of 15, from C alone; no page moves between two old machines. But the arcs were 15, 30, 30, 25 to begin with — random positions clump. In the story’s simulation of ten machines the busiest held about 29 per cent against a fair 10; with 100 virtual nodes each, about 11.6 per cent.'},
+      {t: 'Where it breaks', sec: 298, text: '<span class="v2o-flag">Boundary:</span> the ring balances key counts, not popularity — one page requested a million times more still lives on one arc, unless it is replicated or load is capped and spilled clockwise. Question to carry: where does an address have the fleet size baked into it, and what happens when the fleet grows by one?'}
+    ],
+    gates: {
+      1: {q: 'Four machines become five under the remainder rule. Roughly what percentage of pages move?', unit: '%'},
+      4: {q: 'E lands at 55 on the ring. Roughly what percentage of pages move?', unit: '%'}
+    },
+    reveals: {
+      2: {gate: 1, unit: '%', text: 'Exactly 80% for uniformly spread hashes: only 4 of every 20 hash values keep their remainder when the divisor goes from 4 to 5.'},
+      5: {gate: 4, unit: '%', text: 'About 15% if pages spread evenly: E claims a span of 15 out of 100, all of it from C. Drag E and the span follows the arc it lands in.'}
+    },
+    wire(state, draw, pauseSync, $) {
+      $('Pos').addEventListener('input', e => { pauseSync(); state.pos = Number(e.target.value); draw(); });
+    },
+    onDraw(state) { document.getElementById('v20PosCount').textContent = state.pos; },
+    servers(state) {
+      const base = [['A', 10], ['B', 40], ['C', 70], ['D', 95]];
+      if (state.beat >= 4) base.push(['E', state.pos]);
+      return base.sort((a, b) => a[1] - b[1]);
+    },
+    render(state) {
+      const srv = this.servers(state);
+      let h = '<div class="v20-ring">';
+      srv.forEach(([name, p], i) => {
+        const prev = srv[(i + srv.length - 1) % srv.length][1];
+        const span = (p - prev + 100) % 100 || 100;
+        const cls = name === 'E' ? 'green' : (state.beat >= 6 && span >= 30 ? 'red'
+          : (state.beat >= 3 && span >= 30 ? 'amber' : ''));
+        h += '<div class="v20-seg ' + cls + '" style="width:' + span + '%">' +
+          name + ' @' + p + '<br>' + span + '</div>';
+      });
+      h += '</div><div class="v2o-node grey">ring 0 → 99 → 0 · page at 25 → B · page at 60 → C · page at 97 → A</div>';
+      return h;
+    },
+    reactive(state) {
+      if (state.beat < 4)
+        return 'Arcs: A 15, B 30, C 30, D 25. B and C already carry twice A’s share.';
+      const srv = this.servers(state);
+      const i = srv.findIndex(([n]) => n === 'E');
+      const prev = srv[(i + srv.length - 1) % srv.length];
+      const next = srv[(i + 1) % srv.length];
+      const span = (state.pos - prev[1] + 100) % 100;
+      if (!(4 in state.preds))
+        return 'E at ' + state.pos + ' claims part of ' + next[0] + '’s arc. ' +
+          'How much: ? (record your prediction to unmask).';
+      return 'E at ' + state.pos + ' takes a span of ' + span + ' from ' + next[0] +
+        ' — about ' + span + '% of pages move, all of them to E, none between old machines.';
+    }
+  });
 })();
 
 // "Play it" games (Days 18, 12 and 19).
@@ -1592,6 +1748,7 @@ document.getElementById('speed').addEventListener('click', e => {
   wireToggle(18);
   wireToggle(12);
   wireToggle(19);
+  wireToggle(20);
 })();
 
 // Day 18 game: beat the greedy manager.
@@ -1880,6 +2037,74 @@ document.getElementById('speed').addEventListener('click', e => {
     else if (act.dataset.g19 === 'resetSem') reset(true);
   });
   reset(false);
+})();
+
+// Day 20 game: place the new machine. One E splits one arc only, so
+// the busiest arc stays 30 wherever E lands (enumerated 0-99); the
+// instructive failure is that the goal needs virtual nodes, not a
+// cleverer single placement.
+(function () {
+  const panel = document.getElementById('game20Panel');
+  if (!panel) return;
+  const BASE = [['A', 10], ['B', 40], ['C', 70], ['D', 95]];
+  const nodesEl = document.getElementById('g20Nodes');
+  const arcsEl = document.getElementById('g20Arcs');
+  const fb = document.getElementById('g20Fb');
+  const scoreEl = document.getElementById('g20Score');
+  let pts = 0, tried = {}, transferDone = false;
+  function arcsWith(pos) {
+    const srv = (pos === null ? BASE.slice() : BASE.concat([['E', pos]]))
+      .sort((a, b) => a[1] - b[1]);
+    return srv.map(([n, p], i) => {
+      const prev = srv[(i + srv.length - 1) % srv.length][1];
+      return [n, p, (p - prev + 100) % 100 || 100];
+    });
+  }
+  function render(pos) {
+    const arcs = arcsWith(pos);
+    nodesEl.innerHTML = arcs.map(([n, p, span]) =>
+      '<div class="g-node' + (n === 'E' ? ' sel' : '') + '"><b>' + n + '</b> @' + p +
+      '<br>arc ' + span + '</div>').join('');
+    arcsEl.textContent = 'Busiest arc: ' + Math.max(...arcs.map(a => a[2])) +
+      ' (goal 25 or less)';
+  }
+  panel.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    if (btn.dataset.g20Transfer !== undefined) {
+      if (transferDone) return;
+      if (btn.dataset.g20Transfer === '1') {
+        transferDone = true; pts += 2;
+        fb.innerHTML = '<span class="g-good">Right (+2).</span> The ring balances counts, not popularity.';
+      } else {
+        fb.innerHTML = '<span class="g-bad">No.</span> A page hashes to one position and lives on one arc, however popular it is.';
+      }
+      scoreEl.textContent = 'Score ' + pts;
+      return;
+    }
+    const act = btn.dataset.g20;
+    if (!act) return;
+    if (act === 'reset') {
+      render(null);
+      fb.textContent = 'Predict first: is the goal reachable with one new machine? Try a placement and see what it costs.';
+      return;
+    }
+    const pos = Number(act);
+    render(pos);
+    const arcs = arcsWith(pos);
+    const eSpan = arcs.find(a => a[0] === 'E')[2];
+    const donor = arcs[(arcs.findIndex(a => a[0] === 'E') + 1) % arcs.length][0];
+    const busiest = Math.max(...arcs.map(a => a[2]));
+    if (!tried[pos]) { tried[pos] = true; pts += 1; }
+    const all = Object.keys(tried).length >= 3;
+    fb.innerHTML = 'E at ' + pos + ' takes a span of ' + eSpan + ' from ' + donor +
+      ' (about ' + eSpan + '% of pages move), and the busiest arc is still ' + busiest +
+      '. ' + (all
+        ? '<span class="g-good">That is the lesson:</span> one new machine splits one arc, so the other 30 stands. Getting every arc near fair takes many positions per machine — virtual nodes.'
+        : 'Try another landing spot. Which arc is still 30?');
+    scoreEl.textContent = 'Score ' + pts;
+  });
+  render(null);
 })();
 
 // Day 18 visualization v2: persistent diagram, 7 beats, crew slider,
