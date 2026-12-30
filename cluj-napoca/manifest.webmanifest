@@ -1,0 +1,18 @@
+{
+  "name": "Cluj-Napoca",
+  "short_name": "Cluj",
+  "description": "Ride through the real city of Cluj-Napoca in 3D.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0b1e36",
+  "theme_color": "#0b1e36",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
