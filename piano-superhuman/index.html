@@ -216,6 +216,58 @@ border-radius:16px;padding:24px}
 .fe select{background:#26262f;color:var(--ivory);border:1px solid #55565f;border-radius:8px;
 padding:9px;font:inherit}
 .fe label{font-size:15px}
+/* ---------- guided sequence procedure ---------- */
+.proc{margin:18px 0;background:#14141c;border:2px solid #33333f;border-radius:14px;padding:18px}
+.proc-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.proc-head h4{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:22px}
+.proc-head p{margin:0;color:#c9c9c2;max-width:62ch;font-size:15px}
+.proc-progress{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;
+color:#101014;background:var(--amber);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.proc-steps{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.proc-step{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;
+background:#1d1d26;color:var(--ivory);border:2px solid #33333f;border-radius:11px;
+padding:11px 14px;font-weight:500;opacity:.72}
+.proc-step:hover{border-color:#55565f;opacity:1}
+.proc-step.current{border-color:var(--amber);background:#26262f;opacity:1;
+box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.proc-step.done{opacity:.92}
+.proc-num{flex:none;width:30px;height:30px;border-radius:50%;background:#33333f;color:var(--ivory);
+display:flex;align-items:center;justify-content:center;
+font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700}
+.proc-step.current .proc-num{background:var(--amber);color:#101014}
+.proc-step.done .proc-num{background:#166534;color:#fff}
+.proc-main{display:block;min-width:0}
+.proc-main b{display:block;font-family:Archivo,sans-serif;font-size:16.5px}
+.proc-main small{display:block;color:#c9c9c2;font-size:13.5px;line-height:1.45}
+.proc-main .proc-cfg{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--amber);margin-top:3px}
+.proc-msg{font-family:"IBM Plex Mono",monospace;font-size:14px;color:var(--amber);min-height:1.4em;margin:8px 0 0}
+.proc-method{margin:10px 0 0;color:#c9c9c2;font-size:14px;max-width:72ch}
+.proc-method b{color:var(--ivory)}
+@media(max-width:640px){.proc{padding:14px}.proc-step{padding:10px 11px}}
+/* ---------- children's songs trainer ---------- */
+.kid-songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.kid-card{text-align:left;background:#1d1d26;color:var(--ivory);border:2px solid #33333f;
+border-radius:14px;padding:14px;cursor:pointer;font:inherit;
+transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.kid-card:hover{border-color:#55565f}
+.kid-card.sel{border-color:var(--amber);background:#26262f;transform:translateY(-3px);
+box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.kid-card svg{display:block;width:56px;height:56px;margin-bottom:8px}
+.kid-card b{display:block;font-family:Archivo,sans-serif;font-size:17px;line-height:1.25}
+.kid-card span{display:block;font-size:13px;color:#c9c9c2;margin-top:4px}
+.kid-card .lvl{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;
+color:var(--amber);text-transform:uppercase;letter-spacing:.04em}
+.kid-illus{display:flex;gap:16px;align-items:center;background:#1d1d26;border:2px solid #33333f;
+border-radius:14px;padding:16px;margin:14px 0}
+.kid-illus svg{width:96px;height:96px;flex:none}
+.kid-illus h4{margin:0 0 4px;font-family:Archivo,sans-serif;font-size:21px}
+.kid-illus p{margin:0;color:#c9c9c2;max-width:62ch}
+.kid-illus .tip{margin-top:8px;color:var(--ivory)}
+.kid-illus .tip b{color:var(--amber)}
+#kid-lane{display:block;width:100%;height:300px;background:#101014;border-radius:12px 12px 0 0;
+border:1px solid #33333f;border-bottom:none}
+@media(max-width:640px){#kid-lane{height:230px}.kid-illus{flex-direction:column;align-items:flex-start}
+.kid-illus svg{width:72px;height:72px}}
 @media(max-width:640px){.wkey{height:150px}.bkey{height:94px}.block{grid-template-columns:64px 1fr;gap:12px}
 #fe-lane{height:230px}.fe-wkey{height:135px}.fe-bkey{height:82px}.fe{padding:16px}
 .fe-wkey span{font-size:9px}.fe-wkey small{display:none}}
@@ -230,7 +282,7 @@ scroll-behavior:auto}.fe-card.on{transform:none}
 <header class="topbar">
   <a class="brand" href="#harta">Piano Superhuman</a>
   <nav>
-    <a href="#harta">Harta</a><a href="#pian">Pian</a><a class="nav-fe" href="#fur-elise">▶ Für Elise</a><a href="#jocuri">Jocuri</a>
+    <a href="#harta">Harta</a><a href="#pian">Pian</a><a class="nav-fe" href="#fur-elise">▶ Für Elise</a><a href="#cantece-copii">Cântece copii</a><a href="#jocuri">Jocuri</a>
     <a href="#tracker">Tracker</a><a href="#curs-gratuit">Curs gratuit</a><a href="#resurse">Resurse</a>
   </nav>
   <span id="prog-label" class="note" style="color:#c9c9c2"></span>
@@ -321,12 +373,13 @@ scroll-behavior:auto}.fe-card.on{transform:none}
   drepte și stângi mai sus, iar notele cad spre claviatură și o aprind exact pe bătaie.
   Tema de deschidere a lui Beethoven (ridicătura + 8 măsuri), aranjament simplificat pentru
   învățare: mâna stângă cântă acordurile frânte A–E–A și E–E–G♯, dreapta melodia.
-  Începe încet, pe bucăți, cu buclă; la final, toată tema dintr-o bucată.</p>
+  Începe încet, pe bucăți, cu buclă; la final, toată tema dintr-o bucată. Procedura de învățare din trainer te duce pas cu pas prin fiecare secvență: asculți, spui notele, mâini separat, împreună, rampă de tempo, legătură.</p>
   <div class="fe" id="fe-box">
     <h3>Trainer Für Elise</h3>
     <p class="sub">Dreapta = albastru-cian · Stânga = chihlimbar. Alege o bucată de
     2 măsuri, dă-i buclă și crește tempo-ul doar când iese curat de 3 ori la rând.</p>
     <div class="fe-chunks" id="fe-chunks" role="group" aria-label="Alege bucata"></div>
+    <div class="proc" id="fe-proc" aria-label="Procedura de învățare Für Elise"></div>
     <div class="fe-cards" id="fe-cards"></div>
     <div class="fe-strip"><span class="hand rh">DREAPTA</span>
       <div class="fe-chips" id="fe-chips-rh"></div></div>
@@ -401,6 +454,62 @@ scroll-behavior:auto}.fe-card.on{transform:none}
         target="_blank" rel="noopener">IMSLP</a>. Aici cântăm doar tema de deschidere,
         într-un aranjament simplificat pentru învățare.</li>
     </ul>
+  </div>
+</section>
+
+<section id="cantece-copii">
+  <h2>Cântece de copii, colinde și Anul Nou</h2>
+  <p class="sub">Aceeași metodă ca la Für Elise, pentru cântecele pe care le știi deja
+  din auz: clapele jos, numele notelor deasupra lor, tiparele mâinii drepte și stângi
+  mai sus, notele cad spre claviatură și o aprind exact pe bătaie. Alege un cântec,
+  învață-l pe bucăți în buclă, încet, apoi cântă-l tot. Melodii tradiționale, în
+  aranjamente simplificate pentru începători: dreapta melodia, stânga rădăcini simple. Fiecare bucată are aceeași procedură de învățare în 7 pași ca la Für Elise.</p>
+  <div class="fe" id="kid-box">
+    <h3>Trainer de cântece</h3>
+    <p class="sub">Dreapta = albastru-cian · Stânga = chihlimbar. Începe cu un cântec
+    de nivel 1, o bucată în buclă, tempo lent. Crește tempo-ul doar când iese curat
+    de 3 ori la rând.</p>
+    <p class="week" style="color:var(--amber)">CÂNTECE DE COPII</p>
+    <div class="kid-songs" id="kid-songs-copii" role="group" aria-label="Alege cântecul de copii"></div>
+    <p class="week" style="color:var(--amber)">COLINDE ROMÂNEȘTI</p>
+    <div class="kid-songs" id="kid-songs-colinde" role="group" aria-label="Alege colindul"></div>
+    <p class="week" style="color:var(--amber)">ANUL NOU</p>
+    <div class="kid-songs" id="kid-songs-anunou" role="group" aria-label="Alege cântecul de Anul Nou"></div>
+    <div class="kid-illus" id="kid-illus"></div>
+    <div class="fe-chunks" id="kid-chunks" role="group" aria-label="Alege bucata"></div>
+    <div class="proc" id="kid-proc" aria-label="Procedura de învățare pentru cântec"></div>
+    <div class="fe-cards" id="kid-cards"></div>
+    <div class="fe-strip"><span class="hand rh">DREAPTA</span>
+      <div class="fe-chips" id="kid-chips-rh"></div></div>
+    <div class="fe-strip"><span class="hand lh">STÂNGA</span>
+      <div class="fe-chips" id="kid-chips-lh"></div></div>
+    <canvas id="kid-lane" width="1000" height="300"
+      aria-label="Note care cad spre claviatură"></canvas>
+    <div class="fe-keys" id="kid-keys" role="group" aria-label="Claviatură cântece"></div>
+    <div class="controls">
+      <button class="amber" id="kid-play">▶ Cântă bucata</button>
+      <button class="ghostb" id="kid-pause" disabled>❚❚ Pauză</button>
+      <button class="ghostb" id="kid-whole">▶ Tot cântecul</button>
+      <label><input type="checkbox" id="kid-loop" checked> Buclă</label>
+      <label><input type="checkbox" id="kid-countin" checked> Numărătoare</label>
+      <label>Mâini
+        <select id="kid-hands">
+          <option value="both">Ambele</option>
+          <option value="rh">Doar dreapta</option>
+          <option value="lh">Doar stânga</option>
+        </select></label>
+      <label>Tempo <input type="range" id="kid-tempo" min="40" max="140" value="60">
+        <span id="kid-tempo-val">60 bătăi/min</span></label>
+    </div>
+    <div class="controls">
+      <span class="fe-beats" id="kid-beats"></span>
+      <span class="now" id="kid-status">Alege un cântec și apasă „Cântă bucata”.</span>
+      <span class="score" style="color:#c9c9c2" id="kid-reps">Repetări: 0</span>
+    </div>
+    <p class="sub">Cum înveți: 1) ascultă bucata cu buclă, cântând versurile în minte;
+    2) cântă doar dreapta peste ea; 3) adaugă stânga, câte o rădăcină pe măsură;
+    4) leagă bucățile în „Tot cântecul”. Colindele și cântecele de Anul Nou urmează
+    aceeași rețetă: bucăți mici, repetate, tempo lent întâi.</p>
   </div>
 </section>
 
@@ -479,7 +588,7 @@ $$('.day-done').forEach(c=>c.addEventListener('change',()=>setDone(+c.dataset.da
 /* ---------- audio engine ---------- */
 let AC=null;
 function ac(){if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
-  if(AC.state==='suspended'&&!window.__fePaused) AC.resume(); return AC;}
+  if(AC.state==='suspended'&&!window.__fePaused&&!window.__kidPaused) AC.resume(); return AC;}
 const SEMI={C:0,'C#':1,D:2,'D#':3,E:4,F:5,'F#':6,G:7,'G#':8,A:9,'A#':10,B:11};
 function freq(name){const m=name.match(/^([A-G]#?)(\d)$/);
   const midi=12*(+m[2]+1)+SEMI[m[1]]; return 440*Math.pow(2,(midi-69)/12);}
@@ -722,6 +831,7 @@ function feKeyX(note){const m=feMidi(note);
 /* state */
 let feSel=0,feWhole=false,feData=feBuildEvents(FE_CHUNKS[0].bars);
 let fePlaying=false,fePaused=false,feStart=0,feNext=0,feReps=0,feTimer=null,feRaf=null;
+let feVolScale=1,feGen=0;
 const feStepDur=()=>60/+$('#fe-tempo').value;
 /* animated illustration diagrams for the four cards */
 function feMiniKeys(hl){
@@ -797,6 +907,7 @@ function feSelect(i,whole){
     ?'Toată tema: ridicătura + 8 măsuri. Cele patru cărți se aprind pe rând.'
     :FE_CHUNKS[i].name+' — '+FE_CHUNKS[i].desc;
   feRenderChunks();feRenderChips();feDraw(-99);fePaint(-99);
+  if(window.__feProcRefresh)window.__feProcRefresh();
 }
 function feClickAt(t,hi){const ctx=ac(),o=ctx.createOscillator(),g=ctx.createGain();
   o.frequency.value=hi?1560:1040;g.gain.setValueAtTime(.22,t);
@@ -810,30 +921,35 @@ function feSchedule(){
     if(t>ahead)break;
     if(hands==='both'||hands===e.hand)
       playNote(e.note,Math.max(0,t-ctx.currentTime),
-        Math.max(.55,e.dur*sd*2.2),e.hand==='rh'?.5:.42);
+        Math.max(.55,e.dur*sd*2.2),(e.hand==='rh'?.5:.42)*feVolScale);
     feNext++;}
 }
 function fePos(){return fePlaying?(ac().currentTime-feStart)/feStepDur():-99;}
 function feLoopCheck(){
   if(!fePlaying||fePaused)return;
-  const pos=fePos();
+  const gen=feGen,pos=fePos();
   if(pos>=feData.total){
     if($('#fe-loop').checked&&!feWhole){
       feReps++;$('#fe-reps').textContent='Repetări: '+feReps;
       feStart+=feData.total*feStepDur();feNext=0;
       $('#fe-status').textContent='Din nou. Repetarea '+(feReps+1)+
         ' — urmărește cipurile, apoi cântă peste.';
+      if(window.__feRepDone)window.__feRepDone();
+      if(gen!==feGen)return;
     }else{
       feReps++;$('#fe-reps').textContent='Repetări: '+feReps;
       feStop();
       $('#fe-status').textContent=feWhole
         ?'Tema întreagă, gata. Mai dă-i o tură sau crește tempo-ul puțin.'
         :'Bucata e gata. Activează bucla pentru repetări sau treci la următoarea.';
-      fePaint(-99);feDraw(-99);return;}}
+      fePaint(-99);feDraw(-99);
+      if(window.__feRepDone)window.__feRepDone();
+      return;}}
   fePaint(pos);feDraw(pos);
   feRaf=requestAnimationFrame(feLoopCheck);
 }
 function feStartPlay(){
+  feGen++;
   const ctx=ac();window.__fePaused=false;fePaused=false;
   const sd=feStepDur(),countin=$('#fe-countin').checked;
   feStart=ctx.currentTime+.12+(countin?6*sd:0);feNext=0;fePlaying=true;
@@ -845,6 +961,7 @@ function feStartPlay(){
   cancelAnimationFrame(feRaf);feRaf=requestAnimationFrame(feLoopCheck);
 }
 function feStop(){
+  feGen++;
   fePlaying=false;fePaused=false;window.__fePaused=false;
   clearInterval(feTimer);cancelAnimationFrame(feRaf);
   const p=$('#fe-play');if(p){p.disabled=false;}
@@ -911,8 +1028,8 @@ function feDraw(pos){
   /* hit line */
   g.fillStyle='#f5f0e6';g.fillRect(0,H-3,W,3);
 }
-$('#fe-play').addEventListener('click',feStartPlay);
-$('#fe-whole').addEventListener('click',()=>{feSelect(feSel,true);feStartPlay();});
+$('#fe-play').addEventListener('click',()=>{feVolScale=1;if(window.__feProcOff)window.__feProcOff();feStartPlay();});
+$('#fe-whole').addEventListener('click',()=>{feVolScale=1;if(window.__feProcOff)window.__feProcOff();feSelect(feSel,true);feStartPlay();});
 $('#fe-pause').addEventListener('click',()=>{
   if(!fePlaying)return;const ctx=ac();
   if(!fePaused){fePaused=true;window.__fePaused=true;ctx.suspend();
@@ -929,6 +1046,681 @@ window.FE={BARS:FE_BARS,CHUNKS:FE_CHUNKS,buildEvents:feBuildEvents,
   get data(){return feData;},get playing(){return fePlaying;},
   get reps(){return feReps;},select:feSelect};
 feSelect(0,false);
+
+/* ---------- children's songs / carols / new year trainer ---------- */
+/* Same Synthesia method as Für Elise: falling notes, RH cyan / LH amber,
+   pattern strips, chunks looped slow, then whole song. One step = 1 beat.
+   Melodies traditional/public domain, simplified arrangements. */
+const KID_GROUPS=[
+ {id:'copii',name:'Cântece de copii'},
+ {id:'colinde',name:'Colinde românești'},
+ {id:'anunou',name:'Anul Nou'}];
+const KID_SONGS=[
+{id:'twinkle',group:'copii',icon:'star',title:'Twinkle, Twinkle, Little Star',
+ sub:'Stea mică, sclipitoare — aceeași melodie ca „Cântecul alfabetului”',level:'Nivel 1 · 6 note',
+ desc:'Melodia cu care începe aproape toată lumea: urcă, se odihnește, coboară acasă.',
+ tip:'Două note la fel, apoi saltul C→G. Spune notele cu voce tare înainte să apeși play.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Steaua',desc:'C C G G A A G — urcarea și odihna pe G.',
+   rh:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',
+   lh:'C3:2 G3:2 C3:2 G3:2 F3:2 C3:2 G2:2 C3:2'},
+  {name:'Fraza 2 · Mijlocul',desc:'G G F F E E D, de două ori — trepte care coboară.',
+   rh:'G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2',
+   lh:'C3:2 G3:2 C3:2 G3:2 C3:2 G3:2 C3:2 G3:2'},
+  {name:'Fraza 3 · Acasă',desc:'Fraza 1 revine și se așază pe C.',
+   rh:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',
+   lh:'C3:2 G3:2 C3:2 G3:2 F3:2 C3:2 G2:2 C3:2'}]},
+{id:'mary',group:'copii',icon:'lamb',title:'Mary Had a Little Lamb',
+ sub:'Mielul Mariei — doar 4 note, poziție fixă',level:'Nivel 1 · 4 note',
+ desc:'E D C D, apoi trei E la rând. Mâna dreaptă nu se mișcă deloc.',
+ tip:'Numără cele trei note repetate cu voce tare: „E, E, E”. Repetarea egală e exercițiul.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Mielul',desc:'E D C D E E E — coboară și revine.',
+   rh:'E4 D4 C4 D4 E4 E4 E4:2 D4 D4 D4:2 E4 G4 G4:2',
+   lh:'C3:4 C3:4 G2:4 C3:4'},
+  {name:'Fraza 2 · Acasă',desc:'Aceeași pornire, final pe C lung.',
+   rh:'E4 D4 C4 D4 E4 E4 E4 E4 D4 D4 E4 D4 C4:4',
+   lh:'C3:4 C3:4 G2:4 C3:4'}]},
+{id:'frere',group:'copii',icon:'bell',title:'Frère Jacques',
+ sub:'Clopotele dimineții — canon francez',level:'Nivel 1 · 6 note',
+ desc:'C D E C, de două ori, apoi clopotele: ding, ding, dong.',
+ tip:'Frazele se repetă exact. Dacă știi prima, știi jumătate din cântec.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Frère Jacques',desc:'C D E C, repetat identic.',
+   rh:'C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4:2 E4 F4 G4:2',
+   lh:'C3:4 C3:4 C3:4 C3:4'},
+  {name:'Fraza 2 · Clopotele',desc:'G A G F E C, apoi ding-ding-dong jos.',
+   rh:'G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 C4 G3 C4:2 C4 G3 C4:2',
+   lh:'C3:4 C3:4 C3:4 C3:4'}]},
+{id:'ode',group:'copii',icon:'sun',title:'Oda bucuriei',
+ sub:'Beethoven, Simfonia a 9-a — tema',level:'Nivel 2 · 5 note',
+ desc:'Treaptă cu treaptă, fără salturi mari. Finalul diferă a doua oară: ascultă-l.',
+ tip:'La final, prima dată rămâi pe D, a doua oară cobori pe C. Prezice care urmează.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Tema',desc:'E E F G G F E D — arc sus și înapoi.',
+   rh:'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2',
+   lh:'C3:4 G2:4 C3:4 G2:4'},
+  {name:'Fraza 2 · Răspunsul',desc:'Aceeași temă, încheiere pe C, acasă.',
+   rh:'E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2',
+   lh:'C3:4 G2:4 C3:4 C3:4'}]},
+{id:'buns',group:'copii',icon:'bun',title:'Hot Cross Buns',
+ sub:'Trei note, primul cântec al multor copii',level:'Nivel 1 · 3 note',
+ desc:'E D C, de două ori, apoi note repetate ca niște pași mărunți.',
+ tip:'Cel mai scurt cântec de aici. Perfect pentru prima buclă curată de 3 ori la rând.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · E D C',desc:'Trei note care coboară, repetate.',
+   rh:'E4 D4 C4:2 E4 D4 C4:2',
+   lh:'C3:4 C3:4'},
+  {name:'Fraza 2 · Pașii',desc:'Patru C, patru D, apoi E D C acasă.',
+   rh:'C4 C4 C4 C4 D4 D4 D4 D4 E4 D4 C4:2',
+   lh:'C3:4 G2:4 C3:4'}]},
+{id:'row',group:'copii',icon:'boat',title:'Lightly Row',
+ sub:'Barca ușoară — cinci degete, o poziție',level:'Nivel 2 · 5 note',
+ desc:'Pornește sus pe G și coboară treptat. Mâna rămâne în poziția C tot cântecul.',
+ tip:'Degetul 5 pe G, degetul mare pe C. Nu muta mâna; lasă degetele să meargă.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Barca',desc:'G E E, F D D, apoi urcarea C D E F G G G.',
+   rh:'G4 E4 E4:2 F4 D4 D4:2 C4 D4 E4 F4 G4 G4 G4:2',
+   lh:'C3:4 G2:4 C3:4 C3:4'},
+  {name:'Fraza 2 · Valul',desc:'Aceeași pornire, coborâre lungă pe C.',
+   rh:'G4 E4 E4:2 F4 D4 D4:2 C4 E4 G4 G4 C4:4',
+   lh:'C3:4 G2:4 C3:4 C3:4'}]},
+{id:'podul',group:'copii',icon:'bridge',title:'Podul de piatră',
+ sub:'Cântec tradițional românesc de joc',level:'Nivel 2 · 7 note',
+ desc:'Sol–mi–sol–sol–la–sol–fa–mi: podul cade și îl facem altul, mai frumos.',
+ tip:'Cântă versurile în minte pe note: „Po-dul de pia-tră s-a dă-râ-mat”.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Podul cade',desc:'G E G G A G F E, apoi urcarea spre C de sus.',
+   rh:'G4 E4 G4 G4 A4 G4 F4 E4 G4 E4 G4 G4 A4 G4 A4 B4 C5:2',
+   lh:'C3:4 C3:4 C3:4 G2:4 C3:2'},
+  {name:'Fraza 2 · Altul mai frumos',desc:'Vom face altul pe râu în jos, mai trainic și mai frumos.',
+   rh:'G4 G4 A4 G4 F4 E4 F4 G4 G4 G4 A4 G4 F4 E4 D4 E4:2',
+   lh:'C3:4 C3:4 C3:4 C3:4'}]},
+{id:'veste',group:'colinde',icon:'star',title:'O, ce veste minunată',
+ sub:'Colind tradițional, aranjament simplificat în Fa',level:'Nivel 2 · Fa major',
+ desc:'Do do do do, fa fa sol la: vestea urcă treptat, ca o lumină care crește.',
+ tip:'Patru note la fel la început. Ține pulsul egal, nu grăbi urcarea.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Vestea',desc:'O, ce veste minunată, în Betleem ni se-arată.',
+   rh:'C4 C4 C4 C4 F4 F4 G4 A4 A#4 A4 G4 F4 E4 F4:2',
+   lh:'F3:4 F3:4 F3:4 F3:4'},
+  {name:'Fraza 2 · Prorocii',desc:'Astăzi s-a născut Cel fără de-nceput, cum au zis prorocii.',
+   rh:'A4 A4 A#4 A4 G4 F4 E4 D4 E4 F4 C4 D4 E4 F4:2',
+   lh:'F3:4 C3:4 F3:4 F3:4'}]},
+{id:'steaua',group:'colinde',icon:'star',title:'Steaua sus răsare',
+ sub:'Colind tradițional, după partitura lui Ioan D. Chirescu, transpus în Do',level:'Nivel 3 · melisme simplificate',
+ desc:'Steaua urcă, se leagănă și coboară lin, ca o taină mare.',
+ tip:'Notele lungi de la capătul frazei sunt respirația. Lasă-le să sune tot timpul.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Steaua',desc:'Steaua sus răsare, ca o taină mare.',
+   rh:'E4:1.5 D4:.5 E4 G4 A4:2 G4 F4 E4 D4:2 E4:1.5 D4:.5 E4 G4 A4 B4 C5 B4:2',
+   lh:'C3:4 C3:4 C3:4 G2:4'},
+  {name:'Fraza 2 · Luminează',desc:'Steaua strălucește și lumii vestește.',
+   rh:'B4 A4 B4 C5 B4:2 A4:2 A4 B4 A4 G4 F4 E4:2',
+   lh:'C3:4 G2:4 C3:4 C3:2'}]},
+{id:'domn',group:'colinde',icon:'bell',title:'Domn, Domn să-nălțăm',
+ sub:'Am plecat să colindăm — colind tradițional',level:'Nivel 2 · refren repetat',
+ desc:'Versul urcă, refrenul „Domn, Domn” coboară acasă. Se repetă la fiecare strofă.',
+ tip:'Învață refrenul întâi: e aceeași bucată după fiecare vers.',
+ beats:2,chunks:[
+  {name:'Fraza 1 · Am plecat',desc:'Am plecat să colindăm, Domn, Domn să-nălțăm.',
+   rh:'E4 D4 E4 G4 E4 D4 E4:2 E4 D4 C4:2',
+   lh:'C3:2 G2:2 C3:2 C3:2 C3:2'},
+  {name:'Fraza 2 · Boierii',desc:'Când boierii nu-s acasă, Domn, Domn să-nălțăm.',
+   rh:'E4 D4 E4 G4 E4 D4 E4:2 E4 D4 C4:2',
+   lh:'C3:2 G2:2 C3:2 C3:2 C3:2'}]},
+{id:'mos',group:'colinde',icon:'tree',title:'Moș Crăciun cu plete dalbe',
+ sub:'Cântec de Crăciun pentru copii, aranjament simplificat',level:'Nivel 2 · refren',
+ desc:'Moșul sosește prin nămeți cu daruri multe, refrenul îl cheamă pe nume.',
+ tip:'Refrenul „Moș Crăciun, Moș Crăciun” e scurt: G E C, de două ori.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Moșul sosește',desc:'Moș Crăciun cu plete dalbe a sosit de prin nămeți.',
+   rh:'C4 E4 G4 A4 G4 E4 D4 C4 D4 E4 F4 E4 D4:2 C4:2',
+   lh:'C3:4 C3:4 G2:4 C3:4'},
+  {name:'Refren · Moș Crăciun',desc:'Moș Crăciun, Moș Crăciun — cheamă-l de două ori.',
+   rh:'G4 E4 C4:2 G4 E4 C4:2',
+   lh:'C3:4 C3:4'}]},
+{id:'saniuta',group:'colinde',icon:'sled',title:'Săniuța fuge',
+ sub:'Cântec de iarnă pentru copii, aranjament simplificat',level:'Nivel 2 · ritm vioi',
+ desc:'Săniuța fuge, nimeni n-o ajunge: fraze scurte, ca niște hopuri prin zăpadă.',
+ tip:'Tempo mai vioi aici, dar numai după ce iese curat lent.',
+ beats:2,chunks:[
+  {name:'Fraza 1 · Fuge',desc:'Săniuța fuge, nimeni n-o ajunge.',
+   rh:'E4 G4 G4 E4 D4 E4 D4 C4 E4 G4 G4 E4 D4 E4 D4 C4',
+   lh:'C3:2 C3:2 G2:2 C3:2 C3:2 C3:2 G2:2 C3:2'},
+  {name:'Refren · Prin zăpadă',desc:'Toată ziua prin zăpadă vine lumea să o vadă.',
+   rh:'G4 G4 A4 G4 E4 D4 E4:2 G4 G4 A4 G4 E4 D4 C4:2',
+   lh:'C3:2 C3:2 G2:2 C3:2 C3:2 C3:2 G2:2 C3:2'}]},
+{id:'auld',group:'anunou',icon:'clock',title:'Auld Lang Syne',
+ sub:'Cântecul de Anul Nou, melodie scoțiană tradițională',level:'Nivel 2 · 5 note',
+ desc:'Cinci note pentatonice, fără clape negre. Se cântă la miezul nopții, braț la braț.',
+ tip:'Pornește pe G de sub Do-ul mijlociu. Frazele 2 și 4 sunt identice.',
+ beats:4,chunks:[
+  {name:'Fraza 1 · Prietenia',desc:'Should auld acquaintance be forgot…',
+   rh:'G3 C4 C4 C4 E4 D4 C4 D4 E4 C4 C4 E4 G4 A4:2',
+   lh:'C3:4 G2:4 C3:4 F3:2'},
+  {name:'Fraza 2 · Amintirea',desc:'…and never brought to mind? Final acasă, pe C.',
+   rh:'A4 G4 E4 E4 C4 D4 C4 D4 E4 C4 A3 A3 G3 C4:2',
+   lh:'C3:4 G2:4 F3:4 C3:2'},
+  {name:'Refren · Cupa prieteniei',desc:'For auld lang syne, my dear…',
+   rh:'A4 G4 E4 E4 C4 D4 C4 D4 A4 G4 E4 E4 G4 A4:2',
+   lh:'C3:4 G2:4 C3:4 F3:2'}]},
+{id:'lamulti',group:'anunou',icon:'cake',title:'La mulți ani',
+ sub:'Urarea de Anul Nou și aniversări, pe melodia cunoscută',level:'Nivel 2 · salt la octavă',
+ desc:'Sol sol la sol do si: urarea urcă spre nota înaltă și se așază acasă.',
+ tip:'Saltul spre C de sus e momentul mare. Pregătește degetul din timp.',
+ beats:3,chunks:[
+  {name:'Fraza 1 · Urarea',desc:'La mulți ani, la mulți ani… (în Fa, ca să încapă pe claviatură)',
+   rh:'C4:.5 C4:.5 D4 C4 F4 E4:2 C4:.5 C4:.5 D4 C4 G4 F4:2',
+   lh:'F3:3 C3:3 F3:3 F3:3'},
+  {name:'Fraza 2 · Sănătate',desc:'La mulți ani cu sănătate, să vă dea Domnul tot ce doriți.',
+   rh:'C4:.5 C4:.5 C5 A4 F4 E4 D4 A#4:.5 A#4:.5 A4 F4 G4 F4:2',
+   lh:'F3:3 F3:3 F3:3 C3:3 F3:3'}]}];
+function kidParse(str,hand){
+  const ev=[];let t=0;
+  str.trim().split(/\s+/).forEach(tok=>{
+    const [note,d]=tok.split(':');const dur=d?parseFloat(d):1;
+    if(note!=='R')ev.push({start:t,note,dur,hand});
+    t+=dur;});
+  return {events:ev,total:t};}
+function kidBuild(song,chunkIdxs,whole){
+  const ev=[],spans=[];let off=0;
+  chunkIdxs.forEach((ci,k)=>{
+    const ch=song.chunks[ci];
+    const rh=kidParse(ch.rh,'rh'),lh=kidParse(ch.lh,'lh');
+    const len=Math.max(rh.total,lh.total);
+    spans.push({chunk:ci,label:ch.name,start:off,len});
+    rh.events.concat(lh.events).forEach(e=>ev.push(
+      {start:off+e.start,note:e.note,dur:e.dur,hand:e.hand,chunk:ci}));
+    off+=len+(whole&&k<chunkIdxs.length-1?2:0);});
+  ev.sort((a,b)=>a.start-b.start||(a.hand<b.hand?-1:1));
+  return {events:ev,total:off,spans};}
+const kidWhites=feWhites;
+function kidKeyX(note){return feKeyX(note);}
+function kidIcon(kind){
+  const c={star:'#fbbf24',lamb:'#f5f0e6',bell:'#f59e0b',sun:'#fbbf24',bun:'#d97706',
+    boat:'#22d3ee',bridge:'#94a3b8',tree:'#22c55e',sled:'#38bdf8',clock:'#e2e8f0',cake:'#f472b6'}[kind]||'#fbbf24';
+  const paths={
+   star:'M50 8 L61 38 L93 38 L67 57 L77 89 L50 70 L23 89 L33 57 L7 38 L39 38 Z',
+   lamb:'M25 62 a16 14 0 1 1 12-24 a18 15 0 1 1 26 4 a15 13 0 1 1 12 20 z M38 78 v10 M62 78 v10',
+   bell:'M50 12 a26 26 0 0 1 26 26 c0 18 6 24 10 28 H14 c4-4 10-10 10-28 a26 26 0 0 1 26-26 z M42 78 a8 8 0 0 0 16 0',
+   sun:'M50 30 a20 20 0 1 0 .01 0 M50 6 v12 M50 82 v12 M6 50 h12 M82 50 h12 M19 19 l8 8 M73 73 l8 8 M81 19 l-8 8 M27 73 l-8 8',
+   bun:'M18 58 a32 24 0 0 1 64 0 z M50 40 v28 M36 48 h28',
+   boat:'M14 66 h72 l-10 16 H26 z M50 66 V22 M50 22 l24 30 H50 M50 30 L32 52 h18',
+   bridge:'M6 72 h88 M14 72 a36 30 0 0 1 72 0 M26 72 v-14 M50 72 V44 M74 72 v-14',
+   tree:'M50 8 L72 42 H60 L80 68 H20 L40 42 H28 Z M46 68 h8 v16 h-8 z',
+   sled:'M14 72 h64 a10 10 0 0 0 8-14 M26 72 v-12 h34 M34 60 v-16 h22 M20 84 h66',
+   clock:'M50 14 a36 36 0 1 0 .01 0 M50 30 v22 l16 10',
+   cake:'M16 84 V52 h68 v32 z M16 66 h68 M34 52 V38 M50 52 V34 M66 52 V38 M34 30 a4 4 0 1 0 .01 0 M50 26 a4 4 0 1 0 .01 0 M66 30 a4 4 0 1 0 .01 0'};
+  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+
+    '<path d="'+(paths[kind]||paths.star)+'" fill="'+c+'" stroke="'+c+
+    '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>';}
+/* state */
+let kidSong=0,kidSel=0,kidWhole=false;
+let kidData=kidBuild(KID_SONGS[0],[0],false);
+let kidPlaying=false,kidPaused=false,kidStart=0,kidNext=0,kidReps=0,kidTimer=null,kidRaf=null;
+let kidVolScale=1,kidGen=0;
+const kidStepDur=()=>60/+$('#kid-tempo').value;
+(function buildKidKeys(){
+  const box=$('#kid-keys');if(!box)return;
+  kidWhites.forEach(m=>{const name=feName(m);
+    const b=document.createElement('button');b.className='fe-wkey';b.dataset.note=name;
+    b.setAttribute('aria-label','Nota '+name);
+    b.innerHTML='<span>'+name.replace('#','♯')+'</span><small>'+name[0]+'</small>';
+    b.addEventListener('pointerdown',e=>{e.preventDefault();playNote(name,0,1.6,.5);
+      b.classList.add('hit-rh');setTimeout(()=>b.classList.remove('hit-rh'),300);});
+    box.appendChild(b);
+    if(m+1<=76&&!FE_WHITE_PC.includes((m+1)%12)){const bn=feName(m+1);
+      const bb=document.createElement('button');bb.className='fe-bkey';bb.dataset.note=bn;
+      bb.setAttribute('aria-label','Nota '+bn);
+      bb.style.left=(kidKeyX(bn)*100)+'%';
+      bb.style.width=(100/kidWhites.length*.62)+'%';
+      bb.innerHTML='<span>'+bn.replace('#','♯')+'</span>';
+      bb.addEventListener('pointerdown',e=>{e.preventDefault();playNote(bn,0,1.6,.5);
+        bb.classList.add('hit-rh');setTimeout(()=>bb.classList.remove('hit-rh'),300);});
+      box.appendChild(bb);}});
+})();
+function kidRenderSongs(){
+  KID_GROUPS.forEach(g=>{
+    const box=$('#kid-songs-'+g.id);if(!box)return;box.innerHTML='';
+    KID_SONGS.forEach((s,i)=>{if(s.group!==g.id)return;
+      const b=document.createElement('button');
+      b.className='kid-card'+(i===kidSong?' sel':'');b.dataset.song=i;
+      b.setAttribute('aria-pressed',String(i===kidSong));
+      const notes=s.chunks.reduce((n,c)=>n+kidParse(c.rh,'rh').events.length,0);
+      b.innerHTML=kidIcon(s.icon)+'<span class="lvl">'+s.level+'</span><b>'+s.title+
+        '</b><span>'+s.sub+'</span><span>'+s.chunks.length+' bucăți · '+notes+' note</span>';
+      b.addEventListener('click',()=>kidSelectSong(i));box.appendChild(b);});});
+}
+function kidRenderChunks(){
+  const song=KID_SONGS[kidSong],box=$('#kid-chunks');box.innerHTML='';
+  song.chunks.forEach((c,i)=>{const b=document.createElement('button');
+    b.textContent=c.name;b.className=(!kidWhole&&i===kidSel)?'sel':'';
+    b.setAttribute('aria-pressed',String(!kidWhole&&i===kidSel));
+    b.addEventListener('click',()=>kidSelect(i,false));box.appendChild(b);});
+  const cards=$('#kid-cards');cards.innerHTML='';
+  song.chunks.forEach((c,i)=>{const d=document.createElement('div');
+    d.className='fe-card'+((kidWhole||i===kidSel)?' on':'');d.dataset.chunk=i;
+    d.innerHTML='<b>'+(i+1)+'. '+c.name.split('·')[1].trim()+'</b><span>'+c.desc+'</span>';
+    cards.appendChild(d);});
+  const ill=$('#kid-illus');
+  ill.innerHTML=kidIcon(song.icon)+'<div><h4>'+song.title+'</h4><p>'+song.desc+
+    '</p><p class="tip"><b>Metoda:</b> '+song.tip+'</p></div>';
+  const beats=$('#kid-beats');beats.innerHTML='';
+  for(let i=0;i<song.beats;i++)beats.appendChild(document.createElement('i'));
+}
+function kidRenderChips(){
+  ['rh','lh'].forEach(hand=>{
+    const box=$('#kid-chips-'+hand);box.innerHTML='';
+    kidData.events.filter(e=>e.hand===hand).forEach(e=>{
+      const s=document.createElement('span');
+      s.className='fe-chip '+hand;s.dataset.start=e.start;s.dataset.note=e.note;
+      s.textContent=e.note.replace('#','♯');box.appendChild(s);});
+    if(!box.children.length)box.innerHTML='<span class="fe-chip">— pauză —</span>';});
+}
+function kidSelectSong(i){kidSong=i;kidRenderSongs();kidSelect(0,false);}
+function kidSelect(i,whole){
+  kidStop();kidSel=i;kidWhole=whole;kidReps=0;
+  const song=KID_SONGS[kidSong];
+  kidData=kidBuild(song,whole?song.chunks.map((_,k)=>k):[i],whole);
+  $('#kid-reps').textContent='Repetări: 0';
+  $('#kid-play').textContent=whole?'▶ Cântă tot cântecul':'▶ Cântă bucata';
+  $('#kid-status').textContent=whole
+    ?song.title+', tot cântecul: '+song.chunks.length+' bucăți legate, cu pauză scurtă între ele.'
+    :song.chunks[i].name+' — '+song.chunks[i].desc;
+  kidRenderChunks();kidRenderChips();kidDraw(-99);kidPaint(-99);
+  if(window.__kidProcRefresh)window.__kidProcRefresh();
+}
+function kidSchedule(){
+  if(!kidPlaying||kidPaused)return;
+  const ctx=ac(),ahead=ctx.currentTime+.18,sd=kidStepDur(),hands=$('#kid-hands').value;
+  while(kidNext<kidData.events.length){
+    const e=kidData.events[kidNext],t=kidStart+e.start*sd;
+    if(t>ahead)break;
+    if(hands==='both'||hands===e.hand)
+      playNote(e.note,Math.max(0,t-ctx.currentTime),
+        Math.max(.6,e.dur*sd*2.2),(e.hand==='rh'?.5:.42)*kidVolScale);
+    kidNext++;}
+}
+function kidPos(){return kidPlaying?(ac().currentTime-kidStart)/kidStepDur():-99;}
+function kidLoopCheck(){
+  if(!kidPlaying||kidPaused)return;
+  const gen=kidGen,pos=kidPos();
+  if(pos>=kidData.total){
+    if($('#kid-loop').checked&&!kidWhole){
+      kidReps++;$('#kid-reps').textContent='Repetări: '+kidReps;
+      kidStart+=kidData.total*kidStepDur();kidNext=0;
+      $('#kid-status').textContent='Din nou. Repetarea '+(kidReps+1)+
+        ' — urmărește cipurile, apoi cântă peste.';
+      if(window.__kidRepDone)window.__kidRepDone();
+      if(gen!==kidGen)return;
+    }else{
+      kidReps++;$('#kid-reps').textContent='Repetări: '+kidReps;
+      kidStop();
+      $('#kid-status').textContent=kidWhole
+        ?'Tot cântecul, gata. Mai dă-i o tură sau crește tempo-ul puțin.'
+        :'Bucata e gata. Activează bucla pentru repetări sau treci la următoarea.';
+      kidPaint(-99);kidDraw(-99);
+      if(window.__kidRepDone)window.__kidRepDone();
+      return;}}
+  kidPaint(pos);kidDraw(pos);
+  kidRaf=requestAnimationFrame(kidLoopCheck);
+}
+function kidStartPlay(){
+  kidGen++;
+  const ctx=ac();window.__kidPaused=false;kidPaused=false;
+  const sd=kidStepDur(),countin=$('#kid-countin').checked,song=KID_SONGS[kidSong];
+  kidStart=ctx.currentTime+.12+(countin?song.beats*sd:0);kidNext=0;kidPlaying=true;
+  if(countin)for(let i=0;i<song.beats;i++)
+    feClickAt(kidStart-(song.beats-i)*sd,i===0);
+  $('#kid-play').disabled=true;
+  $('#kid-pause').disabled=false;$('#kid-pause').textContent='❚❚ Pauză';
+  $('#kid-status').textContent=countin?'Numără '+song.beats+' timpi… intră pe prima notă.':'Intră pe prima notă.';
+  clearInterval(kidTimer);kidTimer=setInterval(kidSchedule,25);kidSchedule();
+  cancelAnimationFrame(kidRaf);kidRaf=requestAnimationFrame(kidLoopCheck);
+}
+function kidStop(){
+  kidGen++;
+  kidPlaying=false;kidPaused=false;window.__kidPaused=false;
+  clearInterval(kidTimer);cancelAnimationFrame(kidRaf);
+  const p=$('#kid-play');if(p)p.disabled=false;
+  const w=$('#kid-whole');if(w)w.disabled=false;
+  const pa=$('#kid-pause');if(pa){pa.disabled=true;pa.textContent='❚❚ Pauză';}
+}
+function kidPaint(pos){
+  const active=kidData.events.filter(e=>pos>=e.start&&pos<e.start+e.dur);
+  $$('#kid-keys button').forEach(b=>{
+    b.classList.toggle('hit-rh',active.some(e=>e.note===b.dataset.note&&e.hand==='rh'));
+    b.classList.toggle('hit-lh',active.some(e=>e.note===b.dataset.note&&e.hand==='lh'));});
+  $$('#kid-chips-rh .fe-chip, #kid-chips-lh .fe-chip').forEach(c=>{
+    const s=+c.dataset.start;
+    c.classList.toggle('now',active.some(e=>e.start===s&&e.note===c.dataset.note));
+    c.classList.toggle('done',pos>s+1);});
+  const song=KID_SONGS[kidSong];
+  const span=kidData.spans.find(s=>pos>=s.start&&pos<s.start+s.len);
+  const beat=span?Math.floor(pos-span.start)%song.beats:-1;
+  $$('#kid-beats i').forEach((d,i)=>d.classList.toggle('on',i===beat));
+  if(kidWhole&&span)
+    $$('#kid-cards .fe-card').forEach((c,i)=>c.classList.toggle('on',i===span.chunk));
+  if(kidPlaying&&span&&pos>=0){
+    const st=$('#kid-status');
+    const txt=span.label+' · bătaia '+(beat+1)+' din '+song.beats+
+      (active.length?' · '+active.map(e=>e.note.replace('#','♯')).join(' + '):'');
+    if(st.textContent!==txt)st.textContent=txt;}
+}
+function kidDraw(pos){
+  const cv=$('#kid-lane');if(!cv||!cv.getContext)return;
+  const dpr=window.devicePixelRatio||1;
+  const W=cv.clientWidth||1000,H=cv.clientHeight||300;
+  if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr;}
+  const g=cv.getContext('2d');if(!g)return;
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle='#101014';g.fillRect(0,0,W,H);
+  const look=8,ww=W/kidWhites.length,song=KID_SONGS[kidSong];
+  g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;
+  for(let i=0;i<=kidWhites.length;i++){g.beginPath();
+    g.moveTo(i*ww,0);g.lineTo(i*ww,H);g.stroke();}
+  const p=pos<-50?0:pos;
+  for(let k=Math.floor(p);k<p+look+1;k++){
+    const y=H-(k-p)/look*H;if(y<0||y>H)continue;
+    const inBar=((k%song.beats)+song.beats)%song.beats;
+    g.strokeStyle=inBar===0?'rgba(245,158,11,.55)':'rgba(255,255,255,.16)';
+    g.lineWidth=inBar===0?2:1;
+    g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+  kidData.events.forEach(e=>{
+    const dt=e.start-p;if(dt>look||dt+e.dur<0)return;
+    const x=kidKeyX(e.note)*W,black=e.note.includes('#');
+    const w=black?ww*.55:ww*.84,h=Math.max(16,e.dur/look*H);
+    const yBot=H-dt/look*H,y=yBot-h;
+    g.fillStyle=e.hand==='rh'?'#22d3ee':'#f59e0b';
+    if(dt<=0&&dt+e.dur>0)g.fillStyle='#fbbf24';
+    g.beginPath();
+    if(g.roundRect)g.roundRect(x-w/2,y,w,h,5);else g.rect(x-w/2,y,w,h);
+    g.fill();
+    g.fillStyle=e.hand==='rh'?'#083344':'#451a03';
+    g.font='700 11px "IBM Plex Mono",monospace';g.textAlign='center';
+    g.fillText(e.note.replace('#','♯'),x,Math.min(H-4,yBot-4));});
+  g.fillStyle='#f5f0e6';g.fillRect(0,H-3,W,3);
+}
+$('#kid-play').addEventListener('click',()=>{kidVolScale=1;if(window.__kidProcOff)window.__kidProcOff();kidStartPlay();});
+$('#kid-whole').addEventListener('click',()=>{kidVolScale=1;if(window.__kidProcOff)window.__kidProcOff();kidSelect(kidSel,true);kidStartPlay();});
+$('#kid-pause').addEventListener('click',()=>{
+  if(!kidPlaying)return;const ctx=ac();
+  if(!kidPaused){kidPaused=true;window.__kidPaused=true;ctx.suspend();
+    $('#kid-pause').textContent='▶ Continuă';
+    $('#kid-status').textContent='Pauză. Respiră, uită-te la cipul următor.';}
+  else{kidPaused=false;window.__kidPaused=false;ctx.resume();
+    $('#kid-pause').textContent='❚❚ Pauză';kidSchedule();}});
+$('#kid-tempo').addEventListener('input',e=>{
+  $('#kid-tempo-val').textContent=e.target.value+' bătăi/min';
+  if(kidPlaying&&!kidPaused){const pos=kidPos();
+    kidStart=ac().currentTime-pos*kidStepDur();}});
+addEventListener('resize',()=>kidDraw(kidPlaying?kidPos():-99));
+window.KID={SONGS:KID_SONGS,GROUPS:KID_GROUPS,build:kidBuild,parse:kidParse,
+  get data(){return kidData;},get playing(){return kidPlaying;},
+  get reps(){return kidReps;},get song(){return kidSong;},
+  selectSong:kidSelectSong,select:kidSelect};
+kidRenderSongs();kidSelect(0,false);
+
+/* ---------- guided sequence-learning procedure ---------- */
+/* Procedura pe secvențe, aceeași pentru Für Elise și cântece:
+   1 ascultă, 2 spune notele, 3 dreapta lent, 4 stânga lent,
+   5 ambele lent, 6 rampă Steam Iron (+10 / buclă curată),
+   7 leagă de bucata următoare sau tot cântecul.
+   SSS (Slow, Separate, Small) la pașii 2–5; progresul se salvează
+   în localStorage, separat pentru fiecare cântec și bucată. */
+const PROC_KEY='ps-proc-v1';
+const PROC_STEPS=[
+ {title:'Ascultă bucata',target:2,
+  desc:'Nu cânta încă. Urmărește cipurile aprinse și notele care cad: unde urcă, unde se odihnește melodia.'},
+ {title:'Spune notele cu voce tare',target:2,
+  desc:'Cipurile se aprind încet, cu sunetul aproape stins. Spune notele dreptei, apoi ale stângii, înainte să se aprindă.'},
+ {title:'Mâna dreaptă, lent',target:3,
+  desc:'Doar melodia, peste buclă. Trei treceri curate la rând; dacă te împiedici, rămâi la pasul acesta.'},
+ {title:'Mâna stângă, lent',target:3,
+  desc:'Doar basul. Simte unde cade fiecare notă a stângii față de bătaie, fără melodia de deasupra.'},
+ {title:'Ambele mâini, lent',target:3,
+  desc:'Acum împreună, tot lent. Trei bucle curate: fără opriri, fără alergat după notele care cad.'},
+ {title:'Crește tempo-ul',target:null,
+  desc:'Rampa Steam Iron: după fiecare buclă curată, tempo-ul urcă cu 10. Dacă se rupe, coboară manual 10 și mai dă o buclă.'},
+ {title:'Leagă secvența',target:1,
+  desc:''}];
+function procLoadAll(){
+  try{const d=JSON.parse(localStorage.getItem(PROC_KEY)||'{}');
+    return (d&&typeof d==='object')?d:{};}catch(e){return{};}}
+function makeProc(adapter){
+  const fresh=()=>({step:0,reps:[0,0,0,0,0,0,0],
+    done:[false,false,false,false,false,false,false],finished:false});
+  let state=load(),msg='';
+  function load(){
+    const raw=procLoadAll()[adapter.key()];
+    if(!raw||!Array.isArray(raw.reps)||raw.reps.length!==7||
+       !Array.isArray(raw.done)||raw.done.length!==7)return fresh();
+    return {step:Math.min(6,Math.max(0,raw.step|0)),
+      reps:raw.reps.map(x=>Math.max(0,x|0)),
+      done:raw.done.map(Boolean),finished:!!raw.finished};}
+  function save(){const all=procLoadAll();all[adapter.key()]=state;
+    try{localStorage.setItem(PROC_KEY,JSON.stringify(all));}catch(e){}}
+  const target=i=>i===5
+    ?Math.round((adapter.rampTarget-adapter.rampStart)/10)+1
+    :PROC_STEPS[i].target;
+  function config(i){
+    if(i===0)return{hands:'both',tempo:adapter.listen,loop:true,vol:1};
+    if(i===1)return{hands:'both',tempo:adapter.say,loop:true,vol:.15};
+    if(i===2)return{hands:'rh',tempo:adapter.slow,loop:true,vol:1};
+    if(i===3)return{hands:'lh',tempo:adapter.slow,loop:true,vol:1};
+    if(i===4)return{hands:'both',tempo:adapter.slow,loop:true,vol:1};
+    if(i===5)return{hands:'both',tempo:adapter.rampStart,loop:true,vol:1};
+    return{hands:'both',tempo:adapter.wholeTempo,loop:false,vol:1};}
+  const handsLabel=h=>h==='rh'?'doar dreapta':h==='lh'?'doar stânga':'ambele mâini';
+  function cfgLabel(i){const c=config(i);
+    return handsLabel(c.hands)+' · '+(i===5
+      ?adapter.rampStart+' → '+adapter.rampTarget+' '+adapter.unit+' (+10 / buclă)'
+      :c.tempo+' '+adapter.unit)+
+      (c.loop?' · buclă':' · fără buclă')+(c.vol<1?' · sunet aproape stins':'');}
+  function stepDesc(i){
+    if(i!==6)return PROC_STEPS[i].desc;
+    return adapter.isLast()
+      ?'Ultima bucată: cântă tot cântecul cap-coadă, la tempo așezat. Asta e piesa întreagă, legată.'
+      :'Cântă bucata aceasta legată direct de „'+adapter.nextName()+
+       '”, fără pauză între ele. Legătura e partea care se rupe de obicei.';}
+  function render(){
+    const box=$(adapter.box);if(!box)return;
+    const doneCount=state.done.filter(Boolean).length;
+    let h='<div class="proc-head"><div><h4>Procedura de învățare</h4>'+
+      '<p>'+adapter.title()+' — șapte pași pentru secvența aceasta. '+
+      'Fiecare pas setează singur mâinile, tempo-ul și bucla; tu doar cânți peste.</p></div>'+
+      '<span class="proc-progress">'+(state.finished
+        ?'Procedură terminată ✓'
+        :'Pasul '+(state.step+1)+' din 7 · '+doneCount+'/7 gata')+'</span></div>';
+    h+='<ol class="proc-steps">';
+    PROC_STEPS.forEach((st,i)=>{
+      const cls='proc-step'+(i===state.step&&!state.finished?' current':'')+
+        (state.done[i]?' done':'');
+      h+='<li><button type="button" class="'+cls+'" data-step="'+i+'" '+
+        'aria-current="'+(i===state.step&&!state.finished)+'">'+
+        '<span class="proc-num">'+(state.done[i]?'✓':(i+1))+'</span>'+
+        '<span class="proc-main"><b>'+st.title+'</b>'+
+        '<small>'+stepDesc(i)+'</small>'+
+        '<small class="proc-cfg">'+cfgLabel(i)+' · Repetări '+
+        Math.min(state.reps[i],target(i))+'/'+target(i)+'</small>'+
+        '</span></button></li>';});
+    h+='</ol><div class="controls">'+
+      '<button type="button" class="amber proc-start">'+
+      (state.finished?'↺ Reia procedura de la pasul 1'
+        :'▶ Pornește pasul '+(state.step+1))+'</button>'+
+      '<button type="button" class="ghostb proc-next"'+(state.finished?' disabled':'')+'>'+
+      (state.step===6?'Încheie procedura ✓':'Pasul următor →')+'</button>'+
+      '<button type="button" class="ghostb proc-reset">↺ Resetează procedura</button></div>'+
+      '<p class="proc-msg" aria-live="polite">'+msg+'</p>'+
+      '<p class="proc-method"><b>Metoda:</b> pașii 2–5 sunt regula SSS a lui Zach Evans '+
+      '(încet, separat, mic — Slow, Separate, Small); pasul 6 e rampa Steam Iron, '+
+      '+10 după fiecare buclă curată, nu din forțare. Progresul se salvează în browser, '+
+      'separat pentru fiecare bucată.</p>';
+    box.innerHTML=h;
+    box.querySelectorAll('.proc-step').forEach(b=>
+      b.addEventListener('click',()=>goStep(+b.dataset.step,false)));
+    box.querySelector('.proc-start').addEventListener('click',startStep);
+    box.querySelector('.proc-next').addEventListener('click',nextStep);
+    box.querySelector('.proc-reset').addEventListener('click',reset);
+  }
+  /* apply step config; mode: 'restart' reselect+play, 'continue' keep loop
+     running and only retune hands/tempo/loop/vol, 'config' set without playing */
+  function apply(i,mode){
+    const c=config(i);adapter.applying=true;
+    try{
+      if(mode!=='continue'){
+        adapter.stop();
+        if(i===6)adapter.selectLink();else adapter.selectChunk();}
+      adapter.setHands(c.hands);adapter.setLoop(c.loop);
+      adapter.setVol(c.vol);adapter.setTempo(c.tempo);
+    }finally{adapter.applying=false;}
+    if(mode==='restart')adapter.start();
+  }
+  function goStep(i,autoplay){
+    adapter.active=true;
+    state.step=i;state.finished=false;
+    if(state.reps[i]>=target(i))state.reps[i]=0;
+    save();
+    msg='Pasul '+(i+1)+': '+PROC_STEPS[i].title+' — '+cfgLabel(i)+'.';
+    apply(i,autoplay?'restart':'config');
+    if(!autoplay)adapter.status('Procedura, pasul '+(i+1)+': '+PROC_STEPS[i].title+
+      '. Apasă „Pornește pasul '+(i+1)+'” când ești gata.');
+    render();
+  }
+  function startStep(){
+    adapter.active=true;
+    if(state.finished){state=fresh();save();}
+    msg='Pasul '+(state.step+1)+' pornit: '+PROC_STEPS[state.step].title+
+      '. Țintă: '+target(state.step)+' repetări.';
+    apply(state.step,'restart');render();
+  }
+  function finish(){
+    adapter.active=false;
+    state.done[6]=true;state.finished=true;save();
+    msg='Procedură terminată pentru secvența aceasta. Alege bucata următoare '+
+      'sau cântă tot cântecul din butonul trainerului.';
+    adapter.status('Secvența e învățată: ascultată, spusă, mâini separat, '+
+      'împreună, rampă și legătură. ✓');
+    render();
+  }
+  function nextStep(){
+    if(state.finished)return;
+    adapter.active=true;
+    state.done[state.step]=true;
+    if(state.step===6){adapter.stop();finish();return;}
+    const wasPlaying=adapter.playing();
+    state.step++;save();
+    msg='Pasul '+(state.step+1)+': '+PROC_STEPS[state.step].title+
+      ' — '+cfgLabel(state.step)+'.';
+    if(state.step===6)apply(6,wasPlaying?'restart':'config');
+    else apply(state.step,wasPlaying?'continue':'config');
+    if(!wasPlaying)adapter.status('Procedura, pasul '+(state.step+1)+': '+
+      PROC_STEPS[state.step].title+'. Apasă „Pornește pasul '+(state.step+1)+'”.');
+    render();
+  }
+  function reset(){
+    adapter.active=false;
+    state=fresh();save();msg='Procedura a fost resetată pentru secvența aceasta.';
+    apply(0,'config');
+    adapter.status('Procedură resetată. Pasul 1: ascultă bucata.');
+    render();
+  }
+  function repDone(){
+    if(state.finished||!adapter.active)return;
+    const i=state.step;
+    state.reps[i]++;
+    if(state.reps[i]<target(i)){
+      if(i===5){const t=Math.min(adapter.rampTarget,adapter.tempo()+10);
+        adapter.setTempo(t);
+        msg='Buclă curată '+state.reps[i]+'/'+target(i)+
+          '. Tempo urcă la '+t+' '+adapter.unit+'.';}
+      else msg='Repetarea '+state.reps[i]+'/'+target(i)+' la pasul '+(i+1)+
+        '. Încă '+(target(i)-state.reps[i])+'.';
+      save();render();return;}
+    state.done[i]=true;
+    if(i===6){save();finish();return;}
+    state.step=i+1;save();
+    msg='Pasul '+(i+1)+' gata ✓. Urmează pasul '+(state.step+1)+': '+
+      PROC_STEPS[state.step].title+'.';
+    if(state.step===6)apply(6,'restart');
+    else apply(state.step,adapter.playing()?'continue':'restart');
+    render();
+  }
+  function refresh(){
+    if(adapter.applying)return;
+    adapter.active=false;
+    state=load();msg='';render();
+  }
+  render();
+  return {adapter,get state(){return state;},target,config,render,refresh,
+    repDone,startStep,nextStep,reset,goStep};
+}
+const feProc=makeProc({
+  box:'#fe-proc',unit:'note/min',listen:60,say:40,slow:50,
+  rampStart:60,rampTarget:100,wholeTempo:80,applying:false,active:false,
+  key:()=>'fe:'+feSel,
+  title:()=>FE_CHUNKS[feSel].name,
+  isLast:()=>feSel===FE_CHUNKS.length-1,
+  nextName:()=>FE_CHUNKS[feSel+1].name,
+  playing:()=>fePlaying,stop:feStop,start:feStartPlay,
+  selectChunk:()=>feSelect(feSel,false),
+  selectLink:()=>{
+    if(feSel===FE_CHUNKS.length-1){feSelect(feSel,true);return;}
+    feStop();feWhole=false;feReps=0;
+    feData=feBuildEvents(FE_CHUNKS[feSel].bars.concat(FE_CHUNKS[feSel+1].bars));
+    $('#fe-reps').textContent='Repetări: 0';
+    $('#fe-play').textContent='▶ Cântă bucata';
+    $('#fe-status').textContent='Legătura: '+FE_CHUNKS[feSel].name+' → '+
+      FE_CHUNKS[feSel+1].name+', fără pauză între ele.';
+    feRenderChunks();feRenderChips();feDraw(-99);fePaint(-99);},
+  setHands:v=>{$('#fe-hands').value=v;},
+  setLoop:v=>{$('#fe-loop').checked=v;},
+  setVol:v=>{feVolScale=v;},
+  tempo:()=>+$('#fe-tempo').value,
+  setTempo:v=>{const sl=$('#fe-tempo');
+    if(fePlaying&&!fePaused){const pos=fePos();sl.value=v;
+      $('#fe-tempo-val').textContent=v+' note/min';
+      feStart=ac().currentTime-pos*feStepDur();}
+    else{sl.value=v;$('#fe-tempo-val').textContent=v+' note/min';}},
+  status:m=>{$('#fe-status').textContent=m;}});
+window.__feProcRefresh=()=>feProc.refresh();
+window.__feRepDone=()=>feProc.repDone();
+window.__feProcOff=()=>{feProc.adapter.active=false;};
+const kidProc=makeProc({
+  box:'#kid-proc',unit:'bătăi/min',listen:60,say:40,slow:50,
+  rampStart:60,rampTarget:90,wholeTempo:75,applying:false,active:false,
+  key:()=>'kid:'+KID_SONGS[kidSong].id+':'+kidSel,
+  title:()=>KID_SONGS[kidSong].title+' · '+KID_SONGS[kidSong].chunks[kidSel].name,
+  isLast:()=>kidSel===KID_SONGS[kidSong].chunks.length-1,
+  nextName:()=>KID_SONGS[kidSong].chunks[kidSel+1].name,
+  playing:()=>kidPlaying,stop:kidStop,start:kidStartPlay,
+  selectChunk:()=>kidSelect(kidSel,false),
+  selectLink:()=>{
+    const song=KID_SONGS[kidSong];
+    if(kidSel===song.chunks.length-1){kidSelect(kidSel,true);return;}
+    kidStop();kidWhole=false;kidReps=0;
+    kidData=kidBuild(song,[kidSel,kidSel+1],false);
+    $('#kid-reps').textContent='Repetări: 0';
+    $('#kid-play').textContent='▶ Cântă bucata';
+    $('#kid-status').textContent='Legătura: '+song.chunks[kidSel].name+' → '+
+      song.chunks[kidSel+1].name+', fără pauză între ele.';
+    kidRenderChunks();kidRenderChips();kidDraw(-99);kidPaint(-99);},
+  setHands:v=>{$('#kid-hands').value=v;},
+  setLoop:v=>{$('#kid-loop').checked=v;},
+  setVol:v=>{kidVolScale=v;},
+  tempo:()=>+$('#kid-tempo').value,
+  setTempo:v=>{const sl=$('#kid-tempo');
+    if(kidPlaying&&!kidPaused){const pos=kidPos();sl.value=v;
+      $('#kid-tempo-val').textContent=v+' bătăi/min';
+      kidStart=ac().currentTime-pos*kidStepDur();}
+    else{sl.value=v;$('#kid-tempo-val').textContent=v+' bătăi/min';}},
+  status:m=>{$('#kid-status').textContent=m;}});
+window.__kidProcRefresh=()=>kidProc.refresh();
+window.__kidRepDone=()=>kidProc.repDone();
+window.__kidProcOff=()=>{kidProc.adapter.active=false;};
+window.PROC={fe:feProc,kid:kidProc,STEPS:PROC_STEPS};
+
 
 /* ---------- tracker ---------- */
 const trKey='ps-tracker';
