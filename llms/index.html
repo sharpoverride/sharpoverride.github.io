@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs work — a tiny transformer, computed live</title>
+<meta name="description" content="An interactive, step-by-step explainer of tokens, embeddings, attention, RoPE, softmax, MLPs and sampling, with every number computed in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,700;0,800;1,700&family=IBM+Plex+Sans:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf2ec; --paper:#fbfdfb; --ink:#12291d; --muted:#43584b;
+  --deep:#14532d; --deep2:#0d1f16; --gold:#7d5a10; --gold-rule:#a67c1f; --gold-soft:#fdeec9;
+  --line:#c3d0c4; --rose:#fbe3e0; --rose-ink:#6e1610; --green-soft:#e2f0e2;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --display:'Spectral',Georgia,serif;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c1711;--paper:#12241a;--ink:#e8f0e6;--muted:#a9bda9;--deep:#7fc98f;--deep2:#08110c;
+  --gold:#d4af5f;--gold-rule:#c9a24b;--gold-soft:#2a2110;--line:#2c4636;--rose:#3a1714;--rose-ink:#ff9d94;--green-soft:#17301f;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.62}
+::selection{background:var(--gold-soft);color:var(--ink)}
+a{color:var(--deep);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold-rule);outline-offset:2px;border-radius:4px}
+
+/* Masthead */
+.masthead{background:var(--deep2);color:#e8f0e6;padding:3.2rem 1.25rem 2.6rem;border-bottom:4px double var(--gold-rule)}
+.masthead .inner{max-width:880px;margin:0 auto}
+.masthead .kicker{font-family:var(--sans);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d4af5f;margin:0 0 .8rem}
+.masthead h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0 0 1rem;text-wrap:balance}
+.masthead .lede{font-size:1.22rem;max-width:62ch;margin:0 0 1.4rem;color:#d7e5d5}
+.credit{border:1px solid #c9a24b;border-radius:12px;padding:1rem 1.2rem;background:rgba(253,238,201,.08);font-size:1.02rem;max-width:70ch}
+.credit a{color:#fdeec9;font-weight:600}
+.credit strong{color:#d4af5f}
+
+/* Step nav */
+.stepnav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);font-family:var(--sans)}
+.stepnav .inner{max-width:880px;margin:0 auto;display:flex;gap:.35rem;overflow-x:auto;padding:.55rem 1rem;scrollbar-width:thin}
+.stepnav a{flex:0 0 auto;font-size:.86rem;font-weight:600;color:var(--muted);text-decoration:none;padding:.35rem .7rem;border-radius:999px;border:1px solid transparent}
+.stepnav a:hover{color:var(--ink);border-color:var(--line)}
+.stepnav a.done{color:var(--deep);border-color:var(--gold-rule);background:var(--gold-soft)}
+
+main{max-width:880px;margin:0 auto;padding:0 1.25rem 4rem}
+section{padding:2.6rem 0 1rem;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.15;margin:.2rem 0 1rem;text-wrap:balance}
+h3{font-family:var(--display);font-size:1.3rem;margin:1.8rem 0 .6rem}
+p{max-width:68ch;margin:.7rem 0}
+.step-tag{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+code,.mono{font-family:var(--mono);font-size:.92em}
+pre{background:var(--deep2);color:#e8f0e6;border-radius:12px;padding:1rem 1.2rem;overflow-x:auto;font-family:var(--mono);font-size:.92rem;line-height:1.55}
+pre .cm{color:#a9bda9}
+.formula{font-family:var(--mono);background:var(--green-soft);border:1px solid var(--line);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0;overflow-x:auto;white-space:nowrap;font-size:1rem}
+.note{background:var(--gold-soft);border:1px solid var(--gold-rule);border-radius:12px;padding:.9rem 1.15rem;margin:1.2rem 0;max-width:70ch}
+.note p{margin:.3rem 0}
+.small{font-size:.94rem;color:var(--muted)}
+
+/* Tokens */
+.tokens{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0}
+.token{font-family:var(--mono);font-weight:600;background:var(--paper);border:1.5px solid var(--deep);border-radius:10px;padding:.45rem .8rem}
+.token .id{display:block;font-size:.72rem;font-weight:400;color:var(--muted);text-align:center}
+.token.country{border-color:var(--gold-rule);background:var(--gold-soft)}
+
+/* Matrices */
+.matrix-wrap{overflow-x:auto;margin:1.1rem 0;padding-bottom:.3rem}
+.matrix{border-collapse:separate;border-spacing:3px;font-family:var(--mono);font-size:.95rem}
+.matrix caption{caption-side:top;text-align:left;font-family:var(--sans);font-weight:700;font-size:.92rem;padding:.2rem 0 .5rem;color:var(--ink)}
+.matrix caption .shape{font-weight:500;color:var(--muted)}
+.matrix th{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--muted);padding:.25rem .5rem;text-align:center;white-space:nowrap}
+.matrix th.rowlab{text-align:right;color:var(--ink)}
+.matrix td{min-width:4.6rem;text-align:center;padding:.42rem .5rem;border-radius:7px;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums;transition:box-shadow .12s ease}
+.matrix td.hl-row,.matrix td.hl-col{box-shadow:inset 0 0 0 2px var(--gold-rule)}
+.matrix td.hl-cell{box-shadow:inset 0 0 0 2.5px var(--deep);font-weight:600}
+.matrix td.masked{background:var(--rose);color:var(--rose-ink)}
+.readout{font-family:var(--sans);font-size:.95rem;min-height:1.5em;color:var(--muted);margin:.2rem 0 1rem}
+.readout strong{color:var(--ink)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+@media (max-width:760px){.two-col{grid-template-columns:1fr}}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.1rem 0;font-family:var(--sans)}
+button{font-family:var(--sans);font-weight:600;font-size:.95rem;background:var(--paper);color:var(--ink);border:1.5px solid var(--deep);border-radius:999px;padding:.5rem 1.05rem;cursor:pointer;transition:background .15s ease,transform .15s ease}
+button:hover{background:var(--green-soft)}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--deep);color:#fbfdfb}
+@media (prefers-color-scheme:dark){button.primary{color:#0c1711}}
+button.primary:hover{background:var(--deep);filter:brightness(1.15)}
+button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold-rule)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+label.slider{font-family:var(--sans);font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+input[type=range]{accent-color:var(--deep);width:190px;height:1.6rem}
+.slider-val{font-family:var(--mono);font-weight:600;min-width:3.2ch}
+
+/* Prediction gates + quizzes */
+.gate{border:1.5px dashed var(--gold-rule);border-radius:14px;padding:1.1rem 1.25rem;margin:1.4rem 0;background:var(--paper)}
+.gate h3{margin-top:0}
+.gate .opts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.gate .verdict{font-family:var(--sans);font-size:.98rem;margin:.6rem 0 0}
+.gate .verdict.right{color:var(--deep);font-weight:700}
+.gate .verdict.wrong{color:var(--rose-ink);font-weight:700}
+.reveal{display:none}
+.reveal.open{display:block;animation:rise .45s cubic-bezier(.16,1,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Bars */
+.bars{margin:1.1rem 0;font-family:var(--sans)}
+.bar-row{display:grid;grid-template-columns:7.5rem 1fr 4.6rem;gap:.8rem;align-items:center;margin:.42rem 0}
+.bar-row .lab{font-family:var(--mono);font-size:.95rem;text-align:right}
+.bar-track{background:var(--paper);border:1px solid var(--line);border-radius:6px;height:1.35rem;overflow:hidden}
+.bar-fill{height:100%;background:var(--deep);border-radius:5px 0 0 5px;transition:width .5s cubic-bezier(.16,1,.3,1)}
+.bar-fill.gold{background:var(--gold-rule)}
+.bar-row .val{font-family:var(--mono);font-size:.92rem;font-variant-numeric:tabular-nums}
+.bar-row.top .lab{font-weight:700}
+
+/* Mask game */
+.mask-grid{border-collapse:separate;border-spacing:3px;font-family:var(--mono);font-size:.95rem;margin:1rem 0}
+.mask-grid th{font-family:var(--sans);font-size:.82rem;color:var(--muted);padding:.25rem .5rem}
+.mask-grid td button{border-radius:7px;min-width:4.6rem;padding:.42rem .5rem;font-family:var(--mono)}
+.mask-grid td button.picked{background:var(--rose);border-color:var(--rose-ink);color:var(--rose-ink)}
+
+table.plain{border-collapse:collapse;margin:1.1rem 0;font-size:1rem}
+table.plain th,table.plain td{border-bottom:1px solid var(--line);padding:.5rem .9rem;text-align:left}
+table.plain th{font-family:var(--sans);font-size:.88rem}
+footer{max-width:880px;margin:0 auto;padding:2rem 1.25rem 3.5rem;font-size:1rem;color:var(--muted)}
+.score{font-family:var(--sans);font-weight:700;color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <h1>How LLMs work</h1>
+    <p class="lede">One small sentence — <em>“The capital of France is”</em> — pushed through a transformer so tiny you can see every number. Nothing here is a picture of a calculation: your browser really computes each matrix below, and you can change the inputs and watch the prediction move.</p>
+    <div class="credit">
+      <strong>Inspired by, and indebted to,</strong> Jonathan Huang’s
+      <a href="https://www.jonathanlhuang.com/llms/">“How LLMs work”</a> — go read the original; it is excellent.
+      This page is an independent retelling in my own words with my own toy weights and extra prediction games, built for this site. Any errors are mine, not his.
+    </div>
+  </div>
+</header>
+
+<nav class="stepnav" aria-label="Sections">
+  <div class="inner" id="stepnav"></div>
+</nav>
+
+<main>
+
+<section id="tokens">
+  <p class="step-tag">Step 1 · Tokens &amp; embeddings</p>
+  <h2>Text becomes a short list of vectors</h2>
+  <p>A language model never sees letters. A <strong>tokenizer</strong> first chops text into pieces from a fixed vocabulary — common words whole, rare words in fragments — and each piece gets an ID number. Real vocabularies hold 50,000–200,000 tokens. Ours holds twelve, which is enough for one good sentence and a few distractors.</p>
+  <div class="tokens" id="token-row" aria-label="Tokens of the sentence"></div>
+  <p>Each token ID then looks up a row in an <strong>embedding table</strong>: a vector of numbers the model learned during training. Real models use thousands of dimensions; we use <strong>three</strong>, and I have rigged them so you can read them:</p>
+  <ul>
+    <li><strong>dimension 1</strong> — how “place-like” the token is;</li>
+    <li><strong>dimension 2</strong> — how much it signals a question about a capital;</li>
+    <li><strong>dimension 3</strong> — which country it points to: positive for France, negative for Germany.</li>
+  </ul>
+  <p>Stack the five rows and you get the input matrix <span class="mono">X</span>, shape 5 × 3. Hover any cell to trace its row and column. Then try the experiment that runs through the whole page: swap the country, or drag dimension 3 across zero, and every matrix downstream recomputes.</p>
+  <div class="controls">
+    <button id="btn-france" aria-pressed="true">Sentence: …of France is</button>
+    <button id="btn-germany" aria-pressed="false">Sentence: …of Germany is</button>
+    <label class="slider">Country dimension
+      <input type="range" id="country-slider" min="-1.2" max="1.2" step="0.05" value="0.9" aria-label="Country dimension of the fourth token">
+      <span class="slider-val" id="country-val">+0.90</span>
+    </label>
+  </div>
+  <div class="matrix-wrap" id="m-x"></div>
+  <p class="readout" id="ro-x"></p>
+  <div class="note"><p><strong>Boundary of the toy:</strong> in a real model nobody assigns meanings to dimensions, and no single dimension means “France”. Meaning is spread across thousands of coordinates. Three readable dimensions are a teaching device — the arithmetic that follows is the real thing.</p></div>
+</section>
+
+<section id="bigram">
+  <p class="step-tag">Step 2 · The naive model</p>
+  <h2>Why looking at one word is not enough</h2>
+  <p>The simplest language model is a <strong>bigram</strong> model: to guess the next token, look only at the current one and consult a table of what usually follows it. It is fast, and it is hopeless here. Both of these sentences end in <span class="mono">is</span>, so both get the identical distribution — the model has no way to know which country was mentioned three tokens ago.</p>
+  <div class="gate" data-gate>
+    <h3>Predict first</h3>
+    <p>A bigram model sees only <span class="mono">is</span>. What does it predict after “The capital of France is” versus “The capital of Germany is”?</p>
+    <div class="opts">
+      <button data-answer="wrong">Paris for France, Berlin for Germany</button>
+      <button data-answer="right">The same distribution for both</button>
+      <button data-answer="wrong">It refuses — it needs more context</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="bigram-reveal">
+    <p>Exactly: one row of the table, used twice. Notice the deeper problem — even our embedding matrix has it. The row for <span class="mono">is</span> is identical in both sentences. What we need is a mechanism that <em>rewrites</em> each token’s vector using its neighbours, so that by the end, the row for <span class="mono">is</span> carries “France” inside it. That mechanism is the transformer layer.</p>
+    <div class="bars" id="bigram-bars" aria-label="Bigram distribution after the token is"></div>
+    <p class="small">A plausible bigram row for <span class="mono">is</span>: Paris and Berlin tied, because the table cannot tell the sentences apart.</p>
+  </div>
+</section>
+
+<section id="residual">
+  <p class="step-tag">Step 3 · The residual stream</p>
+  <h2>A shared notebook every layer writes in</h2>
+  <p>A transformer layer has two halves. <strong>Attention</strong> moves information <em>between</em> tokens. The <strong>MLP</strong> (multilayer perceptron) processes each token <em>on its own</em>. Both take a 5 × 3 matrix and return a 5 × 3 matrix, and — this is the part that makes deep stacks trainable — each output is <strong>added</strong> to what was already there instead of replacing it:</p>
+  <pre><span class="cm"># one transformer layer; x starts as the embedding matrix</span>
+x = x + attention(x)   <span class="cm"># tokens exchange information</span>
+x = x + mlp(x)         <span class="cm"># each token thinks it over</span>
+<span class="cm"># repeat for every layer — real models stack 12 to 100+</span></pre>
+  <p>The running matrix <span class="mono">x</span> is called the <strong>residual stream</strong>. Think of it as a shared notebook: every layer reads the current page and adds its own notes in the margin, without erasing earlier writing. A fact established early (“we are talking about France”) stays available to every later layer. We will run exactly one layer, slowly.</p>
+</section>
+
+<section id="attention">
+  <p class="step-tag">Step 4 · Attention, first idea</p>
+  <h2>Let each token take a weighted average of the others</h2>
+  <p>Here is the crudest way to get France into the row for <span class="mono">is</span>: average all five rows and add the result. Every token takes 20% from every other token. It works, in the sense that information moves — but <span class="mono">The</span> and <span class="mono">of</span> dilute the signal, and the model cannot choose to care more about the country than about the article.</p>
+  <p>So make it a <strong>weighted</strong> average. A 5 × 5 table of <strong>attention weights</strong> says, for each token (row), what fraction it takes from each token (column). Rows sum to 1. The whole game of attention is computing that table from the data itself, instead of fixing it by hand — answering two questions for every pair: <em>how much</em> should this token take from that one, and <em>what</em> should it take?</p>
+  <div class="gate" data-gate>
+    <h3>Predict first</h3>
+    <p>In the layer we are about to compute, which token will <span class="mono">is</span> take the largest share from?</p>
+    <div class="opts">
+      <button data-answer="wrong">The</button>
+      <button data-answer="wrong">capital</button>
+      <button data-answer="right" id="gate-country">France</button>
+      <button data-answer="wrong">itself</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="attention-reveal">
+    <p>Hold that thought — you will see the exact percentage in Step 6, computed from the weights, not asserted. First we need the machinery that produces it.</p>
+  </div>
+</section>
+
+<section id="qk">
+  <p class="step-tag">Step 5 · Queries, keys, and RoPE</p>
+  <h2>“What I’m looking for” meets “what I have”</h2>
+  <p>Each token produces two vectors. Its <strong>query</strong> says what it is looking for; its <strong>key</strong> says what it offers. The match between a query and a key is their <strong>dot product</strong>: multiply component-wise and add up. Aligned vectors score high; unrelated ones score near zero. In our toy, queries mostly read dimension 2 (“a capital question is being asked”) and keys mostly read dimension 1 (“I am a place”) — so a token asking the question matches strongly against place tokens.</p>
+  <p>Queries and keys come from multiplying <span class="mono">X</span> by learned weight matrices <span class="mono">W<sub>Q</sub></span> and <span class="mono">W<sub>K</sub></span>, each 3 × 4. The 4 is the <strong>head dimension</strong> — a design choice, like the 3. One attention “head” is one such computation; real layers run many heads in parallel with different weights, each free to track a different relationship.</p>
+  <div class="two-col">
+    <div><div class="matrix-wrap" id="m-wq"></div></div>
+    <div><div class="matrix-wrap" id="m-wk"></div></div>
+  </div>
+  <div class="two-col">
+    <div><div class="matrix-wrap" id="m-q"></div></div>
+    <div><div class="matrix-wrap" id="m-k"></div></div>
+  </div>
+  <p class="readout" id="ro-qk"></p>
+
+  <h3>Word order: rotating queries and keys (RoPE)</h3>
+  <p>Dot products alone are blind to order: “the dog chased the cat because” and “the cat chased the dog because” contain the same tokens, and a query for <span class="mono">because</span> would match the same keys either way. <strong>Rotary Position Embedding (RoPE)</strong> fixes this by rotating each query and key, two dimensions at a time, by an angle that grows with position. A rotation preserves length but changes direction, so the dot product between two tokens ends up depending on the <em>distance</em> between them — exactly what we want.</p>
+  <p>Our head dimension is 4, so each vector is two pairs. The first pair rotates 20° per position, the second pair only 2° per position — fast pairs sense nearby order, slow pairs sense long range. (Real RoPE derives its rates from a formula; the idea is the same.) Drag the angle and watch a vector turn without changing length:</p>
+  <div class="controls">
+    <label class="slider">Rotation angle
+      <input type="range" id="rope-slider" min="0" max="180" step="1" value="40" aria-label="Rotation angle in degrees">
+      <span class="slider-val" id="rope-val">40°</span>
+    </label>
+    <span class="mono" id="rope-readout" aria-live="polite"></span>
+  </div>
+  <svg id="rope-svg" width="220" height="220" viewBox="-110 -110 220 220" role="img" aria-label="A vector rotating as the angle changes" style="background:var(--paper);border:1px solid var(--line);border-radius:12px">
+    <line x1="-100" y1="0" x2="100" y2="0" stroke="var(--line)"/>
+    <line x1="0" y1="-100" x2="0" y2="100" stroke="var(--line)"/>
+    <circle r="80" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>
+    <line id="rope-v0" x1="0" y1="0" x2="80" y2="0" stroke="var(--muted)" stroke-width="2"/>
+    <line id="rope-v1" x1="0" y1="0" x2="61" y2="-51" stroke="var(--deep)" stroke-width="3"/>
+    <circle id="rope-dot" cx="61" cy="-51" r="5" fill="var(--gold-rule)"/>
+  </svg>
+  <div class="matrix-wrap" id="m-rope-angles"></div>
+  <p>With rotated queries and keys, all pairwise dot products at once are one matrix multiplication, <span class="mono">Q·K<sup>T</sup></span>, divided by <span class="mono">√4 = 2</span>. The division keeps scores on a sane scale as head dimension grows — without it, large dot products would make the next step, softmax, collapse onto a single token.</p>
+  <div class="formula">Scores = (Q · K<sup>T</sup>) / √d<sub>head</sub> &nbsp;&nbsp;—&nbsp;&nbsp; shape 5 × 5</div>
+  <div class="matrix-wrap" id="m-scores"></div>
+  <p class="readout" id="ro-scores"></p>
+
+  <div class="gate" data-gate>
+    <h3>Play it: one dot product by hand</h3>
+    <p>Query <span class="mono">q = [1, 2, 0, −1]</span>, key <span class="mono">k = [2, 0, 3, 1]</span>. What is <span class="mono">q · k</span>, before dividing by √4?</p>
+    <div class="opts">
+      <button data-answer="wrong">3</button>
+      <button data-answer="right">1</button>
+      <button data-answer="wrong">−1</button>
+      <button data-answer="wrong">7</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="qk-reveal">
+    <p><span class="mono">1·2 + 2·0 + 0·3 + (−1)·1 = 2 + 0 + 0 − 1 = 1</span>. Every cell of the score matrix is that same small ritual, 25 times over.</p>
+  </div>
+</section>
+
+<section id="softmax">
+  <p class="step-tag">Step 6 · Causal mask &amp; softmax</p>
+  <h2>No peeking at the future; scores become percentages</h2>
+  <p>One flaw remains: when the model builds the representation of <span class="mono">capital</span>, the score matrix lets it look at <span class="mono">France</span>, which has not happened yet. That would leak the answer during training and is impossible at generation time, when the future does not exist. The <strong>causal mask</strong> sets every future score to −∞. Each token may attend to itself and its past, nothing more.</p>
+  <div class="gate" data-gate data-game="mask">
+    <h3>Play it: apply the mask</h3>
+    <p>Click every cell in the <span class="mono">capital</span> row that the causal mask must block, then check.</p>
+    <div class="matrix-wrap"><table class="mask-grid" id="mask-game" aria-label="Mask game grid"></table></div>
+    <div class="opts"><button class="primary" id="mask-check">Check my mask</button></div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="mask-reveal">
+    <p>Right: <span class="mono">capital</span> sits at position 1, so positions 2, 3 and 4 — <span class="mono">of</span>, the country, <span class="mono">is</span> — are masked. The full masked score matrix:</p>
+    <div class="matrix-wrap" id="m-masked"></div>
+  </div>
+  <p>Now turn scores into shares. Dividing by the row sum fails when scores are negative. <strong>Softmax</strong> first exponentiates — <span class="mono">e<sup>score</sup></span> is always positive, and <span class="mono">e<sup>−∞</sup> = 0</span>, so masked cells vanish exactly — then divides by the row total. Differences matter more than values: adding the same constant to every score in a row changes nothing.</p>
+  <div class="formula">softmax(s)<sub>i</sub> = e<sup>s<sub>i</sub></sup> / Σ<sub>j</sub> e<sup>s<sub>j</sub></sup></div>
+  <div class="gate" data-gate>
+    <h3>Play it: feel the softmax</h3>
+    <p>Scores <span class="mono">[2, 1, 0, −∞]</span>. Roughly what share does the first token get?</p>
+    <div class="opts">
+      <button data-answer="wrong">About 50%</button>
+      <button data-answer="right">About 67%</button>
+      <button data-answer="wrong">About 90%</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="softmax-reveal">
+    <p><span class="mono">e² ≈ 7.39, e¹ ≈ 2.72, e⁰ = 1, e<sup>−∞</sup> = 0</span>; total ≈ 11.11, and 7.39 / 11.11 ≈ 66.5%. A lead of 1 in score is a factor of <em>e</em> in share. Here are our real attention weights — check the last row against your prediction from Step 4, and note every row sums to exactly 100%:</p>
+    <div class="matrix-wrap" id="m-weights"></div>
+    <p class="readout" id="ro-weights"></p>
+  </div>
+</section>
+
+<section id="values">
+  <p class="step-tag">Step 7 · Values &amp; the residual add</p>
+  <h2>How much to take, and what to take</h2>
+  <p>The weights say <em>how much</em>. They do not say <em>what</em>: taking 45% of the country’s whole vector would import everything it encodes, wanted or not. So each token also publishes a <strong>value</strong> vector, <span class="mono">V = X·W<sub>V</sub></span>, a learned projection of “the part of me that is useful to others”. In our toy, values carry place-ness and the country dimension — precisely what <span class="mono">is</span> needs.</p>
+  <div class="two-col">
+    <div><div class="matrix-wrap" id="m-v"></div></div>
+    <div><div class="matrix-wrap" id="m-head"></div></div>
+  </div>
+  <p class="readout" id="ro-values"></p>
+  <p>The head output (weights × values, 5 × 4) is projected back to the residual stream’s width by <span class="mono">W<sub>O</sub></span> (4 × 3) and <strong>added</strong> to <span class="mono">X</span>. Look at the last row: <span class="mono">is</span> started as <span class="mono">[0, 0.90, 0]</span> — a question with no country in it. It now carries a strong country dimension. Attention has done its one job.</p>
+  <div class="two-col">
+    <div><div class="matrix-wrap" id="m-attnout"></div></div>
+    <div><div class="matrix-wrap" id="m-x1"></div></div>
+  </div>
+  <pre><span class="cm"># attention, whole</span>
+Q = rope(X @ W_Q);  K = rope(X @ W_K);  V = X @ W_V
+scores  = Q @ K.T / sqrt(4)
+weights = softmax(causal_mask(scores))
+return (weights @ V) @ W_O</pre>
+</section>
+
+<section id="mlp">
+  <p class="step-tag">Step 8 · The MLP</p>
+  <h2>Each token thinks it over, alone</h2>
+  <p>Attention mixed the tokens; now each row is processed independently by the same small network. The <strong>MLP</strong> first projects 3 dimensions up to 6 “neurons” (<span class="mono">W<sub>up</sub></span>), applies a non-linearity — here <strong>ReLU</strong>, which keeps positives and zeroes negatives — then projects back down to 3 (<span class="mono">W<sub>down</sub></span>). The non-linearity is not decoration: stack two purely linear maps and they collapse into one, so without it depth would buy nothing. With it, each neuron can act as a detector that fires only for a particular pattern — in our toy, some neurons fire for “France-flavoured” rows, their mirror twins for “Germany-flavoured” ones.</p>
+  <div class="two-col">
+    <div><div class="matrix-wrap" id="m-hidden-pre"></div></div>
+    <div><div class="matrix-wrap" id="m-hidden"></div></div>
+  </div>
+  <p class="readout" id="ro-mlp"></p>
+  <p>The MLP output is again <strong>added</strong> to the residual stream. One full layer is done. A real model now repeats this — attention, MLP, attention, MLP — dozens of times, each layer reading the notebook the previous ones annotated. We stop at one and read the answer off the last row.</p>
+  <div class="matrix-wrap" id="m-x2"></div>
+  <pre><span class="cm"># mlp, whole</span>
+h = relu(x @ W_up)      <span class="cm"># 5×3 → 5×6, negatives clipped to 0</span>
+return h @ W_down       <span class="cm"># 5×6 → 5×3, added back to x</span></pre>
+</section>
+
+<section id="logits">
+  <p class="step-tag">Step 9 · Logits &amp; sampling</p>
+  <h2>From a vector to a bet on the next token</h2>
+  <p>The final row for <span class="mono">is</span> is multiplied by the <strong>unembedding</strong> matrix (3 × 12), producing one score per vocabulary token: the <strong>logits</strong>. Softmax — the same function as Step 6 — turns them into probabilities. Every row of the residual stream yields such a distribution (that is how training gets a prediction at every position), but generation uses the last row.</p>
+  <div class="gate" data-gate>
+    <h3>Predict first</h3>
+    <p>You have seen the country dimension land in the <span class="mono">is</span> row. What does the model now predict, and roughly how confidently?</p>
+    <div class="opts">
+      <button data-answer="right" id="gate-city">Paris, clearly ahead</button>
+      <button data-answer="wrong">Paris and Berlin still tied</button>
+      <button data-answer="wrong">The country token itself</button>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
+  </div>
+  <div class="reveal" id="logits-reveal">
+    <div class="bars" id="logit-bars" aria-label="Next-token probabilities"></div>
+    <p>Generation then <strong>samples</strong> from this distribution — or, at temperature 0, always takes the top token. <strong>Temperature</strong> divides the logits before softmax: below 1 sharpens the bet, above 1 flattens it toward uniform. Try it, then sample twenty continuations and watch the counts follow the probabilities, wrong answers included.</p>
+    <div class="controls">
+      <label class="slider">Temperature
+        <input type="range" id="temp-slider" min="0.2" max="2" step="0.1" value="1" aria-label="Sampling temperature">
+        <span class="slider-val" id="temp-val">1.0</span>
+      </label>
+      <button class="primary" id="btn-sample">Sample 20 next tokens</button>
+      <button id="btn-greedy">Greedy (always top)</button>
+    </div>
+    <p class="readout" id="sample-out" aria-live="polite"></p>
+    <div class="note"><p><strong>Hallucination, in miniature:</strong> Berlin keeps a small but non-zero probability even in the France sentence, and sampling can pick it. Scale that up and you have a model that states false things fluently — not because it decided to lie, but because every continuation is a draw from a distribution that never assigns exactly zero to anything.</p></div>
+  </div>
+</section>
+
+<section id="training">
+  <p class="step-tag">Step 10 · Where the numbers come from</p>
+  <h2>Training: one objective, billions of nudges</h2>
+  <p>Every matrix on this page — embeddings, <span class="mono">W<sub>Q/K/V/O</sub></span>, MLP weights, unembedding — starts as random noise in a real model. Training shows the model text, asks it to predict each next token, and measures the miss with a loss: roughly, how surprised it was by the token that actually came. <strong>Gradient descent</strong> then nudges every weight a tiny step in the direction that would have made the true token more probable. Repeat over trillions of tokens and the nudges accumulate into grammar, facts, and the rest — nobody writes the rules in.</p>
+  <p>Our toy weights were chosen by hand so the arithmetic stays readable. The gap in scale is the whole story of the last decade:</p>
+  <table class="plain">
+    <thead><tr><th></th><th>This page</th><th>A frontier LLM (order of magnitude)</th></tr></thead>
+    <tbody>
+      <tr><td>Vocabulary</td><td>12 tokens</td><td>100k+ tokens</td></tr>
+      <tr><td>Embedding dimension</td><td>3</td><td>4,000–12,000+</td></tr>
+      <tr><td>Layers</td><td>1</td><td>40–100+</td></tr>
+      <tr><td>Attention heads per layer</td><td>1</td><td>32–128</td></tr>
+      <tr><td>Weights</td><td>a few hundred</td><td>billions</td></tr>
+    </tbody>
+  </table>
+  <p>Same equations, though. Attention with a causal mask, RoPE on queries and keys, MLPs with a non-linearity, residual adds, softmax at the end — that skeleton, scaled and trained, is the machine you have been talking to. Variants exist (mixture-of-experts MLPs, grouped-query attention, different normalisations), but they are variations on this theme, not a different theme.</p>
+  <p class="score" id="final-score" aria-live="polite"></p>
+  <div class="controls">
+    <button id="btn-retry">Reset the prediction games</button>
+    <a href="../computing-stories/"><button type="button">Back to Computing Stories</button></a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Built as a companion to <a href="https://www.jonathanlhuang.com/llms/">Jonathan Huang’s “How LLMs work”</a> — read the original for his version of this journey. All numbers on this page are computed live in your browser from the toy weights shown; change the country in Step 1 and the whole pipeline, prediction included, follows.</p>
+</footer>
+<script>
+"use strict";
+/* ---------- Toy model: deterministic, hand-chosen weights ---------- */
+const VOCAB = ["The","capital","of","France","Germany","is","Paris","Berlin","London","dog","cat","runs"];
+const EMB = { /* dims: place-ness, capital-question, country (+France / -Germany) */
+  "The":[0.1,0,0], "capital":[0.3,1.2,0], "of":[0,0.2,0.1],
+  "France":[1.2,0.2,0.9], "Germany":[1.2,0.2,-0.9], "is":[0,0.9,0]
+};
+const W_Q=[[0,0,0,0],[1.4,0,0,0.3],[0,0.5,0,0]];
+const W_K=[[1.6,0,0,0],[0,0,0.4,0],[0,0.6,0,0]];
+const W_V=[[0.8,0,0,0],[0,0.3,0,0],[0,0,1.4,0.6]];
+const W_O=[[0.9,0,0],[0,0.5,0],[0,0,0.9],[0,0,0.4]];
+const W_UP=[[0.7,0,0.4,0,0.2,0],[0,0.8,0,0.5,0,0.3],[0.9,-0.9,0.6,-0.6,0,0]];
+const W_DOWN=[[0.5,0,0.7],[0,0.4,-0.7],[0.3,0.2,0.4],[0,0.3,-0.3],[0.2,0,0],[0,0.2,0.1]];
+const W_UNEMBED=[ /* 3 x 12, columns follow VOCAB */
+  [-0.5,0.2,-0.5,0.6,0.6,-0.3,0.4,0.4,0.4,-0.8,-0.8,-0.6],
+  [ 0.3,0.4,0.2,-0.2,-0.2,0.1,0.9,0.9,0.7,-0.5,-0.5,0.0],
+  [ 0.0,0.0,0.0,0.8,-0.8,0.0,1.7,-1.7,0.1,0.0,0.0,0.0]
+];
+const ROPE_RATES=[20,2]; /* degrees per position, per dimension pair */
+
+const state={country:"France", countryDim:0.9, temperature:1.0};
+let M=null; /* computed matrices */
+
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));
+const add=(A,B)=>A.map((r,i)=>r.map((v,j)=>v+B[i][j]));
+function rope(Mat){
+  return Mat.map((row,pos)=>{
+    const r=row.slice();
+    ROPE_RATES.forEach((rate,pair)=>{
+      const th=pos*rate*Math.PI/180, i=pair*2, x=row[i], y=row[i+1];
+      r[i]=x*Math.cos(th)-y*Math.sin(th);
+      r[i+1]=x*Math.sin(th)+y*Math.cos(th);
+    });
+    return r;
+  });
+}
+function softmaxRow(row){
+  const m=Math.max(...row.filter(isFinite));
+  const e=row.map(v=>isFinite(v)?Math.exp(v-m):0);
+  const s=e.reduce((a,b)=>a+b,0);
+  return e.map(v=>v/s);
+}
+function compute(){
+  const tokens=["The","capital","of",state.country,"is"];
+  const X=tokens.map(t=>EMB[t].slice());
+  X[3][2]=state.countryDim;
+  const Q=rope(mm(X,W_Q)), K=rope(mm(X,W_K)), V=mm(X,W_V);
+  const scores=Q.map(q=>K.map(k=>q.reduce((s,v,i)=>s+v*k[i],0)/2)); /* /sqrt(4) */
+  const masked=scores.map((r,i)=>r.map((v,j)=>j<=i?v:-Infinity));
+  const weights=masked.map(softmaxRow);
+  const head=mm(weights,V), attnOut=mm(head,W_O);
+  const X1=add(X,attnOut);
+  const hiddenPre=mm(X1,W_UP);
+  const hidden=hiddenPre.map(r=>r.map(v=>Math.max(0,v)));
+  const X2=add(X1,mm(hidden,W_DOWN));
+  const logits=mm(X2,W_UNEMBED);
+  const probs=logits.map(softmaxRow);
+  return {tokens,X,Q,K,V,scores,masked,weights,head,attnOut,X1,hiddenPre,hidden,X2,logits,probs};
+}
+
+/* ---------- Rendering ---------- */
+const fmt=v=>!isFinite(v)?"−∞":(v<0?"−":"")+Math.abs(v).toFixed(2);
+const pct=v=>(v*100).toFixed(1)+"%";
+function cellBg(v,max){
+  if(!isFinite(v)||max===0) return "";
+  const t=Math.min(1,Math.abs(v)/max)*0.55;
+  return v>=0?`background:rgba(20,83,45,${t.toFixed(2)});color:${t>0.34?"#fbfdfb":"inherit"}`
+             :`background:rgba(179,38,30,${(t*0.8).toFixed(2)})`;
+}
+function renderMatrix(elId,{caption,shape,rowLabels,colLabels,data,format=fmt,heat=true}){
+  const el=document.getElementById(elId); if(!el) return;
+  const max=Math.max(...data.flat().filter(isFinite).map(Math.abs),0.0001);
+  let h=`<table class="matrix"><caption>${caption} <span class="shape">${shape}</span></caption><thead><tr><th></th>`;
+  colLabels.forEach(c=>h+=`<th>${c}</th>`);
+  h+="</tr></thead><tbody>";
+  data.forEach((row,i)=>{
+    h+=`<tr><th class="rowlab">${rowLabels[i]}</th>`;
+    row.forEach((v,j)=>{
+      const masked=!isFinite(v);
+      h+=`<td data-r="${i}" data-c="${j}" class="${masked?"masked":""}" style="${heat&&!masked?cellBg(v,max):""}">${format(v)}</td>`;
+    });
+    h+="</tr>";
+  });
+  el.innerHTML=h+"</tbody></table>";
+}
+function wireHover(elId,readoutId,describe){
+  const el=document.getElementById(elId), ro=document.getElementById(readoutId);
+  if(!el||!ro) return;
+  el.addEventListener("mouseover",e=>{
+    const td=e.target.closest("td"); if(!td) return;
+    const r=+td.dataset.r, c=+td.dataset.c;
+    el.querySelectorAll("td").forEach(t=>{
+      t.classList.toggle("hl-row",+t.dataset.r===r);
+      t.classList.toggle("hl-col",+t.dataset.c===c);
+      t.classList.toggle("hl-cell",+t.dataset.r===r&&+t.dataset.c===c);
+    });
+    ro.innerHTML=describe(r,c);
+  });
+  el.addEventListener("mouseleave",()=>{
+    el.querySelectorAll("td").forEach(t=>t.classList.remove("hl-row","hl-col","hl-cell"));
+  });
+}
+const dims3=["dim 1 · place","dim 2 · question","dim 3 · country"];
+const dims4=["d1","d2","d3","d4"];
+
+function renderAll(){
+  M=compute();
+  const T=M.tokens;
+  document.getElementById("token-row").innerHTML=T.map(t=>
+    `<span class="token${t===state.country?" country":""}">${t}<span class="id">id ${VOCAB.indexOf(t)}</span></span>`).join("");
+  renderMatrix("m-x",{caption:"X — embeddings",shape:"5 × 3",rowLabels:T,colLabels:dims3,data:M.X});
+  renderMatrix("m-wq",{caption:"W_Q — learned",shape:"3 × 4",rowLabels:dims3,colLabels:dims4,data:W_Q});
+  renderMatrix("m-wk",{caption:"W_K — learned",shape:"3 × 4",rowLabels:dims3,colLabels:dims4,data:W_K});
+  renderMatrix("m-q",{caption:"Q = RoPE(X·W_Q) — queries",shape:"5 × 4",rowLabels:T,colLabels:dims4,data:M.Q});
+  renderMatrix("m-k",{caption:"K = RoPE(X·W_K) — keys",shape:"5 × 4",rowLabels:T,colLabels:dims4,data:M.K});
+  renderMatrix("m-scores",{caption:"Scores = Q·Kᵀ / √4",shape:"5 × 5",rowLabels:T,colLabels:T,data:M.scores});
+  renderMatrix("m-masked",{caption:"Masked scores",shape:"5 × 5",rowLabels:T,colLabels:T,data:M.masked});
+  renderMatrix("m-weights",{caption:"Attention weights = softmax(masked)",shape:"5 × 5 · rows sum to 100%",rowLabels:T,colLabels:T,data:M.weights,format:pct});
+  renderMatrix("m-v",{caption:"V = X·W_V — values",shape:"5 × 4",rowLabels:T,colLabels:dims4,data:M.V});
+  renderMatrix("m-head",{caption:"Head = weights · V",shape:"5 × 4",rowLabels:T,colLabels:dims4,data:M.head});
+  renderMatrix("m-attnout",{caption:"Attention output = Head·W_O",shape:"5 × 3",rowLabels:T,colLabels:dims3,data:M.attnOut});
+  renderMatrix("m-x1",{caption:"X + attention output",shape:"5 × 3",rowLabels:T,colLabels:dims3,data:M.X1});
+  renderMatrix("m-hidden-pre",{caption:"Before ReLU: x·W_up",shape:"5 × 6",rowLabels:T,colLabels:["n1","n2","n3","n4","n5","n6"],data:M.hiddenPre});
+  renderMatrix("m-hidden",{caption:"After ReLU (negatives → 0)",shape:"5 × 6",rowLabels:T,colLabels:["n1","n2","n3","n4","n5","n6"],data:M.hidden});
+  renderMatrix("m-x2",{caption:"Residual stream after one full layer",shape:"5 × 3",rowLabels:T,colLabels:dims3,data:M.X2});
+  /* RoPE angle table */
+  renderMatrix("m-rope-angles",{caption:"RoPE rotation per position",shape:"degrees",rowLabels:["pair 1 (dims 1–2)","pair 2 (dims 3–4)"],
+    colLabels:T.map((t,i)=>`${t} · pos ${i}`),
+    data:ROPE_RATES.map(rate=>T.map((_,i)=>i*rate)),format:v=>v+"°",heat:false});
+  renderBars();
+  document.getElementById("gate-country").textContent=state.country;
+  document.getElementById("gate-city").textContent=(state.countryDim>=0?"Paris":"Berlin")+", clearly ahead";
+  window.__llm=M; /* exposed for verification */
+}
+function renderBars(){
+  const bigram=[["Paris",0.31],["Berlin",0.31],["London",0.12],["the",0.08],["a",0.06],["everything else",0.12]];
+  document.getElementById("bigram-bars").innerHTML=bigram.map(([l,v])=>
+    `<div class="bar-row"><span class="lab">${l}</span><div class="bar-track"><div class="bar-fill gold" style="width:${v*100}%"></div></div><span class="val">${pct(v)}</span></div>`).join("");
+  const row=M.logits[4].map(v=>v/state.temperature);
+  const p=softmaxRow(row);
+  const order=VOCAB.map((t,i)=>[t,p[i]]).sort((a,b)=>b[1]-a[1]);
+  document.getElementById("logit-bars").innerHTML=order.map(([l,v],i)=>
+    `<div class="bar-row${i===0?" top":""}"><span class="lab">${l}</span><div class="bar-track"><div class="bar-fill${i===0?" gold":""}" style="width:${Math.max(v*100,0.4)}%"></div></div><span class="val">${pct(v)}</span></div>`).join("");
+  window.__llmProbs=p;
+}
+
+/* ---------- Controls ---------- */
+const slider=document.getElementById("country-slider"), sval=document.getElementById("country-val");
+function setCountry(name){
+  state.country=name;
+  state.countryDim=EMB[name][2];
+  slider.value=state.countryDim;
+  sval.textContent=(state.countryDim>=0?"+":"−")+Math.abs(state.countryDim).toFixed(2);
+  document.getElementById("btn-france").setAttribute("aria-pressed",name==="France");
+  document.getElementById("btn-germany").setAttribute("aria-pressed",name==="Germany");
+  renderAll();
+}
+document.getElementById("btn-france").addEventListener("click",()=>setCountry("France"));
+document.getElementById("btn-germany").addEventListener("click",()=>setCountry("Germany"));
+slider.addEventListener("input",()=>{
+  state.countryDim=+slider.value;
+  sval.textContent=(state.countryDim>=0?"+":"−")+Math.abs(state.countryDim).toFixed(2);
+  renderAll();
+});
+const temp=document.getElementById("temp-slider");
+temp.addEventListener("input",()=>{
+  state.temperature=+temp.value;
+  document.getElementById("temp-val").textContent=state.temperature.toFixed(1);
+  renderBars();
+});
+document.getElementById("btn-sample").addEventListener("click",()=>{
+  const p=window.__llmProbs, counts={};
+  for(let n=0;n<20;n++){
+    let r=Math.random(), acc=0, pick=VOCAB[VOCAB.length-1];
+    for(let i=0;i<p.length;i++){acc+=p[i]; if(r<=acc){pick=VOCAB[i];break;}}
+    counts[pick]=(counts[pick]||0)+1;
+  }
+  const parts=Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([t,c])=>`<strong>${t}</strong> × ${c}`);
+  document.getElementById("sample-out").innerHTML="20 samples at temperature "+state.temperature.toFixed(1)+": "+parts.join(" · ");
+});
+document.getElementById("btn-greedy").addEventListener("click",()=>{
+  const p=window.__llmProbs, top=VOCAB[p.indexOf(Math.max(...p))];
+  document.getElementById("sample-out").innerHTML=`Greedy decoding always takes the top token: “The capital of ${state.country} is <strong>${top}</strong>”.`;
+});
+/* RoPE demo */
+const ropeSlider=document.getElementById("rope-slider");
+function ropeDemo(){
+  const deg=+ropeSlider.value, th=deg*Math.PI/180;
+  const x=80*Math.cos(th), y=-80*Math.sin(th);
+  const v=document.getElementById("rope-v1"), d=document.getElementById("rope-dot");
+  v.setAttribute("x2",x.toFixed(1)); v.setAttribute("y2",y.toFixed(1));
+  d.setAttribute("cx",x.toFixed(1)); d.setAttribute("cy",y.toFixed(1));
+  document.getElementById("rope-val").textContent=deg+"°";
+  document.getElementById("rope-readout").textContent=
+    `[1, 0] rotated ${deg}° → [${Math.cos(th).toFixed(2)}, ${Math.sin(th).toFixed(2)}] · length still 1.00`;
+}
+ropeSlider.addEventListener("input",ropeDemo);
+
+/* ---------- Hover readouts ---------- */
+wireHover("m-x","ro-x",(r,c)=>`<strong>${M.tokens[r]}</strong>, ${dims3[c]}: <strong>${fmt(M.X[r][c])}</strong>`);
+wireHover("m-q","ro-qk",(r,c)=>`Query of <strong>${M.tokens[r]}</strong>, component ${c+1}: <strong>${fmt(M.Q[r][c])}</strong> (after RoPE)`);
+wireHover("m-k","ro-qk",(r,c)=>`Key of <strong>${M.tokens[r]}</strong>, component ${c+1}: <strong>${fmt(M.K[r][c])}</strong> (after RoPE)`);
+wireHover("m-scores","ro-scores",(r,c)=>`<strong>${M.tokens[r]}</strong> → <strong>${M.tokens[c]}</strong>: score <strong>${fmt(M.scores[r][c])}</strong>${c>r?" — future token, the mask will erase this":""}`);
+wireHover("m-weights","ro-weights",(r,c)=>`<strong>${M.tokens[r]}</strong> takes <strong>${pct(M.weights[r][c])}</strong> from <strong>${M.tokens[c]}</strong>`);
+wireHover("m-v","ro-values",(r,c)=>`Value of <strong>${M.tokens[r]}</strong>, component ${c+1}: <strong>${fmt(M.V[r][c])}</strong> — what it offers others`);
+wireHover("m-head","ro-values",(r,c)=>`<strong>${M.tokens[r]}</strong> gathered component ${c+1}: <strong>${fmt(M.head[r][c])}</strong> (weighted average of values)`);
+wireHover("m-hidden","ro-mlp",(r,c)=>`Neuron ${c+1} for <strong>${M.tokens[r]}</strong>: <strong>${fmt(M.hidden[r][c])}</strong>${M.hidden[r][c]===0?" — silent for this token":" — firing"}`);
+wireHover("m-hidden-pre","ro-mlp",(r,c)=>`Neuron ${c+1} for <strong>${M.tokens[r]}</strong> before ReLU: <strong>${fmt(M.hiddenPre[r][c])}</strong>`);
+
+/* ---------- Prediction gates & games ---------- */
+let score=0, answered=0;
+const REVEALS={"bigram":"bigram-reveal","attention":"attention-reveal","qk":"qk-reveal","softmax":"softmax-reveal","logits":"logits-reveal"};
+function updateScore(){
+  document.getElementById("final-score").textContent=
+    answered?`Prediction games: ${score} of ${answered} right on the first try. The rest is above — scroll back and play with the country slider.`:"";
+}
+document.querySelectorAll("[data-gate]").forEach(gate=>{
+  if(gate.dataset.game==="mask") return;
+  const verdict=gate.querySelector(".verdict");
+  const section=gate.closest("section").id;
+  gate.querySelectorAll("button[data-answer]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      if(gate.dataset.done) return;
+      gate.dataset.done="1"; answered++;
+      const right=btn.dataset.answer==="right";
+      if(right) score++;
+      btn.setAttribute("aria-pressed","true");
+      verdict.className="verdict "+(right?"right":"wrong");
+      verdict.textContent=right?"Right. Here is the working:":"Not quite — here is what actually happens:";
+      const reveal=document.getElementById(REVEALS[section]);
+      if(reveal) reveal.classList.add("open");
+      markNav(section); updateScore();
+    });
+  });
+});
+/* Mask game */
+(function(){
+  const grid=document.getElementById("mask-game");
+  const toks=["The","capital","of","France","is"];
+  let h="<thead><tr><th>capital ↓ attends to →</th>"+toks.map(t=>`<th>${t}</th>`).join("")+"</tr></thead><tbody><tr><th>capital</th>";
+  toks.forEach((t,i)=>h+=`<td><button type="button" data-i="${i}" aria-pressed="false">${t}</button></td>`);
+  grid.innerHTML=h+"</tr></tbody>";
+  grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    const on=b.classList.toggle("picked");
+    b.setAttribute("aria-pressed",on);
+    b.textContent=toks[+b.dataset.i]+(on?" ✕":"");
+  }));
+  const gate=grid.closest("[data-gate]"), verdict=gate.querySelector(".verdict");
+  document.getElementById("mask-check").addEventListener("click",()=>{
+    const picked=[...grid.querySelectorAll("button.picked")].map(b=>+b.dataset.i).sort().join(",");
+    const right=picked==="2,3,4";
+    if(!gate.dataset.done){gate.dataset.done="1"; answered++; if(right) score++;}
+    verdict.className="verdict "+(right?"right":"wrong");
+    verdict.textContent=right?"Right — everything after position 1 is blocked.":
+      "Not yet: capital is at position 1, so it may see itself and The. Block the other three.";
+    if(right){document.getElementById("mask-reveal").classList.add("open"); markNav("softmax");}
+    updateScore();
+  });
+})();
+document.getElementById("btn-retry").addEventListener("click",()=>location.reload());
+
+/* ---------- Step nav ---------- */
+const NAV=[["tokens","1 · Tokens"],["bigram","2 · Bigram"],["residual","3 · Residual"],["attention","4 · Attention"],
+["qk","5 · Q/K + RoPE"],["softmax","6 · Mask + softmax"],["values","7 · Values"],["mlp","8 · MLP"],
+["logits","9 · Logits"],["training","10 · Training"]];
+document.getElementById("stepnav").innerHTML=NAV.map(([id,label])=>`<a href="#${id}" data-nav="${id}">${label}</a>`).join("");
+function markNav(id){
+  const a=document.querySelector(`[data-nav="${id}"]`);
+  if(a) a.classList.add("done");
+}
+
+renderAll();
+ropeDemo();
+</script>
+</body>
+</html>
