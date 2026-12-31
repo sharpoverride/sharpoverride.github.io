@@ -1,0 +1,27 @@
+Day twenty-two. The fast Fourier transform.
+
+In nineteen sixty-three, Richard Garwin, an IBM physicist advising President Kennedy on arms control, sat in a meeting about a practical problem. If the Soviet Union tested a nuclear weapon underground, could instruments outside the country tell the tremor from an earthquake? Seismometers would produce long records of ground movement, and analysts would need the frequency content of record after record.
+
+Garwin noticed the man beside him doodling. John Tukey, a Princeton statistician who also worked at Bell Labs, was filling a notepad with Fourier formulas. Not about seismometers, but about the arithmetic underneath them: computing frequency content without doing the obvious sum over and over.
+
+Start with eight samples, taken at equal intervals. The discrete Fourier transform, or D F T, asks eight questions. How much of a wave completing no cycles across the samples is present? How much of one completing one cycle? Two cycles, up to seven? Each answer, called a bin, sums all eight samples, each multiplied by a point on the unit circle that rotates with the sample index. One step of that rotation is one eighth of a turn.
+
+Done directly, that is eight bins with eight multiplications each: sixty-four complex multiplications. For one thousand and twenty-four samples, it is one thousand and twenty-four squared, which is one million, forty-eight thousand, five hundred and seventy-six. The direct method is not wrong, only wasteful. The sums overlap heavily, and it treats each as if it shared nothing with the others.
+
+So separate the samples by position. Even positions in one row: samples zero, two, four and six. Odd positions in another: one, three, five and seven. Compute each row's four-bin transform. Call the even row's results E, and the odd row's results O.
+
+In bin k of the full transform, for k from zero to three, the even samples contribute exactly E sub k. The odd samples are the odd row shifted by one position, and a one-position shift multiplies bin k by a rotation factor. So bin k is E sub k, plus that rotation times O sub k.
+
+The saving is in the other half. For bin k plus four, the four-bin transforms repeat: E sub k plus four is just E sub k, and likewise for O. But the rotation factor flips sign, because four extra eighth-turns make half a turn. So bin k plus four is E sub k, minus the same product.
+
+One multiplication therefore produces two bins: add it to E sub k, subtract it from E sub k. That pair is called a butterfly, after its crossing shape in a diagram. Four butterflies combine the rows into all eight bins.
+
+Then split inside each row the same way. Four samples into two pairs, pairs into singles. Eight samples take three levels, with four butterflies at each level: twelve multiplications against sixty-four. For N samples, where N is a power of two, there are log base two of N levels, and N over two butterflies per level. So the count is N over two, times log base two of N. At one thousand and twenty-four samples, that is five hundred and twelve times ten, which is five thousand, one hundred and twenty, against over a million directly. About two hundred and five times fewer, counting complex multiplications, and ignoring additions and trivial factors a real implementation skips. This recursion is the fast Fourier transform, or F F T.
+
+Garwin saw what the notepad was worth, and looked for someone to program it. At IBM he found James Cooley, at the Thomas J. Watson Research Center. The seismic purpose was classified, so Garwin told Cooley he needed the periodicities of spin orientations in a three-dimensional crystal of helium three. Cooley worked out a general version with Tukey and programmed it. Their paper appeared in April nineteen sixty-five, and spectrum analysis became cheap enough for routine use in radar, medical imaging, audio and wireless systems.
+
+Two boundaries matter. The recursion leans on N having factors. Powers of two split all the way down. Twelve splits into six, then three. A prime length does not split by this route at all. Padding one thousand samples with zeros to reach one thousand and twenty-four does not compute the same transform faster. It evaluates different frequencies, interpolating the spectrum without adding information. And the F F T is not an approximation. Apart from floating-point rounding, it returns the same bins as the D F T. Only the repeated arithmetic has been recognised.
+
+Around eighteen oh five, unknown to either man, Carl Friedrich Gauss had used essentially the same splitting to interpolate the orbits of Pallas and Juno, in a Latin manuscript published only after his death. The method waited for a meeting, a notepad, and a cover story about helium, to enter ordinary computing.
+
+Question to carry through the day. Where in a system you use does a size like one thousand and twenty-four, or two thousand and forty-eight, appear: an audio buffer, an image tile, a batch, chosen because it factors well rather than because the problem asked for it? And what was traded away to get that size?
