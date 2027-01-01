@@ -1,6 +1,6 @@
 // The page itself comes from the network when there is one, so a new version shows at once; everything else is hashed or small and comes from the cache.
-const PREFIX = 'cluj-napoca-', CACHE_NAME = PREFIX + '33b38fa0';
-const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg', './assets/index-fe2e41c0.js', './assets/index-7be814d2.css', './fonts/overpass.woff2', './fonts/shrikhand.woff2'];
+const PREFIX = 'cluj-napoca-', CACHE_NAME = PREFIX + '25867e53';
+const APP_SHELL = ['./', './manifest.webmanifest', './icons/icon.svg', './assets/index-cd987a9f.js', './assets/index-389895d4.css', './fonts/overpass.woff2', './fonts/shrikhand.woff2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

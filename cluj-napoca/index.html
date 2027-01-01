@@ -5,10 +5,13 @@
 <title>Cluj-Napoca</title>
 <meta name="description" content="Cluj-Napoca is a playable 3D game set in the real city in Romania, at full size from map data: twenty thousand buildings, named streets, the Somes river, hills, railway and tram line. Ride skates, a skateboard, BMX, motorcycle, car, boat, airplane or a cargo drone past St. Michael's Church, the National Theatre, Parcul Central, Cluj Arena and Cetatuia, and chase rings for time and score. Lamps, trees, parked cars and terraces break when hit, then return. Keyboard and touch controls, four times of day, street names on screen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://sharpoverride.github.io/cluj-napoca/">
+<meta property="og:type" content="website"><meta property="og:title" content="Cluj-Napoca"><meta property="og:description" content="Ride through the real city of Cluj-Napoca in 3D: 26 rings, eight vehicles, everything on the street breaks."><meta property="og:url" content="https://sharpoverride.github.io/cluj-napoca/"><meta property="og:image" content="https://sharpoverride.github.io/cluj-napoca/icons/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1e36">
-<link rel="stylesheet" href="./assets/index-7be814d2.css">
+<link rel="modulepreload" href="./assets/index-cd987a9f.js">
+<link rel="stylesheet" href="./assets/index-389895d4.css">
 </head>
 <body class="title">
 <canvas id="view" aria-label="3D view of the city"></canvas>
@@ -37,24 +40,27 @@
 
 <main id="overlay">
   <div>
-    <h1>Cluj<br>Napoca</h1>
+    <h1>Cluj <br>Napoca</h1>
     <div class="stripes" aria-hidden="true"><i style="--c:#ff4f6d"></i><i style="--c:#ff8a2b"></i><i style="--c:#ffd23f"></i><i style="--c:#58c463"></i><i style="--c:#1fc3c3"></i><i style="--c:#3b82f6"></i><i style="--c:#9b5de5"></i></div>
     <p id="best">The whole city at full size, from real map data.</p>
     <div class="places" role="group" aria-label="Start at"><span>Start at</span><button type="button" data-place="unirii" disabled>Piața Unirii</button><button type="button" data-place="opera" disabled>Opera Națională</button><button type="button" data-place="park" disabled>Parcul Central</button><button type="button" data-place="cetatuia" disabled>Cetățuia</button><button type="button" data-place="gara" disabled>Gara</button><button type="button" data-place="manastur" disabled>Mănăștur</button></div>
-    <div class="go"><button id="play" type="button" disabled>Reading the map</button><button id="fresh" type="button">New run</button><button id="mute" type="button">Sound on</button><button id="music" type="button">Music on</button><button id="light" type="button">Light: morning</button><button id="invert" type="button">Pitch normal</button><button id="install" type="button" hidden>Install as app</button></div>
+    <div class="go"><button id="play" type="button" disabled>Reading the map</button><button id="fresh" type="button">New run</button><button id="mute" type="button">Sound on</button><button id="music" type="button">Music on</button><button id="light" type="button">Light: morning</button><button id="invert" type="button">Pitch normal</button><button id="full" type="button" hidden>Full screen</button><button id="install" type="button" hidden>Install as app</button><button id="share" type="button">Copy link</button></div>
   </div>
   <div>
     <ul class="keys">
       <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows: ride</li><li><kbd>1</kbd>to<kbd>8</kbd> or <kbd>Q</kbd><kbd>E</kbd> morph</li><li><kbd>Space</kbd> jump, drift, boost</li><li>Drag with the mouse: look around, then forward goes that way</li>
       <li>Airplane: <kbd>W</kbd> climb, <kbd>S</kbd> dive, <kbd>Shift</kbd> faster, <kbd>X</kbd> slower</li>
       <li>Drone: <kbd>Space</kbd> up, <kbd>Shift</kbd> down, let go to hover</li>
-      <li><kbd>R</kbd> reset</li><li><kbd>N</kbd> or <kbd>F4</kbd> new run</li><li><kbd>I</kbd> invert pitch</li><li><kbd>M</kbd> mute</li><li><kbd>B</kbd> music</li><li><kbd>L</kbd> time of day</li><li><kbd>T</kbd> or <kbd>F3</kbd> telemetry</li><li><kbd>Esc</kbd> pause</li>
+      <li><kbd>R</kbd> reset</li><li><kbd>N</kbd> or <kbd>F4</kbd> new run</li><li><kbd>I</kbd> invert pitch</li><li><kbd>M</kbd> mute</li><li><kbd>B</kbd> music</li><li><kbd>L</kbd> time of day</li><li><kbd>F</kbd> full screen</li><li><kbd>T</kbd> or <kbd>F3</kbd> telemetry</li><li><kbd>Esc</kbd> pause</li>
     </ul>
     <p class="touchkeys">Left stick rides and steers. Drag anywhere else to look around, then push the stick up to go that way. The round button jumps, drifts or boosts. Tap a vehicle to morph. In the airplane, push the stick up to climb and down to dive. The drone adds a Down button and hovers when you let go.</p>
     <p class="credit">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, via Overture Maps Foundation, with buildings from Microsoft and Esri Community Maps and roads from TomTom. Heights: Terrain Tiles, with EU-DEM data produced using Copernicus data funded by the European Union. Many building heights and all shop signs are made up.</p>
   </div>
 </main>
-<script type="module" src="./assets/index-fe2e41c0.js"></script>
-<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));</script>
+<script type="module" src="./assets/index-cd987a9f.js"></script>
+<script>
+document.getElementById("share").addEventListener("click", async (e) => { const b = e.currentTarget, url = "https://sharpoverride.github.io/cluj-napoca/"; try { if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: "Cluj-Napoca", url }); else { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; setTimeout(() => { b.textContent = "Copy link"; }, 1800); } } catch {} });
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+</script>
 </body>
 </html>
