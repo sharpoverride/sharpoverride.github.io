@@ -1,0 +1,25 @@
+Day twenty-three. PageRank.
+
+In nineteen ninety-six, Larry Page and Sergey Brin were doctoral students at Stanford, working on a research search engine they called BackRub, because it looked at backlinks: the links pointing into a page, rather than the words on the page itself. A search engine that mainly matched words could be led around by the page author, who controlled those words and could repeat a term until the page looked relevant. A link was different. Somebody else had decided this page was worth pointing to.
+
+So count the incoming links? Page and Brin could see the flaw in a small example. Take three pages. A links to B and C. B links to C. C links back to A.
+
+Counting gives C two votes, and A and B one each. But the votes are not alike. B's only link comes from A, which also links to C, so A's endorsement is split. A's only link comes from C, which links nowhere else, so A receives all of whatever C is worth. If C is the important page, A's single vote may be worth more than B's. The count cannot say. It treats every voter as equal in order to decide who matters.
+
+That circularity is what Page and Brin decided to keep. A page is important if important pages link to it, and those pages are important for the same reason. Turned into a procedure, it works. Start with a guess. Let every page pass its current score along its outgoing links, split equally. Add up what each page receives, and repeat.
+
+One more ingredient is easiest to see as a person. Imagine a reader who starts on a random page and keeps clicking a random link on whatever page they land on. Now and then, they instead jump to a random page anywhere. Page and Brin set the clicking probability, usually written d, to nought point eight five. Follow a link eighty-five percent of the time, jump fifteen percent. The long-run fraction of time this reader spends on each page is its score.
+
+In normalised form, with N pages in total, the score of a page p is: one minus d, over N, plus d times the sum, over every page q linking to p, of q's score divided by the number of links out of q. The first term is the jump. The sum is the clicking. This is PageRank, named for Larry Page as much as for the pages.
+
+Run it on the three pages, starting from an equal guess of one third each. After one round, A is unchanged at thirty-three point three percent. It gets the five percent jump share, plus eighty-five percent of C's third. B drops to nineteen point two percent, because it receives only half of A's score. C rises to forty-seven point five percent, receiving half of A and all of B. But that first round still used the equal guess for the voters. In the next round, C, now worth more, passes more to A, and A jumps to forty-five point four percent, while C falls to thirty-five point five. The scores swing back and forth, each swing smaller than the last, and settle at A thirty-eight point eight percent, B twenty-one point five, and C thirty-nine point seven.
+
+C still wins, but barely. Two incoming links to A's one, yet A is nearly its equal, because C spends its whole endorsement on A, while A splits its own. B, with the same link count as A, ends far behind. Its one vote came from a page also voting for somebody else.
+
+Why does the swinging settle? Each round, the total disagreement between two starting guesses shrinks by a factor of at most d. The jump term is the same for both, and clicking only moves score around before the factor of nought point eight five scales it down. With d below one, that leaves one fixed point, the same scores from any start. In matrix language, the principal eigenvector of the link-following process with jumps included. The iteration is what Page and Brin described computing in their nineteen ninety-eight paper, The Anatomy of a Large-Scale Hypertextual Web Search Engine, over tens of millions of pages.
+
+The boundary is plain. PageRank measures how endorsement flows through a link graph, not whether a page is true, or about what you searched for. It is computed before any query arrives, so relevance has to come from elsewhere. And once links carry ranking value, links get manufactured: pages created mainly to funnel score towards another. The formula cannot tell an earned endorsement from a staged one. The graph looks the same either way.
+
+Back at Stanford, the idea sat inside a system that also had to crawl, index and answer queries. What travelled furthest was the small circular definition, made computable by a reader who mostly clicks and sometimes jumps.
+
+Question to carry through the day. Where else does a system count endorsements: citations, reviews, followers, recommendations? And what would change if each endorsement were split among everything its giver endorses, and weighed by the giver's own score?
